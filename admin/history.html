@@ -17,10 +17,7 @@ body {
     background: #edf6fc;
 }
 
-.container {
-    max-width: 1000px;
-    margin: auto;
-}
+.container { max-width: 1000px; margin: auto; }
 
 header {
     display: flex;
@@ -30,11 +27,7 @@ header {
     margin-bottom: 22px;
 }
 
-h1 {
-    margin: 0;
-    color: #1769aa;
-    font-size: 23px;
-}
+h1 { margin: 0; color: #1769aa; font-size: 23px; }
 
 .subtitle {
     margin-top: 6px;
@@ -53,6 +46,7 @@ button {
     cursor: pointer;
 }
 
+button:disabled { opacity: .6; cursor: wait; }
 .back { background: #627d92; }
 
 .panel {
@@ -63,14 +57,17 @@ button {
     border-radius: 16px;
 }
 
-.filters {
+.filters, .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
 
 .filters input,
-.filters select {
+.filters select,
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
     width: 100%;
     min-width: 0;
     padding: 12px;
@@ -81,9 +78,22 @@ button {
     font-size: 14px;
 }
 
-.search {
-    grid-column: 1 / -1;
+.form-grid textarea {
+    min-height: 85px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
 }
+
+.form-grid label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-field { min-width: 0; }
+
+.form-full, .search { grid-column: 1 / -1; }
 
 .summary {
     margin: 14px 0;
@@ -105,16 +115,8 @@ button {
     align-items: flex-start;
 }
 
-.transaction-number {
-    color: #1769aa;
-    font-weight: bold;
-}
-
-.amount {
-    color: #1769aa;
-    font-weight: 800;
-    white-space: nowrap;
-}
+.transaction-number { color: #1769aa; font-weight: bold; }
+.amount { color: #1769aa; font-weight: 800; white-space: nowrap; }
 
 .details {
     margin-top: 9px;
@@ -141,16 +143,51 @@ button {
     font-size: 14px;
 }
 
-#error {
-    color: #b44;
+#error, #formMessage {
     font-size: 13px;
     margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.error-message {
+    color: #b44;
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.success-message {
+    color: #287a43;
+    background: #e8f5ec;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.primary { background: #1769aa; }
+.secondary { background: #627d92; }
+.success-button { background: #27834c; }
+
+#historicalFormPanel { display: none; }
+#historicalFormPanel.open { display: block; }
+
+.form-note {
+    color: #7892a8;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
 }
 
 @media (max-width: 380px) {
     h1 { font-size: 19px; }
-    .filters { grid-template-columns: 1fr; }
-    .search { grid-column: auto; }
+    .filters, .form-grid { grid-template-columns: 1fr; }
+    .search, .form-full { grid-column: auto; }
 }
 </style>
 </head>
@@ -165,6 +202,81 @@ button {
     </div>
     <button class="back" id="backButton">Retour</button>
 </header>
+
+<section class="panel">
+    <button type="button" class="success-button" id="openHistoricalForm">
+        ➕ Ajouter un lavage historique
+    </button>
+</section>
+
+<section class="panel" id="historicalFormPanel">
+    <h2>➕ Nouveau lavage historique</h2>
+
+    <p class="form-note">
+        Réservé aux administrateurs. Tous les champs sont obligatoires.
+        Le montant sera calculé automatiquement par le système.
+    </p>
+
+    <form id="historicalForm">
+        <div class="form-grid">
+
+            <div class="form-field">
+                <label for="washDate">Date du lavage</label>
+                <input type="date" id="washDate" required>
+            </div>
+
+            <div class="form-field">
+                <label for="vehicleType">Type de véhicule</label>
+                <select id="vehicleType" required>
+                    <option value="">Choisir</option>
+                    <option value="moto">Moto</option>
+                    <option value="small_car">Small Car</option>
+                    <option value="suv">SUV</option>
+                </select>
+            </div>
+
+            <div class="form-field form-full">
+                <label for="employeeId">Employé responsable</label>
+                <select id="employeeId" required>
+                    <option value="">Chargement des employés...</option>
+                </select>
+            </div>
+
+            <div class="form-field form-full">
+                <label for="paymentMethod">Mode de paiement</label>
+                <select id="paymentMethod" required>
+                    <option value="">Choisir</option>
+                    <option value="cash">Cash</option>
+                    <option value="tmoney">TMoney</option>
+                    <option value="flooz">Flooz</option>
+                </select>
+            </div>
+
+            <div class="form-field form-full">
+                <label for="reason">Motif de l'enregistrement historique</label>
+                <textarea
+                    id="reason"
+                    minlength="5"
+                    maxlength="500"
+                    placeholder="Expliquez pourquoi ce lavage est enregistré après sa date réelle..."
+                    required
+                ></textarea>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="saveHistoricalButton">
+                Enregistrer le lavage
+            </button>
+            <button type="button" class="secondary" id="cancelHistoricalButton">
+                Annuler
+            </button>
+        </div>
+
+        <div id="formMessage" aria-live="polite"></div>
+    </form>
+</section>
 
 <section class="panel">
     <div class="filters">
@@ -187,6 +299,7 @@ button {
 
         <select id="statusFilter">
             <option value="">Tous les statuts</option>
+            <option value="completed">Terminé</option>
             <option value="paid">Payé</option>
             <option value="pending">En attente</option>
             <option value="cancelled">Annulé</option>
@@ -208,17 +321,22 @@ button {
 </div>
 
 <script>
-const API_URL =
-"https://cgilxwdxiakfriroixih.supabase.co/functions/v1/admin-history";
+const SUPABASE_URL =
+    "https://cgilxwdxiakfriroixih.supabase.co";
 
-const savedSession =
-sessionStorage.getItem("mtRoyalWashAdminSession");
+const SUPABASE_KEY =
+    "sb_publishable_Zlne0yIcgjE_ZTe_ycFAIg_2nfxtL4r";
+
+const FUNCTIONS_URL =
+    SUPABASE_URL + "/functions/v1/";
+
+const SESSION_KEY = "mtRoyalWashAdminSession";
 
 let loginData = null;
 let allHistory = [];
 
 try {
-    loginData = JSON.parse(savedSession);
+    loginData = JSON.parse(sessionStorage.getItem(SESSION_KEY));
 } catch {
     loginData = null;
 }
@@ -250,6 +368,96 @@ function normalize(value) {
     return String(value || "").toLowerCase();
 }
 
+function localDateString() {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Lome",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+}
+
+function showFormMessage(message, type) {
+    const element = document.getElementById("formMessage");
+    element.textContent = message;
+    element.className =
+        type === "success" ? "success-message" : "error-message";
+}
+
+function clearFormMessage() {
+    const element = document.getElementById("formMessage");
+    element.textContent = "";
+    element.className = "";
+}
+
+function openForm() {
+    document.getElementById("historicalFormPanel").classList.add("open");
+    document.getElementById("historicalFormPanel").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeForm() {
+    document.getElementById("historicalFormPanel").classList.remove("open");
+    document.getElementById("historicalForm").reset();
+    clearFormMessage();
+}
+
+async function loadEmployeesForForm() {
+    const select = document.getElementById("employeeId");
+
+    select.innerHTML = '<option value="">Chargement...</option>';
+
+    try {
+        const response = await fetch(
+            FUNCTIONS_URL + "admin-list-employees",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + loginData.access_token,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Impossible de charger les employés."
+            );
+        }
+
+        const employees = Array.isArray(data.users) ? data.users : [];
+
+        const activeEmployees = employees.filter(employee =>
+            employee.is_active === true &&
+            employee.id
+        );
+
+        select.innerHTML = '<option value="">Choisir un employé</option>';
+
+        activeEmployees.forEach(employee => {
+            const option = document.createElement("option");
+            option.value = employee.id;
+            option.textContent =
+                employee.full_name || employee.username || employee.id;
+            select.appendChild(option);
+        });
+
+        if (activeEmployees.length === 0) {
+            select.innerHTML =
+                '<option value="">Aucun employé actif disponible</option>';
+        }
+
+    } catch (error) {
+        select.innerHTML =
+            '<option value="">Erreur de chargement</option>';
+        showFormMessage(error.message, "error");
+    }
+}
+
 function renderHistory() {
     const list = document.getElementById("historyList");
     const search = normalize(document.getElementById("search").value);
@@ -271,11 +479,13 @@ function renderHistory() {
             employee.username
         ].map(normalize).join(" ");
 
-        const date = item.created_at
-            ? new Date(item.created_at).toLocaleDateString("en-CA", {
-                timeZone: "Africa/Lome"
-            })
-            : "";
+        const date = item.wash_date
+            ? String(item.wash_date).slice(0, 10)
+            : item.created_at
+                ? new Date(item.created_at).toLocaleDateString("en-CA", {
+                    timeZone: "Africa/Lome"
+                })
+                : "";
 
         return (
             (!search || searchable.includes(search)) &&
@@ -338,7 +548,17 @@ function renderHistory() {
             (employee.full_name || employee.username || "Non renseigné");
 
         const dateLine = document.createElement("div");
-        dateLine.textContent = "🕒 " + formatDate(item.created_at);
+
+        if (item.wash_date) {
+            dateLine.textContent =
+                "📅 Date du lavage : " +
+                String(item.wash_date).slice(0, 10) +
+                (item.created_at
+                    ? " · Saisie : " + formatDate(item.created_at)
+                    : "");
+        } else {
+            dateLine.textContent = "🕒 " + formatDate(item.created_at);
+        }
 
         const statusLine = document.createElement("div");
         const badge = document.createElement("span");
@@ -367,20 +587,23 @@ async function loadHistory() {
     list.innerHTML = '<div class="loading">Chargement...</div>';
 
     try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + loginData.access_token
-            },
-            body: JSON.stringify({})
-        });
+        const response = await fetch(
+            FUNCTIONS_URL + "admin-history",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + loginData.access_token
+                },
+                body: JSON.stringify({})
+            }
+        );
 
         const data = await response.json();
 
         if (!response.ok || !data.success) {
             if (response.status === 401 || response.status === 403) {
-                sessionStorage.removeItem("mtRoyalWashAdminSession");
+                sessionStorage.removeItem(SESSION_KEY);
                 window.location.replace("index.html");
                 return;
             }
@@ -395,10 +618,108 @@ async function loadHistory() {
         list.innerHTML =
             '<div class="empty">Impossible de charger l’historique.</div>';
 
-        error.textContent =
-            err.message || "Erreur de connexion.";
+        error.textContent = err.message || "Erreur de connexion.";
     }
 }
+
+async function saveHistoricalWash(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("saveHistoricalButton");
+    clearFormMessage();
+
+    const washDate = document.getElementById("washDate").value;
+    const vehicleType = document.getElementById("vehicleType").value;
+    const employeeId = document.getElementById("employeeId").value;
+    const paymentMethod = document.getElementById("paymentMethod").value;
+    const reason = document.getElementById("reason").value.trim();
+
+    if (!washDate || !vehicleType || !employeeId ||
+        !paymentMethod || reason.length < 5) {
+        showFormMessage(
+            "Veuillez remplir correctement tous les champs.",
+            "error"
+        );
+        return;
+    }
+
+    if (washDate > localDateString()) {
+        showFormMessage(
+            "Une date future est interdite.",
+            "error"
+        );
+        return;
+    }
+
+    const confirmed = confirm(
+        "Confirmer l'enregistrement de ce lavage historique ?"
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Enregistrement...";
+
+    try {
+        const response = await fetch(
+            SUPABASE_URL +
+            "/rest/v1/rpc/admin_record_historical_wash",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + loginData.access_token
+                },
+                body: JSON.stringify({
+                    p_vehicle_type: vehicleType,
+                    p_payment_method: paymentMethod,
+                    p_employee_id: employeeId,
+                    p_wash_date: washDate,
+                    p_reason: reason
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message ||
+                data.msg ||
+                data.details ||
+                data.hint ||
+                "Enregistrement impossible."
+            );
+        }
+
+        showFormMessage(
+            "Lavage historique enregistré avec succès. Transaction #" +
+            data.transaction_number,
+            "success"
+        );
+
+        document.getElementById("historicalForm").reset();
+
+        await loadHistory();
+
+    } catch (error) {
+        showFormMessage(error.message, "error");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Enregistrer le lavage";
+    }
+}
+
+document.getElementById("openHistoricalForm")
+    .addEventListener("click", openForm);
+
+document.getElementById("cancelHistoricalButton")
+    .addEventListener("click", closeForm);
+
+document.getElementById("historicalForm")
+    .addEventListener("submit", saveHistoricalWash);
 
 document.getElementById("backButton").addEventListener("click", () => {
     window.location.href = "dashboard.html";
@@ -430,6 +751,9 @@ document.getElementById("resetButton").addEventListener("click", () => {
 });
 
 if (loginData && loginData.access_token) {
+    document.getElementById("washDate").max = localDateString();
+
+    loadEmployeesForForm();
     loadHistory();
 }
 </script>
