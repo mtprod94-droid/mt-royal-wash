@@ -147,14 +147,14 @@ const queryStart =
   const queryStartISO = queryStart.toISOString();
   const queryEndISO = startOfNextDay.toISOString();
 
-  // Load completed transactions
-  const { data: transactions, error: transactionError } =
-    await supabase
-      .from("transactions")
-      .select("amount, payment_method, created_at")
-      .eq("status", "completed")
-      .gte("created_at", queryStartISO)
-      .lt("created_at", queryEndISO);
+  // Load completed transactions using the actual wash date
+const { data: transactions, error: transactionError } =
+  await supabase
+    .from("transactions")
+    .select("amount, payment_method, wash_date")
+    .eq("status", "completed")
+    .gte("wash_date", queryStart.toISOString().slice(0, 10))
+    .lt("wash_date", startOfNextDay.toISOString().slice(0, 10));
 
   if (transactionError) {
     return jsonResponse(
@@ -195,13 +195,16 @@ const queryStart =
     periodEnd: Date
   ) => {
     const periodTransactions = transactionList.filter((item) => {
-      const createdAt = new Date(item.created_at).getTime();
+  const washDate = item.wash_date;
 
-      return (
-        createdAt >= periodStart.getTime() &&
-        createdAt < periodEnd.getTime()
-      );
-    });
+  const startDate = periodStart.toISOString().slice(0, 10);
+  const endDate = periodEnd.toISOString().slice(0, 10);
+
+  return (
+    washDate >= startDate &&
+    washDate < endDate
+  );
+});
 
     const periodExpenses = expenseList.filter((item) => {
       const createdAt = new Date(item.created_at).getTime();
@@ -266,15 +269,12 @@ for (let i = 29; i >= 0; i--) {
     startOfNextDay
   );
 
-  // Payment methods for today
-  const todayTransactions = transactionList.filter((item) => {
-    const createdAt = new Date(item.created_at).getTime();
+  // Payment methods for today using wash_date
+const todayDate = startOfDay.toISOString().slice(0, 10);
 
-    return (
-      createdAt >= startOfDay.getTime() &&
-      createdAt < startOfNextDay.getTime()
-    );
-  });
+const todayTransactions = transactionList.filter((item) => {
+  return item.wash_date === todayDate;
+});
 
   const paymentTotals = {
     cash: 0,
