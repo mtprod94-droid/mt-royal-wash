@@ -350,6 +350,10 @@ h2 {
     <button id="expensesButton" type="button">
         💰 Gestion des dépenses
     </button>
+    
+    <button id="closingButton" type="button">
+    🔒 Clôture journalière
+</button>
 
     <button id="reportsButton" type="button">
     📊 Rapports
@@ -730,6 +734,13 @@ document.getElementById("expensesButton").addEventListener(
     "click",
     function() {
         window.location.href = "expenses.html";
+    }
+);
+
+document.getElementById("closingButton").addEventListener(
+    "click",
+    function() {
+        window.location.href = "closing.html";
     }
 );
 
