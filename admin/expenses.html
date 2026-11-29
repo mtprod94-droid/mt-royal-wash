@@ -547,6 +547,30 @@ async function editExpense(expense) {
 }
 }
 
+async function deleteExpense(expense) {
+  const confirmed = confirm(
+    "Voulez-vous vraiment supprimer cette dépense ?\n\n" +
+    expense.category + " – " +
+    money(expense.amount) + "\n\n" +
+    "Cette action est irréversible."
+  );
+
+  if (!confirmed) return;
+
+  try {
+    await request("DELETE", {
+      id: expense.id
+    });
+
+    alert("Dépense supprimée avec succès !");
+    await loadExpenses();
+
+  } catch (error) {
+    console.error("Erreur suppression dépense :", error);
+    alert("Erreur : " + error.message);
+  }
+}
+
 async function loadExpenses() {
   list.innerHTML = '<div class="empty">Chargement...</div>';
   listMessage.className = "message";
@@ -626,12 +650,25 @@ editButton.addEventListener("click", () => {
   editExpense(expense);
 });
 
-      item.appendChild(title);
-      item.appendChild(info);
-      item.appendChild(amount);
-      item.appendChild(editButton);
+      const deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.textContent = "Supprimer";
+deleteButton.style.marginTop = "12px";
+deleteButton.style.marginLeft = "8px";
+deleteButton.style.background = "#ffe8e8";
+deleteButton.style.color = "#b42f2f";
 
-      list.appendChild(item);
+deleteButton.addEventListener("click", () => {
+  deleteExpense(expense);
+});
+
+item.appendChild(title);
+item.appendChild(info);
+item.appendChild(amount);
+item.appendChild(editButton);
+item.appendChild(deleteButton);
+
+list.appendChild(item);
     });
 
   } catch (error) {
