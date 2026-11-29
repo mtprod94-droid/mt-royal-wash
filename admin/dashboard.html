@@ -359,6 +359,10 @@ h2 {
     📊 Rapports
 </button>
 
+<button id="employeeReportsButton" type="button">
+    👥 Rapports des employés
+</button>
+
     <button id="settingsButton" type="button">
     ⚙️ Paramètres
 </button>
@@ -713,6 +717,13 @@ document.getElementById("reportsButton").addEventListener(
     "click",
     function() {
         window.location.href = "reports.html";
+    }
+);
+
+document.getElementById("employeeReportsButton").addEventListener(
+    "click",
+    function() {
+        window.location.href = "employee-reports.html";
     }
 );
 
