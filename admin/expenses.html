@@ -491,6 +491,58 @@ async function request(method = "GET", body = null) {
   return data;
 }
 
+async function editExpense(expense) {
+  const category = prompt("Catégorie :", expense.category);
+  if (category === null) return;
+
+  const description = prompt(
+    "Description :",
+    expense.description
+  );
+  if (description === null) return;
+
+  const amountInput = prompt(
+    "Montant en FCFA :",
+    expense.amount
+  );
+  if (amountInput === null) return;
+
+  const expenseDate = prompt(
+    "Date de la dépense (AAAA-MM-JJ) :",
+    expense.expense_date
+  );
+  if (expenseDate === null) return;
+
+  const amount = Number(amountInput);
+
+  if (
+    !category.trim() ||
+    !description.trim() ||
+    !Number.isSafeInteger(amount) ||
+    amount <= 0 ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(expenseDate)
+  ) {
+    alert("Veuillez vérifier les informations.");
+    return;
+  }
+
+  try {
+    await request("PUT", {
+      id: expense.id,
+      category: category.trim(),
+      description: description.trim(),
+      amount,
+      expense_date: expenseDate
+    });
+
+    alert("Dépense modifiée avec succès !");
+    await loadExpenses();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
 async function loadExpenses() {
   list.innerHTML = '<div class="empty">Chargement...</div>';
   listMessage.className = "message";
@@ -560,9 +612,20 @@ async function loadExpenses() {
       amount.className = "expense-amount";
       amount.textContent = money(expense.amount);
 
+const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.className = "logout";
+editButton.textContent = "Modifier";
+editButton.style.marginTop = "12px";
+
+editButton.addEventListener("click", () => {
+  editExpense(expense);
+});
+
       item.appendChild(title);
       item.appendChild(info);
       item.appendChild(amount);
+      item.appendChild(editButton);
 
       list.appendChild(item);
     });
