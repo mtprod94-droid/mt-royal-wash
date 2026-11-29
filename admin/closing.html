@@ -381,7 +381,11 @@ function showMessage(text, type = "") {
   }
 }
 
+let currentPreview = null;
+
 async function loadPreview() {
+  currentPreview = null;
+  closeButton.disabled = true;
 
   refreshButton.disabled = true;
   refreshButton.textContent = "Chargement...";
@@ -466,6 +470,22 @@ async function loadPreview() {
     if (!preview) {
       throw new Error("Les données de prévisualisation sont absentes.");
     }
+    
+    currentPreview = {
+  date: data.date,
+  preview: {
+    vehicles_washed: Number(preview.vehicles_washed),
+    total_revenue: Number(preview.total_revenue),
+    cash_revenue: Number(preview.cash_revenue),
+    tmoney_revenue: Number(preview.tmoney_revenue),
+    flooz_revenue: Number(preview.flooz_revenue),
+    total_expenses: Number(preview.total_expenses),
+    net_profit: Number(preview.net_profit)
+  }
+};
+
+closeButton.disabled = false;
+closeButton.textContent = "🔒 Clôture définitive";
 
     document.getElementById("date").textContent =
       "📅 Date : " + data.date;
@@ -512,6 +532,80 @@ async function loadPreview() {
       "🔄 Actualiser la prévisualisation";
   }
 }
+
+const closeButton = document.getElementById("closeButton");
+
+closeButton.addEventListener("click", async function () {
+
+  if (!currentPreview) {
+    showMessage(
+      "Veuillez actualiser la prévisualisation avant la clôture.",
+      "error"
+    );
+    return;
+  }
+
+  const confirmed = confirm(
+    "Confirmez-vous la clôture définitive du " +
+    currentPreview.date + " ?\n\n" +
+    "Véhicules : " + currentPreview.preview.vehicles_washed + "\n" +
+    "Recettes : " + money(currentPreview.preview.total_revenue) + "\n" +
+    "Dépenses : " + money(currentPreview.preview.total_expenses) + "\n" +
+    "Bénéfice net : " + money(currentPreview.preview.net_profit) +
+    "\n\nCette opération est définitive."
+  );
+
+  if (!confirmed) return;
+
+  closeButton.disabled = true;
+  closeButton.textContent = "Clôture en cours...";
+
+  try {
+    const response = await fetch(API + "admin-closing", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + session.access_token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action: "close",
+        date: currentPreview.date,
+        preview: currentPreview.preview
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.success !== true) {
+      throw new Error(
+        data.error || "Impossible de clôturer la journée."
+      );
+    }
+
+    currentPreview = null;
+
+    showMessage(
+      "Clôture effectuée avec succès.",
+      "success"
+    );
+
+    await loadPreview();
+
+  } catch (error) {
+  console.error("Erreur clôture :", error);
+
+  currentPreview = null;
+  closeButton.disabled = true;
+  closeButton.textContent = "🔒 Clôture définitive";
+
+  showMessage(
+    "Erreur : " + error.message +
+    " Veuillez actualiser la prévisualisation avant de réessayer.",
+    "error"
+  );
+}
+});
 
 refreshButton.addEventListener("click", loadPreview);
 
