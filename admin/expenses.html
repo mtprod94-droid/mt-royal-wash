@@ -539,8 +539,9 @@ async function editExpense(expense) {
     await loadExpenses();
 
   } catch (error) {
-    alert(error.message);
-  }
+  console.error("Erreur modification dépense :", error);
+  alert("Erreur : " + error.message);
+}
 }
 
 async function loadExpenses() {
