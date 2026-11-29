@@ -712,72 +712,17 @@
     });
   }
 
-function playMoneySound(audioContext) {
-    if (!audioContext) return;
+const moneyAudio = new Audio("../assets/audio/royal-wash-merci.mp3");
 
-    const now = audioContext.currentTime;
+moneyAudio.preload = "auto";
 
-    // Metallisches Kassen-Klingeln
-    const frequencies = [1200, 1800, 2450];
+function playMoneySound() {
+    moneyAudio.pause();
+    moneyAudio.currentTime = 0;
 
-    frequencies.forEach((frequency, index) => {
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        oscillator.type = "triangle";
-        oscillator.frequency.setValueAtTime(
-            frequency,
-            now + index * 0.035
-        );
-
-        gain.gain.setValueAtTime(
-            0.0001,
-            now + index * 0.035
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            0.12,
-            now + index * 0.035 + 0.008
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            0.0001,
-            now + index * 0.035 + 0.35
-        );
-
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-
-        oscillator.start(now + index * 0.035);
-        oscillator.stop(now + index * 0.035 + 0.36);
+    moneyAudio.play().catch(error => {
+        console.warn("Audio konnte nicht abgespielt werden:", error);
     });
-
-    // Tiefer Münz-Abschluss
-    const coin = audioContext.createOscillator();
-    const coinGain = audioContext.createGain();
-
-    coin.type = "sine";
-    coin.frequency.setValueAtTime(650, now + 0.12);
-    coin.frequency.exponentialRampToValueAtTime(
-        180,
-        now + 0.42
-    );
-
-    coinGain.gain.setValueAtTime(0.0001, now + 0.12);
-    coinGain.gain.exponentialRampToValueAtTime(
-        0.16,
-        now + 0.14
-    );
-    coinGain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        now + 0.42
-    );
-
-    coin.connect(coinGain);
-    coinGain.connect(audioContext.destination);
-
-    coin.start(now + 0.12);
-    coin.stop(now + 0.43);
 }
 
 async function loadEmployeeSettings() {
@@ -1016,7 +961,7 @@ try {
 
       showMessage("Lavage enregistré avec succès !", "success");
 
-playMoneySound(moneyAudioContext);
+playMoneySound();
 
       selectedVehicle = null;
       selectedPayment = null;
