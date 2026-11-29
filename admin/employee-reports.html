@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapports des employés | MT ROYAL WASH</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #172033;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.subtitle {
+    color: #687386;
+    margin-top: 7px;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.back-button {
+    background: #172033;
+    color: white;
+}
+
+.refresh-button {
+    background: #e3ebf8;
+    color: #172033;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    display: none;
+}
+
+.error {
+    background: #ffe7e7;
+    color: #a11;
+}
+
+.success {
+    background: #e4f8eb;
+    color: #176b35;
+}
+
+.report {
+    border: 1px solid #e3e8f0;
+    border-radius: 9px;
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.report h3 {
+    margin: 0 0 7px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #edf0f5;
+}
+
+.status.submitted {
+    background: #fff0cf;
+    color: #865600;
+}
+
+.status.approved {
+    background: #dff5e6;
+    color: #176b35;
+}
+
+.status.rejected {
+    background: #ffe1e1;
+    color: #a11;
+}
+
+.status.draft {
+    background: #e8edfa;
+    color: #34528c;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.stat {
+    background: #f5f7fa;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.stat small {
+    display: block;
+    color: #687386;
+    margin-bottom: 5px;
+}
+
+.stat strong {
+    font-size: 17px;
+}
+
+.note {
+    background: #f8f9fb;
+    padding: 10px;
+    border-radius: 7px;
+    margin: 12px 0;
+}
+
+.expense {
+    border-top: 1px solid #e7eaf0;
+    padding: 12px 0;
+}
+
+.expense-actions,
+.report-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.approve {
+    background: #198754;
+    color: white;
+}
+
+.reject {
+    background: #c0392b;
+    color: white;
+}
+
+textarea {
+    width: 100%;
+    min-height: 65px;
+    padding: 10px;
+    border: 1px solid #ccd4df;
+    border-radius: 7px;
+    margin-top: 8px;
+    font-family: inherit;
+}
+
+.locked {
+    color: #8a5a00;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.empty {
+    color: #687386;
+    padding: 15px 0;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div>
+        <h1>👥 Rapports des employés</h1>
+        <div class="subtitle">MT ROYAL WASH – Administration</div>
+    </div>
+
+    <div>
+        <button class="refresh-button" id="refreshButton">
+            Actualiser
+        </button>
+        <button class="back-button" id="backButton">
+            Retour
+        </button>
+    </div>
+</header>
+
+<div id="message" class="message"></div>
+
+<section class="card">
+    <h2>📋 Rapports quotidiens</h2>
+    <div id="reportsContainer">
+        Chargement des rapports...
+    </div>
+</section>
+
+<section class="card">
+    <h2>💰 Dépenses des employés</h2>
+    <div id="expensesContainer">
+        Chargement des dépenses...
+    </div>
+</section>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+    "https://cgilxwdxiakfriroixih.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_Zlne0yIcgjE_ZTe_ycFAIg_2nfxtL4r";
+
+const session = JSON.parse(
+    localStorage.getItem("mtRoyalWashAdminSession") || "null"
+);
+
+const token = session?.loginData?.access_token;
+const role = session?.loginData?.user?.role;
+
+const headers = {
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + (token || ""),
+    "Content-Type": "application/json"
+};
+
+let reports = [];
+let expenses = [];
+let profiles = [];
+
+function showMessage(text, type = "success") {
+    const box = document.getElementById("message");
+    box.textContent = text;
+    box.className = "message " + type;
+    box.style.display = "block";
+}
+
+function formatMoney(value) {
+    return Number(value || 0).toLocaleString("fr-FR") + " FCFA";
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+    return new Date(value + "T12:00:00").toLocaleDateString("fr-FR");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function profileFor(employeeId) {
+    return profiles.find(p => p.id === employeeId) || {};
+}
+
+function statusLabel(status) {
+    const labels = {
+        draft: "Brouillon",
+        submitted: "Soumis",
+        approved: "Approuvé",
+        rejected: "Rejeté",
+        pending: "En attente"
+    };
+
+    return labels[status] || status;
+}
+
+function statusClass(status) {
+    return ["draft", "submitted", "approved", "rejected"].includes(status)
+        ? status
+        : "";
+}
+
+async function apiGet(table, query) {
+    const response = await fetch(
+        SUPABASE_URL + "/rest/v1/" + table + "?" + query,
+        { headers }
+    );
+
+    if (!response.ok) {
+        throw new Error(await response.text());
+    }
+
+    return await response.json();
+}
+
+async function apiRPC(name, body) {
+    const response = await fetch(
+        SUPABASE_URL + "/rest/v1/rpc/" + name,
+        {
+            method: "POST",
+            headers,
+            body: JSON.stringify(body)
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(await response.text());
+    }
+
+    return await response.json();
+}
+
+async function loadData() {
+    document.getElementById("reportsContainer").textContent =
+        "Chargement des rapports...";
+
+    document.getElementById("expensesContainer").textContent =
+        "Chargement des dépenses...";
+
+    try {
+        const results = await Promise.all([
+            apiGet(
+                "employee_daily_reports",
+                "select=*&order=report_date.desc,created_at.desc"
+            ),
+            apiGet(
+                "employee_report_expenses",
+                "select=*&order=created_at.desc"
+            ),
+            apiGet(
+                "profiles",
+                "select=id,full_name,username,phone"
+            )
+        ]);
+
+        reports = results[0];
+        expenses = results[1];
+        profiles = results[2];
+
+        renderReports();
+        renderExpenses();
+
+    } catch (error) {
+        console.error(error);
+
+        showMessage(
+            "Erreur de chargement : " + error.message,
+            "error"
+        );
+
+        document.getElementById("reportsContainer").textContent =
+            "Impossible de charger les rapports.";
+
+        document.getElementById("expensesContainer").textContent =
+            "Impossible de charger les dépenses.";
+    }
+}
+
+function renderReports() {
+    const container = document.getElementById("reportsContainer");
+
+    if (!reports.length) {
+        container.innerHTML =
+            '<div class="empty">Aucun rapport disponible.</div>';
+        return;
+    }
+
+    container.innerHTML = reports.map(report => {
+        const employee = profileFor(report.employee_id);
+
+        const employeeName =
+            employee.full_name ||
+            employee.username ||
+            "Employé inconnu";
+
+        const reportExpenses = expenses.filter(
+            e => e.report_id === report.id
+        );
+
+        return `
+        <div class="report">
+
+            <div class="report-header">
+                <div>
+                    <h3>${escapeHTML(employeeName)}</h3>
+                    <div>${formatDate(report.report_date)}</div>
+                </div>
+
+                <span class="status ${statusClass(report.status)}">
+                    ${escapeHTML(statusLabel(report.status))}
+                </span>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <small>Véhicules</small>
+                    <strong>${Number(report.vehicles_washed || 0)}</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Chiffre d'affaires</small>
+                    <strong>${formatMoney(report.total_revenue)}</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Espèces</small>
+                    <strong>${formatMoney(report.cash_revenue)}</strong>
+                </div>
+
+                <div class="stat">
+                    <small>TMoney</small>
+                    <strong>${formatMoney(report.tmoney_revenue)}</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Flooz</small>
+                    <strong>${formatMoney(report.flooz_revenue)}</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Dépenses approuvées</small>
+                    <strong>${formatMoney(report.total_expenses)}</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Net</small>
+                    <strong>${formatMoney(report.net_amount)}</strong>
+                </div>
+            </div>
+
+            ${
+                report.employee_note
+                ? `<div class="note">
+                    <strong>Note de l'employé :</strong><br>
+                    ${escapeHTML(report.employee_note)}
+                  </div>`
+                : ""
+            }
+
+            <div>
+                <strong>Dépenses liées :</strong>
+                ${reportExpenses.length}
+            </div>
+
+            ${
+                report.status === "submitted"
+                ? `
+                <textarea
+                    id="reportNote-${report.id}"
+                    placeholder="Note administrative (facultatif)">
+                </textarea>
+
+                <div class="report-actions">
+                    <button class="approve"
+                        onclick="reviewReport('${report.id}', 'approved')">
+                        Approuver le rapport
+                    </button>
+
+                    <button class="reject"
+                        onclick="reviewReport('${report.id}', 'rejected')">
+                        Rejeter le rapport
+                    </button>
+                </div>
+                `
+                : ""
+            }
+
+        </div>
+        `;
+    }).join("");
+}
+
+function renderExpenses() {
+    const container = document.getElementById("expensesContainer");
+
+    if (!expenses.length) {
+        container.innerHTML =
+            '<div class="empty">Aucune dépense enregistrée.</div>';
+        return;
+    }
+
+    container.innerHTML = expenses.map(expense => {
+        const employee = profileFor(expense.employee_id);
+
+        const employeeName =
+            employee.full_name ||
+            employee.username ||
+            "Employé inconnu";
+
+        const report = reports.find(
+            r => r.id === expense.report_id
+        );
+
+        const canReview =
+            expense.status === "pending" &&
+            report &&
+            report.status === "submitted";
+
+        return `
+        <div class="expense">
+
+            <strong>${escapeHTML(employeeName)}</strong><br>
+
+            ${escapeHTML(expense.description)}<br>
+
+            <strong>${formatMoney(expense.amount)}</strong><br>
+
+            <small>Date : ${formatDate(expense.created_at?.slice(0, 10))}</small>
+            <br>
+
+            <span class="status ${statusClass(expense.status)}">
+                ${escapeHTML(statusLabel(expense.status))}
+            </span>
+
+            ${
+                expense.admin_note
+                ? `<div class="note">
+                    Note admin : ${escapeHTML(expense.admin_note)}
+                  </div>`
+                : ""
+            }
+
+            ${
+                canReview
+                ? `
+                <textarea
+                    id="expenseNote-${expense.id}"
+                    placeholder="Motif ou note administrative (facultatif)">
+                </textarea>
+
+                <div class="expense-actions">
+                    <button class="approve"
+                        onclick="reviewExpense('${expense.id}', 'approved')">
+                        Approuver
+                    </button>
+
+                    <button class="reject"
+                        onclick="reviewExpense('${expense.id}', 'rejected')">
+                        Rejeter
+                    </button>
+                </div>
+                `
+                : expense.status === "pending"
+                    ? `<div class="locked">
+                        En attente : le rapport associé doit d'abord être soumis.
+                       </div>`
+                    : ""
+            }
+
+        </div>
+        `;
+    }).join("");
+}
+
+async function reviewExpense(id, decision) {
+    const note = document.getElementById(
+        "expenseNote-" + id
+    )?.value.trim() || null;
+
+    const action = decision === "approved"
+        ? "approuver"
+        : "rejeter";
+
+    if (!confirm("Confirmer : " + action + " cette dépense ?")) {
+        return;
+    }
+
+    try {
+        await apiRPC("review_employee_report_expense", {
+            p_expense_id: id,
+            p_decision: decision,
+            p_admin_note: note
+        });
+
+        showMessage("Décision enregistrée.");
+        await loadData();
+
+    } catch (error) {
+        console.error(error);
+        showMessage(
+            "Erreur : " + error.message,
+            "error"
+        );
+    }
+}
+
+async function reviewReport(id, decision) {
+    const note = document.getElementById(
+        "reportNote-" + id
+    )?.value.trim() || null;
+
+    const action = decision === "approved"
+        ? "approuver"
+        : "rejeter";
+
+    if (!confirm("Confirmer : " + action + " ce rapport ?")) {
+        return;
+    }
+
+    try {
+        await apiRPC("review_employee_daily_report", {
+            p_report_id: id,
+            p_decision: decision,
+            p_admin_note: note
+        });
+
+        showMessage("Décision enregistrée.");
+        await loadData();
+
+    } catch (error) {
+        console.error(error);
+        showMessage(
+            "Erreur : " + error.message,
+            "error"
+        );
+    }
+}
+
+document.getElementById("refreshButton").addEventListener(
+    "click",
+    loadData
+);
+
+document.getElementById("backButton").addEventListener(
+    "click",
+    function() {
+        window.location.href = "dashboard.html";
+    }
+);
+
+if (!token || role !== "admin") {
+    document.body.innerHTML =
+        "<h2>Accès refusé. Veuillez vous reconnecter en tant qu'administrateur.</h2>";
+} else {
+    loadData();
+}
+</script>
+
+</body>
+</html>
