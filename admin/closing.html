@@ -405,16 +405,11 @@ async function loadPreview() {
 
     if (!response.ok || data.success !== true) {
 
-      if (response.status === 401 || response.status === 403) {
-        sessionStorage.removeItem(SESSION_KEY);
-        window.location.replace("index.html");
-        return;
-      }
-
-      throw new Error(
-        data.error || "Impossible de charger les données."
-      );
-    }
+  throw new Error(
+    "Erreur HTTP " + response.status + " : " +
+    (data.error || data.message || "Impossible de charger les données.")
+  );
+}
 
     if (data.already_closed) {
 
