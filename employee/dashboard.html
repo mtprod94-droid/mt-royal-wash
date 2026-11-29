@@ -267,6 +267,73 @@
       padding: 25px 10px;
     }
 
+.report-status {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f2f8ff;
+  color: #31516e;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.report-item {
+  background: #f2f8ff;
+  border: 1px solid #dfedfa;
+  border-radius: 11px;
+  padding: 13px;
+}
+
+.report-item span {
+  display: block;
+  color: #688198;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.report-item strong {
+  color: #1769aa;
+  font-size: 17px;
+}
+
+.report-input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce9f5;
+  border-radius: 10px;
+  font: inherit;
+  margin: 8px 0 14px;
+}
+
+.report-button {
+  width: 100%;
+  border: 0;
+  border-radius: 11px;
+  padding: 15px;
+  background: #1672b9;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.report-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.report-expense {
+  border-top: 1px solid #e8eff5;
+  padding-top: 16px;
+  margin-top: 18px;
+}
+
     @media (max-width: 380px) {
       .choice { padding: 11px 4px; }
       .choice-name { font-size: 12px; }
@@ -348,6 +415,115 @@
     </div>
   </section>
 
+  <section class="panel">
+    <h2>📑 Mon rapport journalier</h2>
+
+    <div id="reportStatus" class="report-status">
+      Chargement du rapport journalier...
+    </div>
+
+    <div class="report-grid">
+      <div class="report-item">
+        <span>Véhicules lavés</span>
+        <strong id="reportVehicles">0</strong>
+      </div>
+
+      <div class="report-item">
+        <span>Chiffre d'affaires</span>
+        <strong id="reportRevenue">0 FCFA</strong>
+      </div>
+
+      <div class="report-item">
+        <span>Cash</span>
+        <strong id="reportCash">0 FCFA</strong>
+      </div>
+
+      <div class="report-item">
+        <span>TMoney</span>
+        <strong id="reportTmoney">0 FCFA</strong>
+      </div>
+
+      <div class="report-item">
+        <span>Flooz</span>
+        <strong id="reportFlooz">0 FCFA</strong>
+      </div>
+
+      <div class="report-item">
+        <span>Dépenses approuvées</span>
+        <strong id="reportExpenses">0 FCFA</strong>
+      </div>
+    </div>
+
+    <div class="report-item">
+      <span>Net à remettre</span>
+      <strong id="reportNet">0 FCFA</strong>
+    </div>
+
+    <div class="report-expense">
+      <h2>🧾 Déclarer une dépense</h2>
+
+      <label for="expenseDescription">Motif de la dépense</label>
+      <input
+        class="report-input"
+        id="expenseDescription"
+        type="text"
+        maxlength="200"
+        placeholder="Ex. Achat de produits de lavage"
+      >
+
+      <label for="expenseAmount">Montant (FCFA)</label>
+      <input
+        class="report-input"
+        id="expenseAmount"
+        type="number"
+        min="1"
+        step="1"
+        placeholder="Ex. 1500"
+      >
+
+      <button
+        class="report-button"
+        id="addExpenseButton"
+        type="button"
+      >
+        Déclarer la dépense
+      </button>
+    </div>
+
+    <label for="employeeReportNote">Note pour l'administration</label>
+    <textarea
+      class="report-input"
+      id="employeeReportNote"
+      rows="3"
+      maxlength="1000"
+      placeholder="Ajouter une remarque..."
+    ></textarea>
+
+    <button
+      class="report-button"
+      id="refreshReportButton"
+      type="button"
+    >
+      Actualiser mon rapport
+    </button>
+
+    <button
+      class="report-button"
+      id="submitReportButton"
+      type="button"
+      disabled
+    >
+      Soumettre mon rapport
+    </button>
+
+    <div
+      id="reportMessage"
+      class="message"
+      role="status"
+      aria-live="polite"
+    ></div>
+  </section>
+  
 </main>
 
 <footer>
@@ -776,11 +952,270 @@
     sessionStorage.removeItem(SESSION_KEY);
     window.location.href = "index.html";
   });
+  
+  const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_Zlne0yIcgjE_ZTe_ycFAIg_2nfxtL4r";
+
+let currentEmployeeReport = null;
+
+function reportHeaders() {
+  return {
+    "apikey": SUPABASE_PUBLISHABLE_KEY,
+    "Authorization": "Bearer " + session.access_token,
+    "Content-Type": "application/json"
+  };
+}
+
+async function reportRequest(path, options = {}) {
+  const response = await fetch(
+    "https://cgilxwdxiakfriroixih.supabase.co/rest/v1/" + path,
+    {
+      ...options,
+      headers: {
+        ...reportHeaders(),
+        ...(options.headers || {})
+      }
+    }
+  );
+
+  const text = await response.text();
+  let data = null;
+
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = text;
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data?.message ||
+      data?.details ||
+      data?.hint ||
+      "Erreur Supabase (" + response.status + ")"
+    );
+  }
+
+  return data;
+}
+
+async function reportRpc(name, body = {}) {
+  return reportRequest("rpc/" + name, {
+    method: "POST",
+    body: JSON.stringify(body)
+  });
+}
+
+function setReportMessage(message, type) {
+  const element = document.getElementById("reportMessage");
+  element.textContent = message;
+  element.className = "message " + type;
+}
+
+function renderEmployeeReport(report) {
+  currentEmployeeReport = report;
+
+  document.getElementById("reportVehicles").textContent =
+    report.vehicles_washed || 0;
+
+  document.getElementById("reportRevenue").textContent =
+    formatMoney(report.total_revenue);
+
+  document.getElementById("reportCash").textContent =
+    formatMoney(report.cash_revenue);
+
+  document.getElementById("reportTmoney").textContent =
+    formatMoney(report.tmoney_revenue);
+
+  document.getElementById("reportFlooz").textContent =
+    formatMoney(report.flooz_revenue);
+
+  document.getElementById("reportExpenses").textContent =
+    formatMoney(report.total_expenses);
+
+  document.getElementById("reportNet").textContent =
+    formatMoney(report.net_amount);
+
+  const statusNames = {
+    draft: "Brouillon – non soumis",
+    submitted: "Envoyé – en attente de vérification",
+    approved: "Rapport approuvé",
+    rejected: "Rapport refusé"
+  };
+
+  document.getElementById("reportStatus").textContent =
+    statusNames[report.status] || report.status;
+
+  const editable = report.status === "draft";
+
+  document.getElementById("addExpenseButton").disabled = !editable;
+  document.getElementById("expenseDescription").disabled = !editable;
+  document.getElementById("expenseAmount").disabled = !editable;
+  document.getElementById("submitReportButton").disabled = !editable;
+
+  document.getElementById("submitReportButton").textContent =
+    editable ? "Soumettre mon rapport" : "Rapport déjà soumis";
+}
+
+async function loadEmployeeReport() {
+  const status = document.getElementById("reportStatus");
+
+  status.textContent = "Chargement du rapport...";
+
+  try {
+    const reportDate = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Lome",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date());
+
+    let reports = await reportRequest(
+      "employee_daily_reports?select=*&report_date=eq." +
+      reportDate +
+      "&limit=1"
+    );
+
+    if (!reports || reports.length === 0) {
+      await reportRpc("create_employee_daily_report");
+
+      reports = await reportRequest(
+        "employee_daily_reports?select=*&report_date=eq." +
+        reportDate +
+        "&limit=1"
+      );
+    }
+
+    if (!reports || reports.length === 0) {
+      throw new Error("Impossible de retrouver le rapport journalier.");
+    }
+
+    if (reports[0].status === "draft") {
+      const refreshed = await reportRpc(
+        "refresh_employee_daily_report"
+      );
+
+      renderEmployeeReport(refreshed);
+    } else {
+      renderEmployeeReport(reports[0]);
+    }
+
+    setReportMessage("Rapport chargé avec succès.", "success");
+
+  } catch (error) {
+    status.textContent = "Rapport indisponible";
+    setReportMessage(error.message, "error");
+  }
+}
+
+async function addEmployeeExpense() {
+  const description =
+    document.getElementById("expenseDescription").value.trim();
+
+  const amount = Number(
+    document.getElementById("expenseAmount").value
+  );
+
+  if (!currentEmployeeReport ||
+      currentEmployeeReport.status !== "draft") {
+    setReportMessage("Le rapport n'est plus modifiable.", "error");
+    return;
+  }
+
+  if (!description || description.length > 200) {
+    setReportMessage("Veuillez saisir le motif de la dépense.", "error");
+    return;
+  }
+
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    setReportMessage("Veuillez saisir un montant valide.", "error");
+    return;
+  }
+
+  const button = document.getElementById("addExpenseButton");
+  button.disabled = true;
+  button.textContent = "Enregistrement...";
+
+  try {
+    await reportRequest("employee_report_expenses", {
+      method: "POST",
+      headers: {
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({
+        report_id: currentEmployeeReport.id,
+        employee_id: session.user.id,
+        description,
+        amount,
+        status: "pending"
+      })
+    });
+
+    document.getElementById("expenseDescription").value = "";
+    document.getElementById("expenseAmount").value = "";
+
+    await loadEmployeeReport();
+
+    setReportMessage(
+      "Dépense déclarée. En attente de validation par l'administration.",
+      "success"
+    );
+
+  } catch (error) {
+    setReportMessage(error.message, "error");
+  } finally {
+    button.disabled = currentEmployeeReport?.status !== "draft";
+    button.textContent = "Déclarer la dépense";
+  }
+}
+
+async function submitEmployeeReport() {
+  if (!currentEmployeeReport ||
+      currentEmployeeReport.status !== "draft") {
+    setReportMessage("Ce rapport ne peut plus être soumis.", "error");
+    return;
+  }
+
+  const button = document.getElementById("submitReportButton");
+
+  if (!confirm("Voulez-vous vraiment soumettre votre rapport journalier ?")) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Envoi en cours...";
+
+  try {
+    await reportRpc("submit_employee_daily_report");
+
+    await loadEmployeeReport();
+
+    setReportMessage(
+      "Votre rapport a été soumis avec succès.",
+      "success"
+    );
+
+  } catch (error) {
+    setReportMessage(error.message, "error");
+    button.disabled = false;
+    button.textContent = "Soumettre mon rapport";
+  }
+}
+
+document.getElementById("addExpenseButton")
+  .addEventListener("click", addEmployeeExpense);
+
+document.getElementById("submitReportButton")
+  .addEventListener("click", submitEmployeeReport);
+
+document.getElementById("refreshReportButton")
+  .addEventListener("click", loadEmployeeReport);
 
   async function initializeDashboard() {
-    await loadEmployeeSettings();
-    await loadHistory();
-  }
+  await loadEmployeeSettings();
+  await loadHistory();
+  await loadEmployeeReport();
+}
 
   initializeDashboard();
 </script>
