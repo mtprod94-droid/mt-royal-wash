@@ -717,35 +717,67 @@ function playMoneySound(audioContext) {
 
     const now = audioContext.currentTime;
 
-    const notes = [
-        { frequency: 880, start: 0, duration: 0.12 },
-        { frequency: 1174.66, start: 0.13, duration: 0.14 },
-        { frequency: 1567.98, start: 0.28, duration: 0.22 }
-    ];
+    // Metallisches Kassen-Klingeln
+    const frequencies = [1200, 1800, 2450];
 
-    notes.forEach(note => {
+    frequencies.forEach((frequency, index) => {
         const oscillator = audioContext.createOscillator();
         const gain = audioContext.createGain();
 
-        oscillator.type = "sine";
-        oscillator.frequency.value = note.frequency;
-
-        gain.gain.setValueAtTime(0.0001, now + note.start);
-        gain.gain.exponentialRampToValueAtTime(
-            0.18,
-            now + note.start + 0.02
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(
+            frequency,
+            now + index * 0.035
         );
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            now + index * 0.035
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.12,
+            now + index * 0.035 + 0.008
+        );
+
         gain.gain.exponentialRampToValueAtTime(
             0.0001,
-            now + note.start + note.duration
+            now + index * 0.035 + 0.35
         );
 
         oscillator.connect(gain);
         gain.connect(audioContext.destination);
 
-        oscillator.start(now + note.start);
-        oscillator.stop(now + note.start + note.duration);
+        oscillator.start(now + index * 0.035);
+        oscillator.stop(now + index * 0.035 + 0.36);
     });
+
+    // Tiefer Münz-Abschluss
+    const coin = audioContext.createOscillator();
+    const coinGain = audioContext.createGain();
+
+    coin.type = "sine";
+    coin.frequency.setValueAtTime(650, now + 0.12);
+    coin.frequency.exponentialRampToValueAtTime(
+        180,
+        now + 0.42
+    );
+
+    coinGain.gain.setValueAtTime(0.0001, now + 0.12);
+    coinGain.gain.exponentialRampToValueAtTime(
+        0.16,
+        now + 0.14
+    );
+    coinGain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + 0.42
+    );
+
+    coin.connect(coinGain);
+    coinGain.connect(audioContext.destination);
+
+    coin.start(now + 0.12);
+    coin.stop(now + 0.43);
 }
 
 async function loadEmployeeSettings() {
