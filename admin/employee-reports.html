@@ -268,7 +268,7 @@ const SUPABASE_KEY =
     "sb_publishable_Zlne0yIcgjE_ZTe_ycFAIg_2nfxtL4r";
 
 const session = JSON.parse(
-    localStorage.getItem("mtRoyalWashAdminSession") || "null"
+    sessionStorage.getItem("mtRoyalWashAdminSession") || "null"
 );
 
 const token = session?.loginData?.access_token;
