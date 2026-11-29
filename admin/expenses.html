@@ -382,6 +382,12 @@ footer {
       placeholder="Montant en FCFA"
       required
     >
+    
+        <input
+      id="expenseDate"
+      type="date"
+      required
+    >
 
     <button class="primary" id="saveButton" type="submit">
       Enregistrer la dépense
@@ -512,7 +518,7 @@ async function loadExpenses() {
     }
 
     expenses = expenses.filter(expense => {
-      const date = getLomeDate(expense.created_at);
+      const date = expense.expense_date;
 
       if (from && date < from) return false;
       if (to && date > to) return false;
@@ -546,13 +552,9 @@ async function loadExpenses() {
       const info = document.createElement("div");
       info.className = "expense-info";
 
-      const date = new Date(expense.created_at);
-
       info.textContent =
-        expense.description + " · " +
-        date.toLocaleString("fr-FR", {
-          timeZone: "Africa/Lome"
-        });
+  expense.description + " · " +
+  new Date(expense.expense_date + "T12:00:00").toLocaleDateString("fr-FR");
 
       const amount = document.createElement("div");
       amount.className = "expense-amount";
@@ -595,8 +597,9 @@ document.getElementById("expenseForm").addEventListener(
     const description =
       document.getElementById("description").value.trim();
     const amount = Number(document.getElementById("amount").value);
+    const expenseDate = document.getElementById("expenseDate").value;
 
-    if (!category || !description || !Number.isSafeInteger(amount) || amount <= 0) {
+    if (!category || !description || !expenseDate || !Number.isSafeInteger(amount) || amount <= 0) {
       message(formMessage, "Veuillez vérifier les informations.", "error");
       return;
     }
@@ -606,10 +609,11 @@ document.getElementById("expenseForm").addEventListener(
 
     try {
       await request("POST", {
-        category,
-        description,
-        amount
-      });
+  category,
+  description,
+  amount,
+  expense_date: expenseDate
+});
 
       message(
         formMessage,
