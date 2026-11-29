@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef6ff">
+
+<title>Clôture journalière | MT ROYAL WASH</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #eaf4ff, #f7fbff);
+  color: #17324d;
+}
+
+header {
+  background: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #dce9f5;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1261a0;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #71869a;
+  margin-top: 4px;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 11px;
+  padding: 13px 17px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.logout {
+  background: #edf4fa;
+  color: #31516e;
+}
+
+main {
+  width: min(100% - 28px, 750px);
+  margin: 25px auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #1769aa;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  border: 1px solid #e1edf7;
+  box-shadow: 0 5px 22px #1e507812;
+}
+
+h1 {
+  font-size: 23px;
+  margin: 0 0 10px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 18px;
+}
+
+.muted {
+  font-size: 14px;
+  color: #71869a;
+  line-height: 1.6;
+}
+
+.status {
+  padding: 14px;
+  border-radius: 12px;
+  background: #e9f4ff;
+  color: #1769aa;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.status.success {
+  background: #e5f8ed;
+  color: #176d3b;
+}
+
+.status.error {
+  background: #fff0f0;
+  color: #b42f2f;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: #f8fbff;
+  border: 1px solid #e0ebf5;
+  border-radius: 14px;
+  padding: 17px;
+  min-width: 0;
+}
+
+.card.primary {
+  background: #1769aa;
+  border-color: #1769aa;
+  color: white;
+}
+
+.label {
+  color: #71869a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.card.primary .label {
+  color: #e5f2ff;
+}
+
+.value {
+  margin-top: 11px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #1769aa;
+  overflow-wrap: anywhere;
+}
+
+.card.primary .value {
+  color: white;
+}
+
+.payment {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf2f6;
+  font-size: 14px;
+}
+
+.payment:last-child {
+  border-bottom: 0;
+}
+
+.payment strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.primary-button {
+  width: 100%;
+  background: #1769aa;
+  color: white;
+  margin-top: 15px;
+}
+
+.closing-button {
+  width: 100%;
+  background: #dce3e9;
+  color: #657789;
+  margin-top: 12px;
+}
+
+.warning {
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 11px;
+  background: #fff7e5;
+  color: #8b6418;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #8497a8;
+  font-size: 12px;
+  padding: 25px;
+}
+
+@media (max-width: 380px) {
+  main {
+    width: calc(100% - 22px);
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .value {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="brand">MT ROYAL WASH</div>
+    <div class="subtitle">ESPACE ADMINISTRATEUR</div>
+  </div>
+
+  <button class="logout" id="logout">
+    Déconnexion
+  </button>
+</header>
+
+<main>
+
+<a class="back" href="dashboard.html">
+  ← Retour au tableau de bord
+</a>
+
+<section class="panel">
+  <h1>🔒 Clôture journalière</h1>
+
+  <p class="muted">
+    Vérifiez les chiffres de la journée avant de procéder
+    à la clôture définitive.
+  </p>
+
+  <div id="date" class="status">
+    Chargement de la date...
+  </div>
+</section>
+
+<section class="panel">
+  <h2>📊 Résumé de la journée</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="label">🚗 Véhicules lavés</div>
+      <div class="value" id="washes">—</div>
+    </div>
+
+    <div class="card">
+      <div class="label">💰 Chiffre d'affaires</div>
+      <div class="value" id="revenue">—</div>
+    </div>
+
+    <div class="card">
+      <div class="label">💸 Dépenses</div>
+      <div class="value" id="expenses">—</div>
+    </div>
+
+    <div class="card primary">
+      <div class="label">📈 Bénéfice net</div>
+      <div class="value" id="profit">—</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="panel">
+  <h2>💳 Répartition des paiements</h2>
+
+  <div class="payment">
+    <span>💵 Cash</span>
+    <strong id="cash">—</strong>
+  </div>
+
+  <div class="payment">
+    <span>📱 TMoney</span>
+    <strong id="tmoney">—</strong>
+  </div>
+
+  <div class="payment">
+    <span>📱 Flooz</span>
+    <strong id="flooz">—</strong>
+  </div>
+</section>
+
+<section class="panel">
+
+  <h2>⚙️ Actions</h2>
+
+  <button class="primary-button" id="refresh">
+    🔄 Actualiser la prévisualisation
+  </button>
+
+  <button class="closing-button" id="closeButton" disabled>
+    🔒 Clôture définitive (désactivée)
+  </button>
+
+  <div class="warning">
+    ⚠️ La clôture définitive n'est pas encore activée.
+    Nous devons d'abord vérifier que tous les chiffres
+    de la prévisualisation correspondent aux données.
+  </div>
+
+  <div id="message" class="status" style="margin-top:15px">
+    Chargement...
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  BY MAISON TRAORÉ · MT ROYAL WASH
+</footer>
+
+<script>
+const API =
+"https://cgilxwdxiakfriroixih.supabase.co/supabase/functions/v1/";
+
+const SESSION_KEY = "mtRoyalWashAdminSession";
+
+let session = null;
+
+try {
+  session = JSON.parse(
+    sessionStorage.getItem(SESSION_KEY)
+  );
+} catch (error) {
+  session = null;
+}
+
+if (
+  !session ||
+  !session.access_token ||
+  !session.user ||
+  session.user.role !== "admin"
+) {
+  window.location.replace("index.html");
+}
+
+const messageElement =
+  document.getElementById("message");
+
+const refreshButton =
+  document.getElementById("refresh");
+
+function money(value) {
+  return Number(value || 0).toLocaleString("fr-FR") + " FCFA";
+}
+
+function showMessage(text, type = "") {
+  messageElement.textContent = text;
+  messageElement.className = "status";
+
+  if (type) {
+    messageElement.classList.add(type);
+  }
+}
+
+async function loadPreview() {
+
+  refreshButton.disabled = true;
+  refreshButton.textContent = "Chargement...";
+
+  showMessage("Chargement de la prévisualisation...");
+
+  try {
+
+    const response = await fetch(API + "admin-closing", {
+      method: "POST",
+
+      headers: {
+        "Authorization": "Bearer " + session.access_token,
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        action: "preview"
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.success !== true) {
+
+      if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem(SESSION_KEY);
+        window.location.replace("index.html");
+        return;
+      }
+
+      throw new Error(
+        data.error || "Impossible de charger les données."
+      );
+    }
+
+    if (data.already_closed) {
+
+      const closing = data.closing;
+
+      document.getElementById("date").textContent =
+        "🔒 Journée clôturée : " + closing.closing_date;
+
+      document.getElementById("washes").textContent =
+        Number(closing.vehicles_washed || 0);
+
+      document.getElementById("revenue").textContent =
+        money(closing.total_revenue);
+
+      document.getElementById("expenses").textContent =
+        money(closing.total_expenses);
+
+      document.getElementById("profit").textContent =
+        money(closing.net_profit);
+
+      document.getElementById("cash").textContent =
+        money(closing.cash_revenue);
+
+      document.getElementById("tmoney").textContent =
+        money(closing.tmoney_revenue);
+
+      document.getElementById("flooz").textContent =
+        money(closing.flooz_revenue);
+
+      document.getElementById("closeButton").textContent =
+        "🔒 Journée déjà clôturée";
+
+      document.getElementById("closeButton").disabled = true;
+
+      showMessage(
+        "Cette journée est déjà clôturée. Les chiffres affichés proviennent de la clôture enregistrée.",
+        "success"
+      );
+
+      return;
+    }
+
+    const preview = data.preview;
+
+    if (!preview) {
+      throw new Error("Les données de prévisualisation sont absentes.");
+    }
+
+    document.getElementById("date").textContent =
+      "📅 Date : " + data.date;
+
+    document.getElementById("washes").textContent =
+      Number(preview.vehicles_washed || 0);
+
+    document.getElementById("revenue").textContent =
+      money(preview.total_revenue);
+
+    document.getElementById("expenses").textContent =
+      money(preview.total_expenses);
+
+    document.getElementById("profit").textContent =
+      money(preview.net_profit);
+
+    document.getElementById("cash").textContent =
+      money(preview.cash_revenue);
+
+    document.getElementById("tmoney").textContent =
+      money(preview.tmoney_revenue);
+
+    document.getElementById("flooz").textContent =
+      money(preview.flooz_revenue);
+
+    showMessage(
+      "Prévisualisation chargée. Aucun jour n'a été clôturé.",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error("Erreur clôture :", error);
+
+    showMessage(
+      "Erreur : " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    refreshButton.disabled = false;
+    refreshButton.textContent =
+      "🔄 Actualiser la prévisualisation";
+  }
+}
+
+refreshButton.addEventListener("click", loadPreview);
+
+document.getElementById("logout").addEventListener(
+  "click",
+  function() {
+    sessionStorage.removeItem(SESSION_KEY);
+    window.location.replace("index.html");
+  }
+);
+
+loadPreview();
+</script>
+
+</body>
+</html>
