@@ -1277,63 +1277,8 @@ async function loadEmployeeSettings() {
   } finally {
     registerButton.disabled = false;
     registerButton.textContent = "Enregistrer le lavage";
-    
-        }
-    }
-} catch (error) {
-    console.warn("Audio non disponible :", error);
-}
-
-    registerButton.disabled = true;
-    registerButton.textContent = "Enregistrement en cours...";
-
-    try {
-      const response = await fetch(
-        SUPABASE_FUNCTIONS + "register-wash",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + session.access_token
-          },
-          body: JSON.stringify({
-            vehicle_type: selectedVehicle,
-            payment_method: selectedPayment
-          })
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || "Erreur lors de l'enregistrement.");
-      }
-
-      showMessage("Lavage enregistré avec succès !", "success");
-
-playMoneySound();
-
-      selectedVehicle = null;
-      selectedPayment = null;
-      selectedPrice = 0;
-
-      document.querySelectorAll(".choice").forEach(button => {
-        button.classList.remove("selected");
-        button.setAttribute("aria-pressed", "false");
-      });
-
-      priceElement.textContent = "0 FCFA";
-
-      await loadHistory();
-
-    } catch (error) {
-      showMessage(error.message, "error");
-
-    } finally {
-      registerButton.disabled = false;
-      registerButton.textContent = "Enregistrer le lavage";
-    }
-  });
+  }
+});
 
   document.getElementById("logoutButton").addEventListener("click", function() {
     sessionStorage.removeItem(SESSION_KEY);
