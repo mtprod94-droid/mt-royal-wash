@@ -384,8 +384,87 @@
     <h2>🚗 Enregistrer un lavage</h2>
 
     <div class="section-label">
-      1. Choisir le véhicule
+  1. Identifier le client et le véhicule
+</div>
+
+<div class="customer-box">
+
+  <label for="licensePlate">Numéro d'immatriculation</label>
+
+  <input
+    id="licensePlate"
+    class="report-input"
+    type="text"
+    maxlength="20"
+    placeholder="Ex. TG 1234 AB"
+    autocomplete="off"
+    style="text-transform:uppercase"
+  >
+
+  <input
+    id="plateCamera"
+    type="file"
+    accept="image/*"
+    capture="environment"
+    hidden
+  >
+
+  <button
+    type="button"
+    class="report-button"
+    id="cameraButton"
+  >
+    📸 Scanner avec la caméra
+  </button>
+
+  <button
+    type="button"
+    class="report-button"
+    id="searchPlateButton"
+  >
+    🔍 Rechercher le véhicule
+  </button>
+
+  <div id="plateMessage" class="message"></div>
+
+  <div id="customerFields" style="display:none;margin-top:18px">
+
+    <label for="customerName">Nom du client</label>
+
+    <input
+      id="customerName"
+      class="report-input"
+      type="text"
+      maxlength="150"
+      placeholder="Nom du client"
+    >
+
+    <label for="customerPhone">Téléphone</label>
+
+    <input
+      id="customerPhone"
+      class="report-input"
+      type="tel"
+      maxlength="30"
+      placeholder="Numéro de téléphone"
+    >
+
+    <div id="customerStatus" class="report-status">
+      Nouveau client
     </div>
+
+    <label style="display:flex;gap:9px;align-items:center;margin-top:12px">
+      <input type="checkbox" id="confirmPhoneUpdate" hidden>
+      <span id="phoneUpdateText"></span>
+    </label>
+
+  </div>
+
+</div>
+
+<div class="section-label" style="margin-top:24px">
+  2. Choisir le véhicule
+</div>
 
     <div class="choices" id="vehicleChoices"></div>
 
@@ -530,6 +609,7 @@
   BY MAISON TRAORÉ · Votre véhicule mérite le meilleur.
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
   const SUPABASE_FUNCTIONS =
     "https://cgilxwdxiakfriroixih.supabase.co/functions/v1/";
@@ -556,6 +636,197 @@
   let selectedVehicle = null;
   let selectedPayment = null;
   let selectedPrice = 0;
+  
+  let knownCustomer = false;
+let originalCustomerPhone = "";
+let customerVehicleId = null;
+
+const licensePlateInput = document.getElementById("licensePlate");
+const customerNameInput = document.getElementById("customerName");
+const customerPhoneInput = document.getElementById("customerPhone");
+const customerFields = document.getElementById("customerFields");
+const plateMessage = document.getElementById("plateMessage");
+
+function normalizePlate(value) {
+  return value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+function showPlateMessage(message, type) {
+  plateMessage.textContent = message;
+  plateMessage.className = "message " + type;
+}
+
+function resetCustomer() {
+  knownCustomer = false;
+  customerVehicleId = null;
+  originalCustomerPhone = "";
+
+  customerNameInput.value = "";
+  customerNameInput.readOnly = false;
+
+  customerPhoneInput.value = "";
+
+  document.getElementById("customerStatus").textContent =
+    "Nouveau client";
+
+  document.getElementById("confirmPhoneUpdate").checked = false;
+  document.getElementById("phoneUpdateText").textContent = "";
+
+  customerFields.style.display = "none";
+}
+
+async function searchCustomerVehicle() {
+  const plate = licensePlateInput.value.trim();
+
+  if (normalizePlate(plate).length < 3) {
+    showPlateMessage("Veuillez saisir un numéro valide.", "error");
+    return;
+  }
+
+  const button = document.getElementById("searchPlateButton");
+  button.disabled = true;
+  button.textContent = "Recherche...";
+
+  try {
+    const response = await fetch(
+      "https://cgilxwdxiakfriroixih.supabase.co/rest/v1/rpc/lookup_customer_vehicle",
+      {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": "Bearer " + session.access_token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_license_plate: plate
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Erreur lors de la recherche.");
+    }
+
+    resetCustomer();
+    customerFields.style.display = "block";
+
+    if (data && data.length > 0) {
+      const customer = data[0];
+
+      knownCustomer = true;
+      customerVehicleId = customer.customer_vehicle_id;
+      originalCustomerPhone = customer.phone || "";
+
+      customerNameInput.value = customer.full_name || "";
+      customerNameInput.readOnly = true;
+
+      customerPhoneInput.value = customer.phone || "";
+
+      document.getElementById("customerStatus").textContent =
+        "Client déjà enregistré";
+
+      document.getElementById("phoneUpdateText").textContent =
+        "Confirmer le changement du numéro de téléphone";
+
+      document.getElementById("confirmPhoneUpdate").hidden = false;
+
+      const vehicleButton = document.querySelector(
+        '#vehicleChoices button[data-value="' +
+        customer.vehicle_type +
+        '"]'
+      );
+
+      if (vehicleButton) {
+        vehicleButton.click();
+      }
+
+      showPlateMessage(
+        "Véhicule trouvé. Les informations du client sont chargées.",
+        "success"
+      );
+
+    } else {
+      customerNameInput.readOnly = false;
+
+      document.getElementById("customerStatus").textContent =
+        "Nouveau client";
+
+      document.getElementById("confirmPhoneUpdate").hidden = true;
+
+      showPlateMessage(
+        "Aucun véhicule trouvé. Veuillez enregistrer le nouveau client.",
+        "success"
+      );
+    }
+
+  } catch (error) {
+    showPlateMessage(error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "🔍 Rechercher le véhicule";
+  }
+}
+
+document.getElementById("searchPlateButton")
+  .addEventListener("click", searchCustomerVehicle);
+
+licensePlateInput.addEventListener("input", () => {
+  resetCustomer();
+  plateMessage.textContent = "";
+  plateMessage.className = "message";
+});
+
+document.getElementById("cameraButton")
+  .addEventListener("click", () => {
+    document.getElementById("plateCamera").click();
+  });
+
+document.getElementById("plateCamera")
+  .addEventListener("change", async function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    showPlateMessage(
+      "Lecture du numéro d'immatriculation...",
+      "success"
+    );
+
+    try {
+      if (!window.Tesseract) {
+        throw new Error("Le scanner OCR n'est pas disponible.");
+      }
+
+      const result = await Tesseract.recognize(file, "eng");
+
+      const recognized = result.data.text
+        .toUpperCase()
+        .replace(/[^A-Z0-9 -]/g, "")
+        .trim();
+
+      if (normalizePlate(recognized).length < 3) {
+        throw new Error(
+          "Lecture impossible. Veuillez saisir le numéro manuellement."
+        );
+      }
+
+      licensePlateInput.value = recognized;
+
+      showPlateMessage(
+        "Numéro détecté. Vérifiez-le puis lancez la recherche.",
+        "success"
+      );
+
+    } catch (error) {
+      showPlateMessage(error.message, "error");
+
+    } finally {
+      this.value = "";
+    }
+  });
 
   let prices = {};
   let paymentMethods = {};
@@ -898,36 +1169,116 @@ async function loadEmployeeSettings() {
   }
 
   registerButton.addEventListener("click", async function() {
-    clearMessage();
+  clearMessage();
 
-    if (!settingsLoaded) {
-      showMessage("Les paramètres ne sont pas disponibles.", "error");
-      return;
+  if (!settingsLoaded) {
+    showMessage("Les paramètres ne sont pas disponibles.", "error");
+    return;
+  }
+
+  if (!licensePlateInput.value.trim()) {
+    showMessage("Veuillez saisir le numéro d'immatriculation.", "error");
+    return;
+  }
+
+  if (!customerFields.style.display ||
+      customerFields.style.display === "none") {
+    showMessage("Veuillez rechercher le véhicule d'abord.", "error");
+    return;
+  }
+
+  if (!customerNameInput.value.trim() ||
+      !customerPhoneInput.value.trim()) {
+    showMessage("Veuillez compléter les informations du client.", "error");
+    return;
+  }
+
+  if (!selectedVehicle || !prices[selectedVehicle]) {
+    showMessage("Veuillez choisir un véhicule.", "error");
+    return;
+  }
+
+  if (!selectedPayment || paymentMethods[selectedPayment] !== true) {
+    showMessage("Veuillez choisir un mode de paiement actif.", "error");
+    return;
+  }
+
+  const phoneChanged =
+    knownCustomer &&
+    customerPhoneInput.value.trim() !== originalCustomerPhone;
+
+  if (phoneChanged &&
+      !document.getElementById("confirmPhoneUpdate").checked) {
+    showMessage(
+      "Veuillez confirmer le changement du numéro de téléphone.",
+      "error"
+    );
+    return;
+  }
+
+  registerButton.disabled = true;
+  registerButton.textContent = "Enregistrement en cours...";
+
+  try {
+    const response = await fetch(
+      SUPABASE_FUNCTIONS + "register-wash",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + session.access_token
+        },
+        body: JSON.stringify({
+          full_name: customerNameInput.value.trim(),
+          phone: customerPhoneInput.value.trim(),
+          license_plate: licensePlateInput.value.trim(),
+          vehicle_type: selectedVehicle,
+          payment_method: selectedPayment,
+          update_phone: phoneChanged
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error || "Erreur lors de l'enregistrement."
+      );
     }
 
-    if (!selectedVehicle || !prices[selectedVehicle]) {
-      showMessage("Veuillez choisir un véhicule.", "error");
-      return;
-    }
+    showMessage(
+      "Lavage enregistré avec succès !",
+      "success"
+    );
 
-    if (!selectedPayment || paymentMethods[selectedPayment] !== true) {
-      showMessage("Veuillez choisir un mode de paiement actif.", "error");
-      return;
-    }
+    playMoneySound();
 
-let moneyAudioContext = null;
+    selectedVehicle = null;
+    selectedPayment = null;
+    selectedPrice = 0;
 
-try {
-    const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
+    document.querySelectorAll(".choice").forEach(button => {
+      button.classList.remove("selected");
+      button.setAttribute("aria-pressed", "false");
+    });
 
-    if (AudioContextClass) {
-        moneyAudioContext = new AudioContextClass();
+    priceElement.textContent = "0 FCFA";
 
-        if (moneyAudioContext.state === "suspended") {
-            moneyAudioContext.resume().catch(error => {
-                console.warn("Audio non disponible :", error);
-            });
+    licensePlateInput.value = "";
+    resetCustomer();
+
+    await loadHistory();
+    await loadEmployeeReport();
+
+  } catch (error) {
+    showMessage(error.message, "error");
+
+  } finally {
+    registerButton.disabled = false;
+    registerButton.textContent = "Enregistrer le lavage";
+  }
+});
         }
     }
 } catch (error) {
