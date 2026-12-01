@@ -4,451 +4,834 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paramètres – MT ROYAL WASH</title>
-
 <style>
-:root {
-  --blue:#123b68;
-  --gold:#d6ad55;
-  --bg:#f3f6fa;
-  --text:#172b43;
-  --muted:#718096;
-  --white:#fff;
-}
+:root{--blue:#123b68;--blue2:#174d7d;--gold:#d6ad55;--bg:#f3f6fa;--text:#172b43;--muted:#718096;--white:#fff;--line:#e7edf3}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header{
-  background:linear-gradient(120deg,#0b2545,#174d7d);
-  color:white;
-  padding:24px 18px;
-}
-.header-inner,.container{
-  max-width:850px;
-  margin:auto;
-}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(120deg,#0b2545,#174d7d);color:#fff;padding:24px 18px}
+.header-inner,.container{max-width:900px;margin:auto}
 header h1{margin:0 0 7px;font-size:24px}
 header p{margin:0;color:#d8e5f2;font-size:14px}
-.back{
-  display:inline-block;
-  margin-top:16px;
-  padding:10px 15px;
-  border:1px solid #ffffff66;
-  border-radius:8px;
-  color:white;
-  text-decoration:none;
-  font-size:14px;
-}
-.container{padding:22px 16px 40px}
-.panel{
-  background:white;
-  border-radius:13px;
-  padding:20px;
-  margin-bottom:17px;
-  box-shadow:0 3px 12px #142b4510;
-}
+.back{display:inline-block;margin-top:16px;padding:10px 15px;border:1px solid #ffffff66;border-radius:8px;color:#fff;text-decoration:none;font-size:14px}
+.container{padding:22px 16px 45px}
+.panel{background:#fff;border-radius:13px;padding:20px;margin-bottom:17px;box-shadow:0 3px 12px #142b4510}
 .panel h2{font-size:18px;margin:0 0 18px}
 .field{margin-bottom:15px}
-.field label{
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin-bottom:7px;
-}
-.field input{
-  width:100%;
-  padding:13px;
-  border:1px solid #d8e0e9;
-  border-radius:8px;
-  font-size:15px;
-  outline:none;
-}
-.field input:focus{
-  border-color:var(--blue);
-}
-.price-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:13px 0;
-  border-bottom:1px solid #edf0f4;
-}
-.price-row:last-child{border:0}
-.price-row label{font-weight:bold;font-size:14px}
-.price-row input{
-  width:125px;
-  padding:11px;
-  border:1px solid #d8e0e9;
-  border-radius:8px;
-  font-size:15px;
-  text-align:right;
-}
-.payment-option{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:14px 0;
-  border-bottom:1px solid #edf0f4;
-}
-.payment-option:last-child{border:0}
-.payment-option label{font-weight:bold}
-.payment-option input{
-  width:21px;
-  height:21px;
-  accent-color:var(--blue);
-}
-.save-button{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:9px;
-  background:var(--blue);
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.save-button:disabled{
-  opacity:.6;
-  cursor:wait;
-}
-#status{
-  display:none;
-  padding:13px;
-  margin-bottom:15px;
-  border-radius:8px;
-  font-size:14px;
-}
-#status.success{
-  display:block;
-  background:#e5f7ec;
-  color:#176b38;
-}
-#status.error{
-  display:block;
-  background:#fdeaea;
-  color:#a32626;
-}
-.note{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:12px;
-  line-height:1.5;
-}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d8e0e9;border-radius:8px;font-size:15px;background:#fff;color:var(--text)}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #d6ad5555;border-color:var(--blue)}
+.form-grid{display:grid;grid-template-columns:1fr;gap:0 16px}
+.price-row,.payment-option{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #edf0f4}
+.price-row:last-child,.payment-option:last-child{border:0}
+.price-row label,.payment-option label{font-weight:bold;font-size:14px}
+.price-row input{width:130px;padding:11px;border:1px solid #d8e0e9;border-radius:8px;font-size:15px;text-align:right}
+.payment-option input{width:21px;height:21px;accent-color:var(--blue)}
+.note{color:var(--muted);font-size:12px;margin-top:12px;line-height:1.5}
+.primary,.secondary,.danger{border:0;border-radius:8px;padding:12px 15px;font-weight:bold;font-size:14px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#eaf0f6;color:var(--blue)}
+.danger{background:#fff0f0;color:#a32626}
+.primary:disabled,.secondary:disabled{opacity:.6;cursor:wait}
+.save-button{width:100%;padding:15px;font-size:16px}
+#status{display:none;padding:13px;margin-bottom:15px;border-radius:8px;font-size:14px}
+#status.success{display:block;background:#e5f7ec;color:#176b38}
+#status.error{display:block;background:#fdeaea;color:#a32626}
+.offer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.offer-list{display:grid;gap:12px}
+.offer-card{border:1px solid var(--line);border-radius:10px;padding:15px;background:#fff}
+.offer-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.offer-title{font-weight:bold;font-size:16px;margin-bottom:5px}
+.offer-meta{font-size:12px;color:var(--muted);line-height:1.6}
+.badge{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+.badge.on{background:#e5f7ec;color:#176b38}
+.badge.off{background:#edf0f4;color:#586779}
+.offer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.offer-form{display:none;border-top:1px solid var(--line);margin-top:17px;padding-top:17px}
+.offer-form.open{display:block}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap}
+.empty{padding:20px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:9px;font-size:14px}
 @media(min-width:650px){
-  .form-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:0 16px;
-  }
+.form-grid{grid-template-columns:1fr 1fr}
+.offer-fields{grid-template-columns:1fr 1fr}
+.field.full{grid-column:1/-1}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="header-inner">
-    <h1>⚙️ Paramètres</h1>
-    <p>MT ROYAL WASH – Configuration de l'entreprise</p>
-    <a class="back" href="dashboard.html">← Retour au tableau de bord</a>
-  </div>
+<div class="header-inner">
+<h1>⚙️ Paramètres</h1>
+<p>MT ROYAL WASH – Configuration de l'entreprise</p>
+<a class="back" href="dashboard.html">← Retour au tableau de bord</a>
+</div>
 </header>
 
 <main class="container">
+<div id="status" role="status" aria-live="polite"></div>
 
-  <div id="status" role="status" aria-live="polite"></div>
+<section class="panel">
+<h2>🏢 Informations de l'entreprise</h2>
+<div class="form-grid">
+<div class="field">
+<label for="companyName">Nom de l'entreprise</label>
+<input id="companyName" type="text" value="MT ROYAL WASH">
+</div>
+<div class="field">
+<label for="phone">Téléphone</label>
+<input id="phone" type="tel" placeholder="Numéro de téléphone">
+</div>
+<div class="field">
+<label for="whatsapp">WhatsApp</label>
+<input id="whatsapp" type="tel" placeholder="Numéro WhatsApp">
+</div>
+<div class="field">
+<label for="address">Adresse / Localisation</label>
+<input id="address" type="text" placeholder="Adresse de l'entreprise">
+</div>
+<div class="field">
+<label for="openingHours">Horaires d'ouverture</label>
+<input id="openingHours" type="text" placeholder="Ex. 08h00 – 19h00">
+</div>
+<div class="field">
+<label for="logoUrl">Lien du logo</label>
+<input id="logoUrl" type="url" placeholder="https://...">
+</div>
+</div>
+</section>
 
-  <section class="panel">
-    <h2>🏢 Informations de l'entreprise</h2>
+<section class="panel">
+<h2>🚗 Tarifs de lavage</h2>
+<div class="price-row">
+<label for="priceMoto">Moto (FCFA)</label>
+<input id="priceMoto" type="number" min="0" step="1" value="500">
+</div>
+<div class="price-row">
+<label for="priceSmallCar">Small Car (FCFA)</label>
+<input id="priceSmallCar" type="number" min="0" step="1" value="2000">
+</div>
+<div class="price-row">
+<label for="priceSuv">SUV (FCFA)</label>
+<input id="priceSuv" type="number" min="0" step="1" value="2500">
+</div>
+<p class="note">Les nouveaux lavages utilisent les tarifs actuellement enregistrés. Les transactions déjà effectuées conservent leurs montants d'origine.</p>
+</section>
 
-    <div class="form-grid">
-      <div class="field">
-        <label for="companyName">Nom de l'entreprise</label>
-        <input id="companyName" type="text" value="MT ROYAL WASH">
-      </div>
+<section class="panel" id="servicesPanel">
+<div class="offer-toolbar">
+<h2 style="margin:0">🧽 Services &amp; Tarifs</h2>
+<button class="primary" id="newServiceButton" type="button">＋ Nouveau service</button>
+</div>
+<p class="note" style="margin:0 0 15px">Gérez ici les prestations supplémentaires proposées par MT ROYAL WASH. Ces services sont distincts des tarifs de lavage Moto, Small Car et SUV.</p>
+<div id="serviceList" class="offer-list">
+<div class="empty">Chargement des services…</div>
+</div>
 
-      <div class="field">
-        <label for="phone">Téléphone</label>
-        <input id="phone" type="tel" placeholder="Numéro de téléphone">
-      </div>
+<div id="serviceForm" class="offer-form">
+<h3 id="serviceFormTitle" style="margin:0 0 15px">Créer un service</h3>
+<div class="form-grid offer-fields">
+<div class="field">
+<label for="serviceName">Nom du service *</label>
+<input id="serviceName" maxlength="100" type="text" placeholder="Ex. Nettoyage intérieur">
+</div>
+<div class="field">
+<label for="servicePrice">Prix (FCFA) *</label>
+<input id="servicePrice" type="number" min="0" step="1" placeholder="Ex. 1500">
+</div>
+<div class="field">
+<label for="serviceOrder">Ordre d'affichage *</label>
+<input id="serviceOrder" type="number" min="1" max="9999" step="1" value="1">
+</div>
+<div class="field">
+<label for="serviceActive">Statut</label>
+<select id="serviceActive">
+<option value="true">Actif</option>
+<option value="false">Inactif</option>
+</select>
+</div>
+<div class="field full">
+<label for="serviceDescription">Description</label>
+<textarea id="serviceDescription" maxlength="1000" placeholder="Description du service (facultatif)"></textarea>
+</div>
+</div>
+<div class="form-actions">
+<button class="primary" id="saveServiceButton" type="button">Enregistrer le service</button>
+<button class="secondary" id="cancelServiceButton" type="button">Annuler</button>
+</div>
+</div>
+</section>
 
-      <div class="field">
-        <label for="whatsapp">WhatsApp</label>
-        <input id="whatsapp" type="tel" placeholder="Numéro WhatsApp">
-      </div>
+<section class="panel">
+<h2>💳 Moyens de paiement</h2>
+<div class="payment-option">
+<label for="cash">Espèces (Cash)</label>
+<input id="cash" type="checkbox" checked>
+</div>
+<div class="payment-option">
+<label for="tmoney">TMoney</label>
+<input id="tmoney" type="checkbox" checked>
+</div>
+<div class="payment-option">
+<label for="flooz">Flooz</label>
+<input id="flooz" type="checkbox" checked>
+</div>
+</section>
 
-      <div class="field">
-        <label for="address">Adresse / Localisation</label>
-        <input id="address" type="text" placeholder="Adresse de l'entreprise">
-      </div>
+<button class="primary save-button" id="saveButton" type="button">💾 Enregistrer les paramètres</button>
 
-      <div class="field">
-        <label for="openingHours">Horaires d'ouverture</label>
-        <input id="openingHours" type="text" placeholder="Ex. 08h00 – 19h00">
-      </div>
+<section class="panel" style="margin-top:20px">
+<div class="offer-toolbar">
+<h2 style="margin:0">🎁 Offres & Promotions</h2>
+<button class="primary" id="newOfferButton" type="button">＋ Nouvelle offre</button>
+</div>
+<p class="note" style="margin:0 0 15px">Les offres actives sont appliquées automatiquement lors de l'enregistrement d'un nouveau lavage, selon le type de véhicule, les dates et la priorité. En cas de plusieurs offres éligibles, la priorité la plus petite est sélectionnée.</p>
+<div id="offerList" class="offer-list">
+<div class="empty">Chargement des offres…</div>
+</div>
 
-      <div class="field">
-        <label for="logoUrl">Lien du logo</label>
-        <input id="logoUrl" type="url" placeholder="https://...">
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>🚗 Tarifs de lavage</h2>
-
-    <div class="price-row">
-      <label for="priceMoto">Moto (FCFA)</label>
-      <input id="priceMoto" type="number" min="0" step="1" value="500">
-    </div>
-
-    <div class="price-row">
-      <label for="priceSmallCar">Small Car (FCFA)</label>
-      <input id="priceSmallCar" type="number" min="0" step="1" value="2000">
-    </div>
-
-    <div class="price-row">
-      <label for="priceSuv">SUV (FCFA)</label>
-      <input id="priceSuv" type="number" min="0" step="1" value="2500">
-    </div>
-
-    <p class="note">
-      Ces tarifs sont enregistrés dans les paramètres.
-      Ils ne modifient pas automatiquement les tarifs utilisés
-      par les autres pages de l'application.
-    </p>
-  </section>
-
-  <section class="panel">
-    <h2>💳 Moyens de paiement</h2>
-
-    <div class="payment-option">
-      <label for="cash">Espèces (Cash)</label>
-      <input id="cash" type="checkbox" checked>
-    </div>
-
-    <div class="payment-option">
-      <label for="tmoney">TMoney</label>
-      <input id="tmoney" type="checkbox" checked>
-    </div>
-
-    <div class="payment-option">
-      <label for="flooz">Flooz</label>
-      <input id="flooz" type="checkbox" checked>
-    </div>
-  </section>
-
-  <button class="save-button" id="saveButton" type="button">
-    💾 Enregistrer les paramètres
-  </button>
+<div id="offerForm" class="offer-form">
+<h3 id="offerFormTitle" style="margin:0 0 15px">Créer une offre</h3>
+<div class="form-grid offer-fields">
+<div class="field">
+<label for="offerName">Nom de l'offre *</label>
+<input id="offerName" maxlength="100" type="text" placeholder="Ex. Promotion week-end">
+</div>
+<div class="field">
+<label for="offerVehicle">Type de véhicule</label>
+<select id="offerVehicle">
+<option value="">Tous les véhicules</option>
+<option value="moto">Moto</option>
+<option value="small_car">Small Car</option>
+<option value="suv">SUV</option>
+</select>
+</div>
+<div class="field">
+<label for="offerDiscountType">Type de réduction</label>
+<select id="offerDiscountType">
+<option value="percentage">Pourcentage (%)</option>
+<option value="fixed_amount">Montant fixe à déduire (FCFA)</option>
+<option value="fixed_price">Prix final fixe (FCFA)</option>
+</select>
+</div>
+<div class="field">
+<label for="offerDiscountValue">Valeur de réduction *</label>
+<input id="offerDiscountValue" type="number" min="1" step="1" placeholder="Ex. 10">
+</div>
+<div class="field">
+<label for="offerPriority">Priorité (1 = prioritaire) *</label>
+<input id="offerPriority" type="number" min="1" max="9999" step="1" value="1">
+</div>
+<div class="field">
+<label for="offerActive">Statut</label>
+<select id="offerActive">
+<option value="true">Active</option>
+<option value="false">Inactive</option>
+</select>
+</div>
+<div class="field">
+<label for="offerStart">Date de début *</label>
+<input id="offerStart" type="date">
+</div>
+<div class="field">
+<label for="offerEnd">Date de fin *</label>
+<input id="offerEnd" type="date">
+</div>
+<div class="field full">
+<label for="offerDescription">Description</label>
+<textarea id="offerDescription" maxlength="1000" placeholder="Détails de l'offre (facultatif)"></textarea>
+</div>
+</div>
+<div class="form-actions">
+<button class="primary" id="saveOfferButton" type="button">Enregistrer l'offre</button>
+<button class="secondary" id="cancelOfferButton" type="button">Annuler</button>
+</div>
+</div>
+</section>
 
 </main>
-
 <script>
 (function(){
+"use strict";
 
-  const SESSION_KEY = "mtRoyalWashAdminSession";
+const SESSION_KEY="mtRoyalWashAdminSession";
+const FUNCTION_URL="https://cgilxwdxiakfriroixih.supabase.co/functions/v1/admin-settings";
 
-  const FUNCTION_URL =
-    "https://cgilxwdxiakfriroixih.supabase.co/functions/v1/admin-settings";
+const statusBox=document.getElementById("status");
+const saveButton=document.getElementById("saveButton");
+const offerList=document.getElementById("offerList");
+const offerForm=document.getElementById("offerForm");
+const saveOfferButton=document.getElementById("saveOfferButton");
+const serviceList=document.getElementById("serviceList");
+const serviceForm=document.getElementById("serviceForm");
+const saveServiceButton=document.getElementById("saveServiceButton");
 
-  const statusBox = document.getElementById("status");
-  const saveButton = document.getElementById("saveButton");
+let loginData=null;
+let offers=[];
+let editingOfferId=null;
+let services=[];
+let editingServiceId=null;
 
-  let loginData = null;
+try{
+ loginData=JSON.parse(sessionStorage.getItem(SESSION_KEY));
+}catch(_){
+ loginData=null;
+}
 
-  try {
-    loginData = JSON.parse(
-      sessionStorage.getItem(SESSION_KEY)
-    );
-  } catch(error) {
-    loginData = null;
+if(!loginData||!loginData.access_token||!loginData.user||loginData.user.role!=="admin"){
+ window.location.replace("index.html");
+ return;
+}
+
+function showStatus(message,type){
+ statusBox.textContent=message;
+ statusBox.className=type;
+ statusBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+async function callFunction(payload){
+ const response=await fetch(FUNCTION_URL,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "Authorization":"Bearer "+loginData.access_token
+  },
+  body:JSON.stringify(payload)
+ });
+
+ let data={};
+ try{data=await response.json();}catch(_){}
+
+ if(!response.ok||data.success!==true){
+  throw new Error(data.message||"Une erreur est survenue.");
+ }
+
+ return data;
+}
+
+function getNumber(id){
+ const value=document.getElementById(id).value.trim();
+
+ if(value===""||!Number.isSafeInteger(Number(value))||Number(value)<0){
+  throw new Error("Veuillez vérifier les montants des tarifs.");
+ }
+
+ return Number(value);
+}
+
+function displaySettings(settings){
+ const company=settings.company||{};
+ const prices=settings.prices||{};
+ const methods=settings.payment_methods||{};
+
+ document.getElementById("companyName").value=company.name??"MT ROYAL WASH";
+ document.getElementById("phone").value=company.phone??"";
+ document.getElementById("whatsapp").value=company.whatsapp??"";
+ document.getElementById("address").value=company.address??"";
+ document.getElementById("openingHours").value=company.opening_hours??"";
+ document.getElementById("logoUrl").value=company.logo_url??"";
+
+ document.getElementById("priceMoto").value=prices.moto??500;
+ document.getElementById("priceSmallCar").value=prices.small_car??2000;
+ document.getElementById("priceSuv").value=prices.suv??2500;
+
+ document.getElementById("cash").checked=methods.cash!==false;
+ document.getElementById("tmoney").checked=methods.tmoney!==false;
+ document.getElementById("flooz").checked=methods.flooz!==false;
+}
+
+async function loadSettings(){
+ try{
+  const result=await callFunction({action:"get"});
+
+  displaySettings(result.settings||{});
+
+  offers=Array.isArray(result.offers)?result.offers:[];
+  services=Array.isArray(result.services)?result.services:[];
+
+  renderOffers();
+  renderServices();
+
+ }catch(error){
+  offerList.innerHTML='<div class="empty">Impossible de charger les offres.</div>';
+  serviceList.innerHTML='<div class="empty">Impossible de charger les services.</div>';
+  showStatus("Chargement impossible : "+error.message,"error");
+ }
+}
+
+async function saveSettings(){
+ saveButton.disabled=true;
+ saveButton.textContent="Enregistrement...";
+
+ try{
+  const settings={
+   company:{
+    name:document.getElementById("companyName").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    whatsapp:document.getElementById("whatsapp").value.trim(),
+    address:document.getElementById("address").value.trim(),
+    opening_hours:document.getElementById("openingHours").value.trim(),
+    logo_url:document.getElementById("logoUrl").value.trim()
+   },
+   prices:{
+    moto:getNumber("priceMoto"),
+    small_car:getNumber("priceSmallCar"),
+    suv:getNumber("priceSuv")
+   },
+   payment_methods:{
+    cash:document.getElementById("cash").checked,
+    tmoney:document.getElementById("tmoney").checked,
+    flooz:document.getElementById("flooz").checked
+   }
+  };
+
+  if(!settings.company.name){
+   throw new Error("Le nom de l'entreprise est obligatoire.");
   }
 
-  if(
-    !loginData ||
-    !loginData.access_token ||
-    !loginData.user ||
-    loginData.user.role !== "admin"
-  ){
-    window.location.replace("index.html");
-    return;
+  if(!Object.values(settings.payment_methods).some(Boolean)){
+   throw new Error("Activez au moins un moyen de paiement.");
   }
 
-  function showStatus(message,type){
-    statusBox.textContent = message;
-    statusBox.className = type;
-  }
+  await callFunction({action:"save",settings});
 
-  function getNumber(id){
-    const value = document.getElementById(id).value.trim();
+  showStatus("✅ Paramètres enregistrés avec succès.","success");
 
-    if(value === "" || !Number.isSafeInteger(Number(value)) || Number(value) < 0){
-      throw new Error("Veuillez vérifier les montants des tarifs.");
-    }
+ }catch(error){
+  showStatus("❌ "+error.message,"error");
+ }finally{
+  saveButton.disabled=false;
+  saveButton.textContent="💾 Enregistrer les paramètres";
+ }
+}
 
-    return Number(value);
-  }
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
 
-  async function callFunction(payload){
+function vehicleLabel(type){
+ return type==="moto"?"Moto":
+        type==="small_car"?"Small Car":
+        type==="suv"?"SUV":
+        "Tous les véhicules";
+}
 
-    const response = await fetch(FUNCTION_URL,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "Authorization":"Bearer " + loginData.access_token
-      },
-      body:JSON.stringify(payload)
-    });
+function discountLabel(offer){
+ const value=Number(offer.discount_value);
 
-    const data = await response.json();
+ if(offer.discount_type==="percentage"){
+  return value+" %";
+ }
 
-    if(!response.ok || data.success !== true){
-      throw new Error(
-        data.message || "Une erreur est survenue."
-      );
-    }
+ if(offer.discount_type==="fixed_amount"){
+  return value.toLocaleString("fr-FR")+" FCFA déduits";
+ }
 
-    return data;
-  }
+ return "Prix final : "+value.toLocaleString("fr-FR")+" FCFA";
+}
 
-  function displaySettings(settings){
+function renderOffers(){
+ if(!offers.length){
+  offerList.innerHTML='<div class="empty">Aucune offre enregistrée pour le moment.</div>';
+  return;
+ }
 
-    const company = settings.company || {};
-    const prices = settings.prices || {};
-    const methods = settings.payment_methods || {};
+ offerList.innerHTML=offers.map(offer=>{
+  const active=offer.is_active===true;
 
-    document.getElementById("companyName").value =
-      company.name ?? "MT ROYAL WASH";
+  return `<article class="offer-card">
+   <div class="offer-top">
+    <div>
+     <div class="offer-title">${escapeHtml(offer.name)}</div>
+     <div class="offer-meta">
+      ${escapeHtml(discountLabel(offer))} · ${escapeHtml(vehicleLabel(offer.vehicle_type))}<br>
+      Du ${escapeHtml(offer.start_date)} au ${escapeHtml(offer.end_date)} · Priorité ${escapeHtml(offer.priority)}<br>
+      ${escapeHtml(offer.description||"Aucune description")}
+     </div>
+    </div>
+    <span class="badge ${active?"on":"off"}">${active?"Active":"Inactive"}</span>
+   </div>
+   <div class="offer-actions">
+    <button class="secondary" type="button" data-edit="${escapeHtml(offer.id)}">Modifier</button>
+    <button class="${active?"danger":"primary"}" type="button" data-toggle="${escapeHtml(offer.id)}" data-active="${active?"false":"true"}">
+     ${active?"Désactiver":"Activer"}
+    </button>
+   </div>
+  </article>`;
+ }).join("");
+}
 
-    document.getElementById("phone").value =
-      company.phone ?? "";
+/* SERVICES */
 
-    document.getElementById("whatsapp").value =
-      company.whatsapp ?? "";
+function renderServices(){
+ if(!services.length){
+  serviceList.innerHTML='<div class="empty">Aucun service supplémentaire enregistré pour le moment.</div>';
+  return;
+ }
 
-    document.getElementById("address").value =
-      company.address ?? "";
+ const sorted=[...services].sort((a,b)=>
+  (Number(a.sort_order)||9999)-(Number(b.sort_order)||9999)
+ );
 
-    document.getElementById("openingHours").value =
-      company.opening_hours ?? "";
+ serviceList.innerHTML=sorted.map(service=>{
+  const active=service.is_active===true;
 
-    document.getElementById("logoUrl").value =
-      company.logo_url ?? "";
+  return `<article class="offer-card">
+   <div class="offer-top">
+    <div>
+     <div class="offer-title">${escapeHtml(service.name)}</div>
+     <div class="offer-meta">
+      ${Number(service.price||0).toLocaleString("fr-FR")} FCFA · Ordre ${escapeHtml(service.sort_order)}<br>
+      ${escapeHtml(service.description||"Aucune description")}
+     </div>
+    </div>
+    <span class="badge ${active?"on":"off"}">${active?"Actif":"Inactif"}</span>
+   </div>
+   <div class="offer-actions">
+    <button class="secondary" type="button" data-service-edit="${escapeHtml(service.id)}">Modifier</button>
+    <button class="${active?"danger":"primary"}" type="button" data-service-toggle="${escapeHtml(service.id)}" data-active="${active?"false":"true"}">
+     ${active?"Désactiver":"Activer"}
+    </button>
+   </div>
+  </article>`;
+ }).join("");
+}
 
-    document.getElementById("priceMoto").value =
-      prices.moto ?? 500;
+function resetServiceForm(){
+ editingServiceId=null;
+ serviceForm.classList.remove("open");
 
-    document.getElementById("priceSmallCar").value =
-      prices.small_car ?? 2000;
+ document.getElementById("serviceFormTitle").textContent="Créer un service";
+ document.getElementById("serviceName").value="";
+ document.getElementById("servicePrice").value="";
+ document.getElementById("serviceOrder").value=String(services.length+1);
+ document.getElementById("serviceActive").value="true";
+ document.getElementById("serviceDescription").value="";
 
-    document.getElementById("priceSuv").value =
-      prices.suv ?? 2500;
+ saveServiceButton.disabled=false;
+ saveServiceButton.textContent="Enregistrer le service";
+}
 
-    document.getElementById("cash").checked =
-      methods.cash !== false;
+function openNewService(){
+ resetServiceForm();
+ serviceForm.classList.add("open");
+ serviceForm.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
-    document.getElementById("tmoney").checked =
-      methods.tmoney !== false;
+function openEditService(id){
+ const service=services.find(item=>item.id===id);
+ if(!service)return;
 
-    document.getElementById("flooz").checked =
-      methods.flooz !== false;
-  }
+ editingServiceId=id;
 
-  async function loadSettings(){
+ document.getElementById("serviceFormTitle").textContent="Modifier le service";
+ document.getElementById("serviceName").value=service.name||"";
+ document.getElementById("servicePrice").value=service.price??0;
+ document.getElementById("serviceOrder").value=service.sort_order??1;
+ document.getElementById("serviceActive").value=String(service.is_active===true);
+ document.getElementById("serviceDescription").value=service.description||"";
 
-    try{
+ serviceForm.classList.add("open");
+ serviceForm.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
-      const result = await callFunction({
-        action:"get"
-      });
+function collectService(){
+ const name=document.getElementById("serviceName").value.trim();
+ const price=Number(document.getElementById("servicePrice").value);
+ const sort_order=Number(document.getElementById("serviceOrder").value);
 
-      displaySettings(result.settings || {});
+ if(name.length<2){
+  throw new Error("Le nom du service doit contenir au moins 2 caractères.");
+ }
 
-    }catch(error){
+ if(!Number.isSafeInteger(price)||price<0){
+  throw new Error("Le prix doit être un nombre entier positif ou égal à zéro.");
+ }
 
-      showStatus(
-        "Chargement impossible : " + error.message,
-        "error"
-      );
-    }
-  }
+ if(!Number.isSafeInteger(sort_order)||sort_order<1||sort_order>9999){
+  throw new Error("L'ordre doit être compris entre 1 et 9999.");
+ }
 
-  async function saveSettings(){
+ return {
+  name,
+  price,
+  sort_order,
+  is_active:document.getElementById("serviceActive").value==="true",
+  description:document.getElementById("serviceDescription").value.trim()||null
+ };
+}
 
-    saveButton.disabled = true;
-    saveButton.textContent = "Enregistrement...";
+async function refreshServices(){
+ const result=await callFunction({action:"services_list"});
+ services=Array.isArray(result.services)?result.services:[];
+ renderServices();
+}
 
-    try{
+async function saveService(){
+ saveServiceButton.disabled=true;
+ saveServiceButton.textContent="Enregistrement...";
 
-      const settings = {
+ try{
+  const service=collectService();
 
-        company:{
-          name:document.getElementById("companyName").value.trim(),
-          phone:document.getElementById("phone").value.trim(),
-          whatsapp:document.getElementById("whatsapp").value.trim(),
-          address:document.getElementById("address").value.trim(),
-          opening_hours:document.getElementById("openingHours").value.trim(),
-          logo_url:document.getElementById("logoUrl").value.trim()
-        },
+  const payload=editingServiceId
+   ?{action:"service_update",id:editingServiceId,service}
+   :{action:"service_create",service};
 
-        prices:{
-          moto:getNumber("priceMoto"),
-          small_car:getNumber("priceSmallCar"),
-          suv:getNumber("priceSuv")
-        },
+  await callFunction(payload);
+  await refreshServices();
 
-        payment_methods:{
-          cash:document.getElementById("cash").checked,
-          tmoney:document.getElementById("tmoney").checked,
-          flooz:document.getElementById("flooz").checked
-        }
+  resetServiceForm();
+  showStatus("✅ Service enregistré avec succès.","success");
 
-      };
+ }catch(error){
+  showStatus("❌ "+error.message,"error");
+ }finally{
+  saveServiceButton.disabled=false;
+  saveServiceButton.textContent="Enregistrer le service";
+ }
+}
 
-      if(!settings.company.name){
-        throw new Error("Le nom de l'entreprise est obligatoire.");
-      }
+async function toggleService(id,isActive,button){
+ button.disabled=true;
 
-      if(!Object.values(settings.payment_methods).some(Boolean)){
-        throw new Error("Activez au moins un moyen de paiement.");
-      }
+ try{
+  await callFunction({action:"service_toggle",id,is_active:isActive});
+  await refreshServices();
 
-      await callFunction({
-        action:"save",
-        settings:settings
-      });
+  showStatus(
+   isActive?"✅ Service activé.":"✅ Service désactivé.",
+   "success"
+  );
 
-      showStatus(
-        "✅ Paramètres enregistrés avec succès.",
-        "success"
-      );
+ }catch(error){
+  showStatus("❌ "+error.message,"error");
+  button.disabled=false;
+ }
+}
 
-    }catch(error){
+/* OFFRES */
 
-      showStatus(
-        "❌ " + error.message,
-        "error"
-      );
+function resetOfferForm(){
+ editingOfferId=null;
+ offerForm.classList.remove("open");
 
-    }finally{
+ document.getElementById("offerFormTitle").textContent="Créer une offre";
+ document.getElementById("offerName").value="";
+ document.getElementById("offerDescription").value="";
+ document.getElementById("offerVehicle").value="";
+ document.getElementById("offerDiscountType").value="percentage";
+ document.getElementById("offerDiscountValue").value="";
+ document.getElementById("offerPriority").value="1";
+ document.getElementById("offerActive").value="true";
+ document.getElementById("offerStart").value="";
+ document.getElementById("offerEnd").value="";
 
-      saveButton.disabled = false;
-      saveButton.textContent = "💾 Enregistrer les paramètres";
-    }
-  }
+ saveOfferButton.disabled=false;
+ saveOfferButton.textContent="Enregistrer l'offre";
+}
 
-  saveButton.addEventListener("click",saveSettings);
+function openNewOffer(){
+ resetOfferForm();
+ offerForm.classList.add("open");
+ offerForm.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
-  loadSettings();
+function openEditOffer(id){
+ const offer=offers.find(item=>item.id===id);
+ if(!offer)return;
+
+ editingOfferId=id;
+
+ document.getElementById("offerFormTitle").textContent="Modifier l'offre";
+ document.getElementById("offerName").value=offer.name||"";
+ document.getElementById("offerDescription").value=offer.description||"";
+ document.getElementById("offerVehicle").value=offer.vehicle_type||"";
+ document.getElementById("offerDiscountType").value=offer.discount_type;
+ document.getElementById("offerDiscountValue").value=offer.discount_value;
+ document.getElementById("offerPriority").value=offer.priority;
+ document.getElementById("offerActive").value=String(offer.is_active);
+ document.getElementById("offerStart").value=offer.start_date;
+ document.getElementById("offerEnd").value=offer.end_date;
+
+ offerForm.classList.add("open");
+ offerForm.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function collectOffer(){
+ const value=Number(document.getElementById("offerDiscountValue").value);
+ const priority=Number(document.getElementById("offerPriority").value);
+
+ const offer={
+  name:document.getElementById("offerName").value.trim(),
+  description:document.getElementById("offerDescription").value.trim()||null,
+  vehicle_type:document.getElementById("offerVehicle").value||null,
+  discount_type:document.getElementById("offerDiscountType").value,
+  discount_value:value,
+  priority,
+  start_date:document.getElementById("offerStart").value,
+  end_date:document.getElementById("offerEnd").value,
+  is_active:document.getElementById("offerActive").value==="true"
+ };
+
+ if(offer.name.length<2){
+  throw new Error("Le nom de l'offre doit contenir au moins 2 caractères.");
+ }
+
+ if(!Number.isSafeInteger(value)||value<=0){
+  throw new Error("Saisissez une valeur entière supérieure à zéro.");
+ }
+
+ if(offer.discount_type==="percentage"&&value>100){
+  throw new Error("Le pourcentage ne peut pas dépasser 100.");
+ }
+
+ if(!Number.isSafeInteger(priority)||priority<1||priority>9999){
+  throw new Error("La priorité doit être comprise entre 1 et 9999.");
+ }
+
+ if(!offer.start_date||!offer.end_date){
+  throw new Error("Les dates de début et de fin sont obligatoires.");
+ }
+
+ if(offer.end_date<offer.start_date){
+  throw new Error("La date de fin doit être égale ou postérieure à la date de début.");
+ }
+
+ return offer;
+}
+
+async function saveOffer(){
+ saveOfferButton.disabled=true;
+ saveOfferButton.textContent="Enregistrement...";
+
+ try{
+  const offer=collectOffer();
+
+  const payload=editingOfferId
+   ?{action:"offer_update",id:editingOfferId,offer}
+   :{action:"offer_create",offer};
+
+  await callFunction(payload);
+
+  const result=await callFunction({action:"offers_list"});
+  offers=Array.isArray(result.offers)?result.offers:[];
+  services=Array.isArray(result.services)?result.services:[];
+
+  renderOffers();
+  renderServices();
+  resetOfferForm();
+
+  showStatus("✅ Offre enregistrée avec succès.","success");
+
+ }catch(error){
+  showStatus("❌ "+error.message,"error");
+ }finally{
+  saveOfferButton.disabled=false;
+  saveOfferButton.textContent="Enregistrer l'offre";
+ }
+}
+
+async function toggleOffer(id,isActive,button){
+ button.disabled=true;
+
+ try{
+  await callFunction({action:"offer_toggle",id,is_active:isActive});
+
+  const result=await callFunction({action:"offers_list"});
+  offers=Array.isArray(result.offers)?result.offers:[];
+  services=Array.isArray(result.services)?result.services:[];
+
+  renderOffers();
+  renderServices();
+
+  showStatus(
+   isActive?"✅ Offre activée.":"✅ Offre désactivée.",
+   "success"
+  );
+
+ }catch(error){
+  showStatus("❌ "+error.message,"error");
+  button.disabled=false;
+ }
+}
+
+/* EVENEMENTS */
+
+saveButton.addEventListener("click",saveSettings);
+
+document.getElementById("newOfferButton").addEventListener("click",openNewOffer);
+document.getElementById("cancelOfferButton").addEventListener("click",resetOfferForm);
+saveOfferButton.addEventListener("click",saveOffer);
+
+document.getElementById("newServiceButton").addEventListener("click",openNewService);
+document.getElementById("cancelServiceButton").addEventListener("click",resetServiceForm);
+saveServiceButton.addEventListener("click",saveService);
+
+offerList.addEventListener("click",event=>{
+ const serviceEdit=event.target.closest("[data-service-edit]");
+ const serviceToggle=event.target.closest("[data-service-toggle]");
+
+ if(serviceEdit){
+  openEditService(serviceEdit.dataset.serviceEdit);
+  return;
+ }
+
+ if(serviceToggle){
+  toggleService(
+   serviceToggle.dataset.serviceToggle,
+   serviceToggle.dataset.active==="true",
+   serviceToggle
+  );
+  return;
+ }
+
+ const editButton=event.target.closest("[data-edit]");
+
+ if(editButton){
+  openEditOffer(editButton.dataset.edit);
+  return;
+ }
+
+ const toggleButton=event.target.closest("[data-toggle]");
+
+ if(toggleButton){
+  toggleOffer(
+   toggleButton.dataset.toggle,
+   toggleButton.dataset.active==="true",
+   toggleButton
+  );
+ }
+});
+
+serviceList.addEventListener("click",event=>{
+ const edit=event.target.closest("[data-service-edit]");
+
+ if(edit){
+  openEditService(edit.dataset.serviceEdit);
+  return;
+ }
+
+ const toggle=event.target.closest("[data-service-toggle]");
+
+ if(toggle){
+  toggleService(
+   toggle.dataset.serviceToggle,
+   toggle.dataset.active==="true",
+   toggle
+  );
+ }
+});
+
+loadSettings();
 
 })();
 </script>
-
 </body>
 </html>
