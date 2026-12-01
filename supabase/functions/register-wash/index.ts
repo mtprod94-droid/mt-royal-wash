@@ -60,45 +60,126 @@ Deno.serve(async (req) => {
       .single();
 
     if (profileError || !profile || !profile.is_active) {
-      return respond({ error: "Compte inactif ou introuvable." }, 403);
+      return respond(
+        { error: "Compte inactif ou introuvable." },
+        403
+      );
     }
 
     if (!["employee", "admin"].includes(profile.role)) {
-      return respond({ error: "Accès réservé aux employés et administrateurs." }, 403);
+      return respond(
+        { error: "Accès réservé aux employés et administrateurs." },
+        403
+      );
     }
 
     const body = await req.json();
 
+    const fullName =
+      typeof body.full_name === "string"
+        ? body.full_name.trim()
+        : "";
+
+    const phone =
+      typeof body.phone === "string"
+        ? body.phone.trim()
+        : "";
+
+    const licensePlate =
+      typeof body.license_plate === "string"
+        ? body.license_plate.trim()
+        : "";
+
     const vehicleType = body.vehicle_type;
     const paymentMethod = body.payment_method;
 
+    const updatePhone = body.update_phone === true;
+
+    if (!fullName) {
+      return respond(
+        { error: "Le nom du client est obligatoire." },
+        400
+      );
+    }
+
+    if (!phone) {
+      return respond(
+        { error: "Le numéro de téléphone est obligatoire." },
+        400
+      );
+    }
+
+    if (!licensePlate) {
+      return respond(
+        { error: "Le numéro d'immatriculation est obligatoire." },
+        400
+      );
+    }
+
     if (!["moto", "small_car", "suv"].includes(vehicleType)) {
-      return respond({ error: "Type de véhicule invalide." }, 400);
+      return respond(
+        { error: "Type de véhicule invalide." },
+        400
+      );
     }
 
     if (!["cash", "tmoney", "flooz"].includes(paymentMethod)) {
-      return respond({ error: "Mode de paiement invalide." }, 400);
+      return respond(
+        { error: "Mode de paiement invalide." },
+        400
+      );
     }
 
-    const { data, error } = await supabase.rpc("register_wash", {
-      p_vehicle_type: vehicleType,
-      p_payment_method: paymentMethod,
-    });
+    const { data, error } = await supabase.rpc(
+      "register_customer_wash",
+      {
+        p_full_name: fullName,
+        p_phone: phone,
+        p_license_plate: licensePlate,
+        p_vehicle_type: vehicleType,
+        p_payment_method: paymentMethod,
+        p_update_phone: updatePhone,
+      }
+    );
 
     if (error) {
-      console.error("Register wash error:", error);
-      return respond({
-        error: "Impossible d'enregistrer le lavage.",
-      }, 400);
+      console.error("Register customer wash error:", error);
+
+      return respond(
+        {
+          error:
+            error.message ||
+            "Impossible d'enregistrer le lavage.",
+        },
+        400
+      );
     }
 
-    return respond({
-      success: true,
-      transaction: data?.[0],
-    }, 201);
+    if (!data || data.success !== true) {
+      return respond(
+        { error: "La transaction n'a pas été confirmée." },
+        400
+      );
+    }
+
+    return respond(
+      {
+        success: true,
+        customer_id: data.customer_id,
+        customer_vehicle_id: data.customer_vehicle_id,
+        loyalty_card_id: data.loyalty_card_id,
+        already_registered: data.already_registered,
+        transaction: data.transaction,
+      },
+      201
+    );
 
   } catch (error) {
     console.error("Unexpected error:", error);
-    return respond({ error: "Erreur interne du serveur." }, 500);
+
+    return respond(
+      { error: "Erreur interne du serveur." },
+      500
+    );
   }
 });
