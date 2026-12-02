@@ -194,12 +194,16 @@ h2 {
   color: #ffffff;
   border: none;
   border-radius: 11px;
-  padding: 15px 18px;
+  padding: 15px 17px;
   margin-top: 12px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   text-align: center;
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
+}
+
+.closing-button:hover:not(:disabled) {
+  background: #b91c1c;
 }
 
 .warning {
@@ -488,7 +492,7 @@ async function loadPreview() {
 };
 
 closeButton.disabled = false;
-closeButton.textContent = "🔒 Clôture définitive";
+closeButton.textContent = "Clôturer la journée";
 
     document.getElementById("date").textContent =
       "📅 Date : " + data.date;
