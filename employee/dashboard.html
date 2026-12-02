@@ -695,12 +695,22 @@ footer {
     </div>
 
     <button class="secondary full-button" id="refreshReportButton"
-      type="button">🔄 Actualiser le rapport</button>
+  type="button">🔄 Actualiser le rapport</button>
 
-    <button class="primary full-button" id="submitReportButton"
-      type="button" style="margin-top:10px">
-      📤 Soumettre le rapport
-    </button>
+<button class="full-button" id="submitReportButton"
+  type="button"
+  style="
+    margin-top:12px;
+    padding:16px;
+    background:#dc2626;
+    color:white;
+    border:0;
+    border-radius:10px;
+    font-weight:bold;
+    font-size:14px;
+  ">
+  🔒 Clôturer ma journée
+</button>
 
     <div id="reportMessage" class="message"></div>
   </section>
@@ -1765,8 +1775,10 @@ function displayReport(report) {
           ? "Rapport rejeté. Veuillez vérifier les remarques."
           : "Rapport en cours de préparation.";
 
-  $("submitReportButton").disabled =
-    status === "submitted" || status === "approved";
+  if (status === "submitted" || status === "approved") {
+  applyEmployeeDayClosed();
+} else {
+  $("submitReportButton").disabled = false;
 }
 
 async function loadDailyReport() {
@@ -1943,40 +1955,102 @@ $("addExpenseButton").addEventListener("click", async () => {
 });
 
 /* =========================================================
-   SUBMIT REPORT
+   EMPLOYEE DAY CLOSING
+   ========================================================= */
+
+function applyEmployeeDayClosed() {
+  // Waschbereich sperren
+  document
+    .querySelectorAll("#view-wash input, #view-wash select, #view-wash textarea, #view-wash button")
+    .forEach(element => {
+      element.disabled = true;
+    });
+
+  // Ausgabenregistrierung sperren
+  $("expenseDescription").disabled = true;
+  $("expenseAmount").disabled = true;
+  $("addExpenseButton").disabled = true;
+
+  // Berichtseingaben sperren
+  $("employeeReportNote").disabled = true;
+  $("refreshReportButton").disabled = true;
+
+  // Abschlussbutton aktualisieren
+  $("submitReportButton").disabled = true;
+  $("submitReportButton").textContent = "✓ Journée clôturée";
+
+  $("submitReportButton").style.background = "#64748b";
+  $("submitReportButton").style.color = "#ffffff";
+
+  showMessage(
+    $("reportStatus"),
+    "Votre journée est clôturée. Aucune nouvelle prestation ne peut être enregistrée.",
+    "success"
+  );
+}
+
+
+/* =========================================================
+   SUBMIT REPORT / CLOSE EMPLOYEE DAY
    ========================================================= */
 
 $("submitReportButton").addEventListener("click", async () => {
-  if (!confirm("Voulez-vous soumettre le rapport journalier ?")) {
+
+  if (currentReport?.status === "submitted" ||
+      currentReport?.status === "approved") {
+    applyEmployeeDayClosed();
+    return;
+  }
+
+  if (!confirm(
+    "Voulez-vous vraiment clôturer votre journée ?\n\n" +
+    "Après confirmation, vous ne pourrez plus enregistrer de nouveaux lavages."
+  )) {
     return;
   }
 
   const button = $("submitReportButton");
+
   button.disabled = true;
-  button.textContent = "Soumission...";
+  button.textContent = "Clôture en cours...";
 
   try {
     const result = unwrap(
-      await rpc("submit_employee_daily_report", {
-        p_employee_note: $("employeeReportNote").value.trim()
-      })
+      await rpc("submit_employee_daily_report", {})
     );
 
-    if (result) currentReport = result;
+    if (result) {
+      currentReport = result;
+    }
 
     await loadDailyReport();
 
-    showMessage(
-      $("reportMessage"),
-      "Rapport soumis avec succès.",
-      "success"
-    );
+    if (
+      currentReport?.status === "submitted" ||
+      currentReport?.status === "approved"
+    ) {
+      applyEmployeeDayClosed();
+
+      showMessage(
+        $("reportMessage"),
+        "Votre journée a été clôturée avec succès.",
+        "success"
+      );
+    } else {
+      throw new Error(
+        "La clôture n'a pas été confirmée par le serveur."
+      );
+    }
 
   } catch (error) {
-    showMessage($("reportMessage"), error.message, "error");
+    showMessage(
+      $("reportMessage"),
+      error.message,
+      "error"
+    );
+
     button.disabled = false;
-  } finally {
-    button.textContent = "📤 Soumettre le rapport";
+    button.textContent = "🔒 Clôturer ma journée";
   }
 });
 
