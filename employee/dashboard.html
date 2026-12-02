@@ -2030,5 +2030,176 @@ async function initializeDashboard() {
 initializeDashboard();
 
 </script>
+<script>
+(() => {
+  "use strict";
+
+  const shiftButton = document.createElement("button");
+
+  shiftButton.id = "closeEmployeeDayButton";
+  shiftButton.type = "button";
+  shiftButton.className = "full-button";
+  shiftButton.textContent = "🔒 Clôturer ma journée";
+
+  Object.assign(shiftButton.style, {
+    width: "100%",
+    padding: "15px",
+    marginTop: "12px",
+    border: "none",
+    borderRadius: "10px",
+    background: "#dc2626",
+    color: "#ffffff",
+    fontWeight: "bold",
+    fontSize: "14px",
+    cursor: "pointer"
+  });
+
+  const oldButton = document.getElementById("submitReportButton");
+  const reportMessage = document.getElementById("reportMessage");
+
+  if (!oldButton || !reportMessage) return;
+
+  // Alten Button ausblenden
+  oldButton.style.display = "none";
+
+  // Neuen Button einsetzen
+  oldButton.parentNode.insertBefore(
+    shiftButton,
+    oldButton.nextSibling
+  );
+
+  let dayClosed = false;
+  let closingInProgress = false;
+
+  function applyClosedState() {
+    if (!dayClosed) return;
+
+    // Waschbereich sperren
+    document
+      .querySelectorAll(
+        "#view-wash input, #view-wash select, #view-wash textarea, #view-wash button"
+      )
+      .forEach(element => {
+        element.disabled = true;
+      });
+
+    // Ausgabenbereich sperren
+    document
+      .querySelectorAll(
+        "#view-report section:nth-of-type(2) input, #view-report section:nth-of-type(2) button"
+      )
+      .forEach(element => {
+        element.disabled = true;
+      });
+
+    // Bericht nicht mehr verändern
+    document.getElementById("employeeReportNote").disabled = true;
+    document.getElementById("refreshReportButton").disabled = true;
+
+    shiftButton.disabled = true;
+    shiftButton.textContent = "✓ Journée clôturée";
+
+    shiftButton.style.background = "#64748b";
+    shiftButton.style.cursor = "not-allowed";
+
+    showMessage(
+      reportMessage,
+      "Votre journée est clôturée. Aucune nouvelle prestation ne peut être enregistrée.",
+      "success"
+    );
+
+    const status = document.getElementById("reportStatus");
+
+    if (status) {
+      showMessage(status, "Journée clôturée.", "success");
+    }
+  }
+
+  async function checkShiftStatus() {
+    try {
+      await window.loadDailyReport();
+
+      if (
+        window.currentReport &&
+        ["submitted", "approved"].includes(window.currentReport.status)
+      ) {
+        dayClosed = true;
+        applyClosedState();
+      }
+    } catch (error) {
+      console.error("Vérification de la journée :", error);
+    }
+  }
+
+  shiftButton.addEventListener("click", async () => {
+    if (dayClosed || closingInProgress) return;
+
+    const confirmed = confirm(
+      "Voulez-vous vraiment clôturer votre journée ?\n\n" +
+      "Après confirmation, vous ne pourrez plus enregistrer de nouveaux lavages."
+    );
+
+    if (!confirmed) return;
+
+    closingInProgress = true;
+    shiftButton.disabled = true;
+    shiftButton.textContent = "Clôture en cours...";
+
+    try {
+      await rpc("submit_employee_daily_report", {});
+
+      dayClosed = true;
+
+      await window.loadDailyReport();
+
+      applyClosedState();
+
+      showMessage(
+        reportMessage,
+        "Votre journée a été clôturée avec succès.",
+        "success"
+      );
+
+    } catch (error) {
+      showMessage(
+        reportMessage,
+        error.message,
+        "error"
+      );
+
+      shiftButton.disabled = false;
+      shiftButton.textContent = "🔒 Clôturer ma journée";
+
+    } finally {
+      closingInProgress = false;
+    }
+  });
+
+  // Vorhandenen Bericht beim Laden kontrollieren
+  const originalDisplayReport = window.displayReport;
+
+  if (typeof originalDisplayReport === "function") {
+    window.displayReport = function(report) {
+      originalDisplayReport(report);
+
+      if (
+        report &&
+        ["submitted", "approved"].includes(report.status)
+      ) {
+        dayClosed = true;
+        applyClosedState();
+      }
+    };
+  }
+
+  // Regelmäßige Statuskontrolle
+  checkShiftStatus();
+
+  setInterval(() => {
+    if (!dayClosed) checkShiftStatus();
+  }, 15000);
+
+})();
+</script>
 </body>
 </html>
