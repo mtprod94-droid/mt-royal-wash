@@ -326,7 +326,7 @@ footer {
     🔄 Actualiser la prévisualisation
   </button>
 
-  <button class="closing-button" id="confirmClosingButton" disabled>
+  <button class="closing-button" id="closeButton" disabled>
   Clôturer la journée
 </button>
 
@@ -604,7 +604,7 @@ closeButton.addEventListener("click", async function () {
 
   currentPreview = null;
   closeButton.disabled = true;
-  closeButton.textContent = "🔒 Clôture définitive";
+closeButton.textContent = "Clôturer la journée";
 
   showMessage(
     "Erreur : " + error.message +
