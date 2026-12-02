@@ -334,6 +334,79 @@
   margin-top: 18px;
 }
 
+.loyalty-card {
+  background: linear-gradient(135deg, #eaf5ff, #f8fcff);
+  border: 1px solid #cfe5f7;
+  border-radius: 14px;
+  padding: 17px;
+  margin-top: 18px;
+}
+
+.loyalty-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1261a0;
+  margin-bottom: 12px;
+}
+
+.loyalty-progress {
+  height: 12px;
+  background: #dceaf6;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.loyalty-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #1672b9;
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.loyalty-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.loyalty-stat {
+  background: white;
+  border: 1px solid #dfedfa;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.loyalty-stat span {
+  display: block;
+  color: #688198;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.loyalty-stat strong {
+  font-size: 20px;
+  color: #1769aa;
+}
+
+.loyalty-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #1672b9;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.loyalty-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
     @media (max-width: 380px) {
       .choice { padding: 11px 4px; }
       .choice-name { font-size: 12px; }
@@ -452,6 +525,47 @@
     <div id="customerStatus" class="report-status">
       Nouveau client
     </div>
+    
+    <div id="loyaltyCard" class="loyalty-card" style="display:none">
+
+  <div class="loyalty-title">
+    👑 Carte de fidélité MT ROYAL WASH
+  </div>
+
+  <div id="loyaltyProgressText">
+    0 / 10 lavages payants
+  </div>
+
+  <div class="loyalty-progress">
+    <div id="loyaltyProgressBar" class="loyalty-progress-bar"></div>
+  </div>
+
+  <div class="loyalty-stats">
+
+    <div class="loyalty-stat">
+      <span>Lavages payants</span>
+      <strong id="loyaltyPaid">0</strong>
+    </div>
+
+    <div class="loyalty-stat">
+      <span>Lavages gratuits disponibles</span>
+      <strong id="loyaltyFree">0</strong>
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    class="loyalty-button"
+    id="redeemLoyaltyButton"
+    disabled
+  >
+    🎁 Utiliser un lavage gratuit
+  </button>
+
+  <div id="loyaltyMessage" class="message"></div>
+
+</div>
 
     <label style="display:flex;gap:9px;align-items:center;margin-top:12px">
       <input type="checkbox" id="confirmPhoneUpdate" hidden>
@@ -640,6 +754,147 @@
   let knownCustomer = false;
 let originalCustomerPhone = "";
 let customerVehicleId = null;
+let loyaltyCardId = null;
+let loyaltyBusy = false;
+
+async function loadLoyaltyCard() {
+  const card = document.getElementById("loyaltyCard");
+  const button = document.getElementById("redeemLoyaltyButton");
+
+  if (!loyaltyCardId) {
+    card.style.display = "none";
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://cgilxwdxiakfriroixih.supabase.co/rest/v1/loyalty_cards" +
+      "?select=stamps_count,total_paid_washes,free_washes_available" +
+      "&id=eq." + encodeURIComponent(loyaltyCardId) +
+      "&limit=1",
+      {
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": "Bearer " + session.access_token
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.message || "Impossible de charger la carte de fidélité."
+      );
+    }
+
+    if (!data || data.length === 0) {
+      throw new Error("Carte de fidélité introuvable ou accès refusé.");
+    }
+
+    const loyalty = data[0];
+
+    const stamps = Number(loyalty.stamps_count || 0);
+    const freeWashes = Number(loyalty.free_washes_available || 0);
+
+    document.getElementById("loyaltyPaid").textContent =
+      Number(loyalty.total_paid_washes || 0);
+
+    document.getElementById("loyaltyFree").textContent =
+      freeWashes;
+
+    document.getElementById("loyaltyProgressText").textContent =
+      stamps + " / 10 lavages payants";
+
+    document.getElementById("loyaltyProgressBar").style.width =
+      Math.min(100, stamps * 10) + "%";
+
+    button.disabled = freeWashes <= 0 || loyaltyBusy;
+
+    card.style.display = "block";
+
+    document.getElementById("loyaltyMessage").textContent = "";
+    document.getElementById("loyaltyMessage").className = "message";
+
+  } catch (error) {
+    card.style.display = "block";
+
+    document.getElementById("loyaltyMessage").textContent =
+      error.message;
+
+    document.getElementById("loyaltyMessage").className =
+      "message error";
+
+    button.disabled = true;
+  }
+}
+
+async function redeemLoyaltyWash() {
+  if (!loyaltyCardId || loyaltyBusy) return;
+
+  if (!confirm("Confirmer l'utilisation d'un lavage gratuit ?")) {
+    return;
+  }
+
+  const button = document.getElementById("redeemLoyaltyButton");
+  const message = document.getElementById("loyaltyMessage");
+
+  loyaltyBusy = true;
+  button.disabled = true;
+  button.textContent = "Traitement en cours...";
+
+  try {
+    const response = await fetch(
+      "https://cgilxwdxiakfriroixih.supabase.co/rest/v1/rpc/redeem_loyalty_wash",
+      {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": "Bearer " + session.access_token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_loyalty_card_id: loyaltyCardId
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.message || "Impossible d'utiliser le lavage gratuit."
+      );
+    }
+
+    if (!data || !data.length) {
+      throw new Error("Aucune confirmation reçue.");
+    }
+
+    message.textContent =
+      "Lavage gratuit utilisé avec succès ! Solde restant : " +
+      data[0].remaining_free_washes;
+
+    message.className = "message success";
+
+    await loadLoyaltyCard();
+
+    await loadHistory();
+    await loadEmployeeReport();
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.className = "message error";
+
+  } finally {
+    loyaltyBusy = false;
+    button.textContent = "🎁 Utiliser un lavage gratuit";
+    await loadLoyaltyCard();
+  }
+}
+
+document.getElementById("redeemLoyaltyButton")
+  .addEventListener("click", redeemLoyaltyWash);
 
 const licensePlateInput = document.getElementById("licensePlate");
 const customerNameInput = document.getElementById("customerName");
@@ -659,6 +914,8 @@ function showPlateMessage(message, type) {
 function resetCustomer() {
   knownCustomer = false;
   customerVehicleId = null;
+  loyaltyCardId = null;
+document.getElementById("loyaltyCard").style.display = "none";
   originalCustomerPhone = "";
 
   customerNameInput.value = "";
@@ -717,6 +974,8 @@ async function searchCustomerVehicle() {
 
       knownCustomer = true;
       customerVehicleId = customer.customer_vehicle_id;
+      loyaltyCardId = customer.loyalty_card_id;
+await loadLoyaltyCard();
       originalCustomerPhone = customer.phone || "";
 
       customerNameInput.value = customer.full_name || "";
