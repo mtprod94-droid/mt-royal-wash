@@ -1737,27 +1737,25 @@ function displayReport(report) {
   currentReport = report;
 
   $("reportVehicles").textContent =
-    report.total_vehicles ??
-    report.vehicles_count ??
-    0;
+    Number(report.vehicles_washed || 0);
 
   $("reportRevenue").textContent =
-    formatMoney(report.total_revenue ?? report.revenue ?? 0);
+    formatMoney(report.total_revenue);
 
   $("reportCash").textContent =
-    formatMoney(report.cash_total ?? report.cash ?? 0);
+    formatMoney(report.cash_revenue);
 
   $("reportTmoney").textContent =
-    formatMoney(report.tmoney_total ?? report.tmoney ?? 0);
+    formatMoney(report.tmoney_revenue);
 
   $("reportFlooz").textContent =
-    formatMoney(report.flooz_total ?? report.flooz ?? 0);
+    formatMoney(report.flooz_revenue);
 
   $("reportExpenses").textContent =
-    formatMoney(report.approved_expenses ?? report.expenses ?? 0);
+    formatMoney(report.total_expenses);
 
   $("reportNet").textContent =
-    formatMoney(report.net_profit ?? report.net ?? 0);
+    formatMoney(report.net_amount);
 
   if (report.employee_note !== undefined) {
     $("employeeReportNote").value =
@@ -1776,11 +1774,10 @@ function displayReport(report) {
           : "Rapport en cours de préparation.";
 
   if (status === "submitted" || status === "approved") {
-  applyEmployeeDayClosed();
-} else {
-  $("submitReportButton").disabled = false;
-}
-
+    applyEmployeeDayClosed();
+  } else {
+    $("submitReportButton").disabled = false;
+  }
 }
 
 async function loadDailyReport() {
