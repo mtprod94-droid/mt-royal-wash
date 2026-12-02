@@ -187,10 +187,19 @@ h2 {
 }
 
 .closing-button {
+  display: block;
   width: 100%;
-  background: #dce3e9;
-  color: #657789;
+  min-height: 52px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 11px;
+  padding: 15px 18px;
   margin-top: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
 }
 
 .warning {
@@ -313,9 +322,9 @@ footer {
     🔄 Actualiser la prévisualisation
   </button>
 
-  <button class="closing-button" id="closeButton" disabled>
-    🔒 Clôture définitive (désactivée)
-  </button>
+  <button class="closing-button" id="confirmClosingButton" disabled>
+  Clôturer la journée
+</button>
 
   <div id="message" class="status" style="margin-top:15px">
     Chargement...
