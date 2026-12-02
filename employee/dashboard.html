@@ -126,7 +126,20 @@ footer{text-align:center;color:#8497a8;font-size:12px;padding:25px 10px}
 <label for="customerDateOfBirth">Date de naissance</label>
 <input id="customerDateOfBirth" class="report-input" type="date">
 
-<p class="muted" id="birthdayInputHint">Le date de naissance permet au client de bénéficier du programme anniversaire.</p>
+<p class="muted" id="birthdayInputHint">
+  La date de naissance permet au client de bénéficier du programme anniversaire.
+</p>
+
+<button
+  type="button"
+  class="report-button"
+  id="saveBirthdayButton"
+  style="display:none"
+>
+  🎂 Enregistrer la date de naissance
+</button>
+
+<div id="birthdaySaveMessage" class="message"></div>
 
 <div id="customerStatus" class="report-status">Nouveau client</div>
 
@@ -440,6 +453,12 @@ function resetCustomer() {
 
   customerDateOfBirthInput.value = "";
   customerDateOfBirthInput.readOnly = false;
+  
+  $("saveBirthdayButton").style.display = "none";
+$("saveBirthdayButton").disabled = false;
+
+$("birthdaySaveMessage").textContent = "";
+$("birthdaySaveMessage").className = "message";
 
   $("birthdayInputHint").textContent =
     "Le date de naissance permet au client de bénéficier du programme anniversaire.";
@@ -486,9 +505,13 @@ async function searchCustomerVehicle() {
 
       customerPhoneInput.value = customer.phone || "";
 
-      customerDateOfBirthInput.value = customer.date_of_birth || "";
+            customerDateOfBirthInput.value = customer.date_of_birth || "";
       customerDateOfBirthInput.readOnly = Boolean(customer.date_of_birth);
 
+      $("saveBirthdayButton").style.display = "none";
+      $("birthdaySaveMessage").textContent = "";
+      $("birthdaySaveMessage").className = "message";
+      
       $("birthdayInputHint").textContent = customer.date_of_birth
         ? "Date de naissance déjà enregistrée."
         : "Ce client n'a pas encore de date de naissance enregistrée.";
@@ -663,6 +686,96 @@ async function redeemLoyaltyWash() {
 }
 
 $("redeemLoyaltyButton").addEventListener("click",redeemLoyaltyWash);
+
+/* ENREGISTRER SÉPARÉMENT LA DATE DE NAISSANCE */
+
+async function saveCustomerDateOfBirth() {
+  if (!knownCustomer || !customerId) {
+    return;
+  }
+
+  const dateOfBirth = customerDateOfBirthInput.value;
+  const button = $("saveBirthdayButton");
+  const message = $("birthdaySaveMessage");
+
+  message.textContent = "";
+  message.className = "message";
+
+  if (!dateOfBirth) {
+    message.textContent = "Veuillez saisir la date de naissance.";
+    message.className = "message error";
+    return;
+  }
+
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Lome",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+
+  if (dateOfBirth > today) {
+    message.textContent =
+      "La date de naissance ne peut pas être dans le futur.";
+    message.className = "message error";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Enregistrement...";
+
+  try {
+    const result = unwrap(await rpc(
+      "update_customer_date_of_birth",
+      {
+        p_customer_id: customerId,
+        p_date_of_birth: dateOfBirth
+      }
+    ));
+
+    if (!result || result.success !== true) {
+      throw new Error("La date de naissance n'a pas été enregistrée.");
+    }
+
+    customerDateOfBirthInput.readOnly = true;
+    button.style.display = "none";
+
+    $("birthdayInputHint").textContent =
+      "Date de naissance enregistrée avec succès.";
+
+    message.textContent =
+      "La date de naissance du client a été enregistrée avec succès.";
+
+    message.className = "message success";
+
+    await loadBirthdayEligibility();
+
+  } catch(error) {
+    message.textContent = error.message;
+    message.className = "message error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "🎂 Enregistrer la date de naissance";
+  }
+}
+
+$("saveBirthdayButton").addEventListener(
+  "click",
+  saveCustomerDateOfBirth
+);
+
+customerDateOfBirthInput.addEventListener("change", () => {
+  if (
+    knownCustomer &&
+    customerId &&
+    !customerDateOfBirthInput.readOnly &&
+    customerDateOfBirthInput.value
+  ) {
+    $("saveBirthdayButton").style.display = "block";
+  } else {
+    $("saveBirthdayButton").style.display = "none";
+  }
+});
 
 /* PROGRAMME ANNIVERSAIRE */
 
