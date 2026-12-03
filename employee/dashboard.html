@@ -1115,6 +1115,13 @@ function resetCustomer() {
 }
 
 $("licensePlate").addEventListener("input", () => {
+  const input = $("licensePlate");
+  const cursorPosition = input.selectionStart;
+
+  input.value = input.value.toUpperCase();
+
+  input.setSelectionRange(cursorPosition, cursorPosition);
+
   resetCustomer();
   clearMessage($("plateMessage"));
 });
