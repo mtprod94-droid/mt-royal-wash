@@ -1099,7 +1099,10 @@ function resetCustomer() {
   $("loyaltyFree").textContent = "Lavages gratuits disponibles : 0";
   $("redeemLoyaltyButton").disabled = true;
 
-  $("confirmPhoneUpdate").checked = false;
+const phoneConfirmation = $("confirmPhoneUpdate");
+if (phoneConfirmation) {
+  phoneConfirmation.checked = false;
+}
   $("phoneUpdateText").textContent = "";
 
   clearMessage($("customerStatus"));
@@ -1396,48 +1399,6 @@ $("saveBirthdayButton").addEventListener("click", async () => {
 
   } finally {
     button.disabled = false;
-  }
-});
-  if (!customerId) {
-    showMessage(
-      $("birthdaySaveMessage"),
-      "Recherchez d'abord un client existant.",
-      "error"
-    );
-    return;
-  }
-
-  const date = $("customerDateOfBirth").value;
-
-  if (!date) {
-    showMessage(
-      $("birthdaySaveMessage"),
-      "Veuillez saisir une date de naissance.",
-      "error"
-    );
-    return;
-  }
-
-  try {
-    await rpc("update_customer_date_of_birth", {
-      p_customer_id: customerId,
-      p_date_of_birth: date
-    });
-
-    showMessage(
-      $("birthdaySaveMessage"),
-      "Date de naissance enregistrée.",
-      "success"
-    );
-
-    await checkBirthdayEligibility();
-
-  } catch (error) {
-    showMessage(
-      $("birthdaySaveMessage"),
-      error.message,
-      "error"
-    );
   }
 });
 
