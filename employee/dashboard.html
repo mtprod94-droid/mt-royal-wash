@@ -50,6 +50,21 @@ header {
   gap:12px;
 }
 
+/* MT ROYAL WASH – EMPLOYEE BRANDING */
+.employee-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.employee-brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .brand-title {
   font-size:19px;
   font-weight:800;
@@ -518,11 +533,24 @@ footer {
 
 <header>
   <div class="header-inner">
-    <div>
-      <div class="brand-title">👑 MT ROYAL WASH</div>
-      <div class="brand-subtitle">ESPACE EMPLOYÉ</div>
+
+    <div class="employee-brand">
+      <img
+        src="../icons/icon-192.png"
+        alt="MT Royal Wash"
+        class="employee-brand-logo"
+      >
+
+      <div>
+        <div class="brand-title">MT ROYAL WASH</div>
+        <div class="brand-subtitle">ESPACE EMPLOYÉ</div>
+      </div>
     </div>
-    <button class="logout" id="logoutButton" type="button">Déconnexion</button>
+
+    <button class="logout" id="logoutButton" type="button">
+      Déconnexion
+    </button>
+
   </div>
 </header>
 
