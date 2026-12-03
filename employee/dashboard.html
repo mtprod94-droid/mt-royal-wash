@@ -199,15 +199,55 @@ main {
   resize:vertical;
 }
 
-/* Champs client uniformes */
+/* Champs client : dimensions identiques sur iPhone et autres appareils */
 #customerName,
 #customerPhone,
 #customerDateOfBirth {
-  display:block;
-  width:100%;
-  max-width:100%;
-  height:48px;
-  box-sizing:border-box;
+  display: block !important;
+  width: 100% !important;
+  inline-size: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+
+  padding: 0 13px !important;
+  margin: 0 !important;
+
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+
+  font-family: inherit;
+  font-size: 15px !important;
+  line-height: 46px !important;
+}
+
+/* Correction spécifique du champ date sur Safari / iPhone */
+#customerDateOfBirth {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  flex: 1 1 0 !important;
+  min-inline-size: 0 !important;
+  overflow: hidden;
+}
+
+#customerDateOfBirth::-webkit-date-and-time-value {
+  height: 46px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 46px;
+  text-align: left;
+}
+
+#customerDateOfBirth::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
 }
 
 .field input:focus,
