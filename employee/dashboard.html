@@ -1447,12 +1447,154 @@ $("redeemBirthdayButton").addEventListener("click", async () => {
 });
 
 /* =========================================================
-   CAMERA / OCR
+   MT ROYAL WASH – IMPROVED CAMERA / OCR
    ========================================================= */
 
 $("cameraButton").addEventListener("click", () => {
   $("plateCamera").click();
 });
+
+function preparePlateImage(file) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+
+    image.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+
+        const maxWidth = 1800;
+        const scale = Math.min(
+          2,
+          maxWidth / image.naturalWidth
+        );
+
+        canvas.width = Math.round(image.naturalWidth * scale);
+        canvas.height = Math.round(image.naturalHeight * scale);
+
+        const ctx = canvas.getContext("2d", {
+          willReadFrequently: true
+        });
+
+        ctx.drawImage(
+          image,
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        const original = ctx.getImageData(
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        const gray = new ImageData(
+          new Uint8ClampedArray(original.data),
+          canvas.width,
+          canvas.height
+        );
+
+        const contrast = new ImageData(
+          new Uint8ClampedArray(original.data),
+          canvas.width,
+          canvas.height
+        );
+
+        for (let i = 0; i < original.data.length; i += 4) {
+          const r = original.data[i];
+          const g = original.data[i + 1];
+          const b = original.data[i + 2];
+
+          const value =
+            0.299 * r +
+            0.587 * g +
+            0.114 * b;
+
+          gray.data[i] = value;
+          gray.data[i + 1] = value;
+          gray.data[i + 2] = value;
+
+          const enhanced = Math.max(
+            0,
+            Math.min(
+              255,
+              (value - 128) * 1.7 + 128
+            )
+          );
+
+          contrast.data[i] = enhanced;
+          contrast.data[i + 1] = enhanced;
+          contrast.data[i + 2] = enhanced;
+        }
+
+        ctx.putImageData(gray, 0, 0);
+
+        const grayscaleCanvas = document.createElement("canvas");
+        grayscaleCanvas.width = canvas.width;
+        grayscaleCanvas.height = canvas.height;
+
+        grayscaleCanvas
+          .getContext("2d")
+          .putImageData(gray, 0, 0);
+
+        const contrastCanvas = document.createElement("canvas");
+        contrastCanvas.width = canvas.width;
+        contrastCanvas.height = canvas.height;
+
+        contrastCanvas
+          .getContext("2d")
+          .putImageData(contrast, 0, 0);
+
+        resolve([
+          canvas,
+          grayscaleCanvas,
+          contrastCanvas
+        ]);
+
+      } catch (error) {
+        reject(error);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Impossible de préparer la photo."));
+    };
+
+    image.src = url;
+  });
+}
+
+function cleanPlateText(text) {
+  return String(text || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9\s-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function plateQuality(text, confidence) {
+  const compact = normalizePlate(text);
+
+  let score = Number(confidence || 0);
+
+  // Togo: horizontal formats, e.g. TG 5003 BK
+  if (/TG\d{3,4}[A-Z]{1,3}/.test(compact)) {
+    score += 30;
+  }
+
+  // Togo: two-line formats, e.g. EL 3426
+  if (/[A-Z]{1,3}\d{3,5}/.test(compact)) {
+    score += 15;
+  }
+
+  return score;
+}
 
 $("plateCamera").addEventListener("change", async event => {
   const file = event.target.files?.[0];
@@ -1467,20 +1609,36 @@ $("plateCamera").addEventListener("change", async event => {
     return;
   }
 
-  showPlateMessage(
-    "Lecture de l'immatriculation en cours...",
-    "info"
-  );
+  if (!file.type.startsWith("image/")) {
+    showPlateMessage(
+      "Veuillez sélectionner une photo valide.",
+      "error"
+    );
+    return;
+  }
+
+  $("cameraButton").disabled = true;
+
+  let worker = null;
 
   try {
-    const result = await Tesseract.recognize(
-      file,
+    showPlateMessage(
+      "Préparation et amélioration de la photo...",
+      "info"
+    );
+
+    const images = await preparePlateImage(file);
+
+    const results = [];
+
+    worker = await Tesseract.createWorker(
       "eng",
+      1,
       {
         logger: info => {
           if (info.status === "recognizing text") {
             showPlateMessage(
-              "Lecture : " +
+              "Lecture du numéro : " +
               Math.round((info.progress || 0) * 100) +
               "%",
               "info"
@@ -1490,23 +1648,57 @@ $("plateCamera").addEventListener("change", async event => {
       }
     );
 
-    const text = result.data.text || "";
+    await worker.setParameters({
+      tessedit_char_whitelist:
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
 
-    const cleaned = text
-      .toUpperCase()
-      .replace(/[^A-Z0-9\s-]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
+      tessedit_pageseg_mode: "6"
+    });
 
-    $("licensePlate").value = cleaned;
+    for (let i = 0; i < images.length; i++) {
+      showPlateMessage(
+        "Analyse de l'image " + (i + 1) +
+        " / " + images.length + "...",
+        "info"
+      );
+
+      const result = await worker.recognize(images[i]);
+
+      const text = cleanPlateText(result.data.text);
+
+      results.push({
+        text,
+        confidence: result.data.confidence || 0,
+        score: plateQuality(
+          text,
+          result.data.confidence || 0
+        )
+      });
+    }
+
+    results.sort((a, b) => b.score - a.score);
+
+    const best = results.find(item => item.text);
+
+    if (!best) {
+      $("licensePlate").value = "";
+
+      showPlateMessage(
+        "Aucune immatriculation détectée. Veuillez saisir le numéro manuellement.",
+        "error"
+      );
+
+      return;
+    }
+
+    $("licensePlate").value = best.text;
 
     resetCustomer();
 
     showPlateMessage(
-      cleaned
-        ? "Texte détecté. Vérifiez l'immatriculation puis recherchez le client."
-        : "Aucune immatriculation détectée. Veuillez saisir le numéro manuellement.",
-      cleaned ? "success" : "error"
+      "Numéro détecté : " + best.text +
+      ". Vérifiez le résultat avant de rechercher le client.",
+      "success"
     );
 
   } catch (error) {
@@ -1514,7 +1706,13 @@ $("plateCamera").addEventListener("change", async event => {
       "Erreur de lecture : " + error.message,
       "error"
     );
+
   } finally {
+    if (worker) {
+      await worker.terminate();
+    }
+
+    $("cameraButton").disabled = false;
     event.target.value = "";
   }
 });
