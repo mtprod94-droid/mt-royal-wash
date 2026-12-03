@@ -2,9 +2,31 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "https://mtprod94-droid.github.io",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+
+function getLomeDate(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Lome",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+function getNextDate(date: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+
+  const next = new Date(Date.UTC(year, month - 1, day + 1));
+
+  return [
+    next.getUTCFullYear(),
+    String(next.getUTCMonth() + 1).padStart(2, "0"),
+    String(next.getUTCDate()).padStart(2, "0"),
+  ].join("-");
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -20,7 +42,7 @@ Deno.serve(async (req) => {
     if (req.method !== "POST") {
       return new Response(
         JSON.stringify({ error: "Méthode non autorisée." }),
-        { status: 405, headers: jsonHeaders }
+        { status: 405, headers: jsonHeaders },
       );
     }
 
@@ -29,7 +51,7 @@ Deno.serve(async (req) => {
     if (!authHeader?.startsWith("Bearer ")) {
       return new Response(
         JSON.stringify({ error: "Authentification requise." }),
-        { status: 401, headers: jsonHeaders }
+        { status: 401, headers: jsonHeaders },
       );
     }
 
@@ -42,17 +64,18 @@ Deno.serve(async (req) => {
             Authorization: authHeader,
           },
         },
-      }
+      },
     );
 
     const token = authHeader.replace("Bearer ", "");
+
     const { data: authData, error: authError } =
       await supabase.auth.getUser(token);
 
     if (authError || !authData.user) {
       return new Response(
         JSON.stringify({ error: "Session invalide." }),
-        { status: 401, headers: jsonHeaders }
+        { status: 401, headers: jsonHeaders },
       );
     }
 
@@ -72,14 +95,20 @@ Deno.serve(async (req) => {
     ) {
       return new Response(
         JSON.stringify({ error: "Accès refusé." }),
-        { status: 403, headers: jsonHeaders }
+        { status: 403, headers: jsonHeaders },
       );
     }
+
+    // --------------------------------------------------
+    // 1. Bezahlte Wäschen laden
+    // --------------------------------------------------
 
     const { data: transactions, error: transactionError } =
       await supabase
         .from("transactions")
-        .select("id, transaction_number, vehicle_id, amount, payment_method, created_at")
+        .select(
+          "id, transaction_number, vehicle_id, amount, payment_method, created_at",
+        )
         .eq("employee_id", userId)
         .order("created_at", { ascending: false })
         .limit(100);
@@ -92,7 +121,7 @@ Deno.serve(async (req) => {
       ...new Set(
         (transactions || [])
           .map((transaction) => transaction.vehicle_id)
-          .filter(Boolean)
+          .filter(Boolean),
       ),
     ];
 
@@ -112,63 +141,127 @@ Deno.serve(async (req) => {
     }
 
     const vehicleMap = new Map(
-      vehicles.map((vehicle) => [vehicle.id, vehicle.vehicle_type])
+      vehicles.map((vehicle) => [
+        vehicle.id,
+        vehicle.vehicle_type,
+      ]),
     );
-    const today = new Date();
-const startOfDay = new Date(
-  today.getFullYear(),
-  today.getMonth(),
-  today.getDate()
-).toISOString();
 
-const tomorrow = new Date(
-  today.getFullYear(),
-  today.getMonth(),
-  today.getDate() + 1
-).toISOString();
-
-const { data: dailyTransactions, error: dailyError } = await supabase
-  .from("transactions")
-  .select("amount")
-  .eq("employee_id", userId)
-  .eq("status", "completed")
-  .gte("created_at", startOfDay)
-  .lt("created_at", tomorrow);
-
-if (dailyError) {
-  throw dailyError;
-}
-
-const dailyWashes = dailyTransactions?.length || 0;
-
-const dailyRevenue = (dailyTransactions || []).reduce(
-  (total, transaction) => total + Number(transaction.amount),
-  0
-);
-
-    const history = (transactions || []).map((transaction) => ({
+    const paidHistory = (transactions || []).map((transaction) => ({
       ...transaction,
-      vehicle_type: vehicleMap.get(transaction.vehicle_id) || "Inconnu",
+      vehicle_type:
+        vehicleMap.get(transaction.vehicle_id) || "Inconnu",
+      wash_type: "paid",
     }));
 
-    return new Response(
-  JSON.stringify({
-    success: true,
-    history,
-    stats: {
-      dailyWashes,
-      dailyRevenue
-    }
-  }),
-  { status: 200, headers: jsonHeaders }
-);
+    // --------------------------------------------------
+    // 2. Eigene persönliche Gratiswäschen laden
+    // --------------------------------------------------
 
+    const {
+      data: personalFreeWashes,
+      error: personalFreeWashError,
+    } = await supabase.rpc("get_my_personal_free_wash_history");
+
+    if (personalFreeWashError) {
+      throw personalFreeWashError;
+    }
+
+    const personalHistory = (personalFreeWashes || []).map(
+      (wash: any) => ({
+        id: wash.id,
+        transaction_number: null,
+        vehicle_id: null,
+        amount: 0,
+        payment_method: "Gratuit personnel",
+        created_at: wash.created_at,
+        wash_date: wash.wash_date,
+        vehicle_type: wash.vehicle_type,
+        wash_type: "personal_free",
+      }),
+    );
+
+    // --------------------------------------------------
+    // 3. Bezahlte und persönliche Wäschen zusammenführen
+    // --------------------------------------------------
+
+    const history = [
+      ...paidHistory,
+      ...personalHistory,
+    ]
+      .sort(
+        (a, b) =>
+          new Date(b.created_at).getTime() -
+          new Date(a.created_at).getTime(),
+      )
+      .slice(0, 100);
+
+    // --------------------------------------------------
+    // 4. Tagesstatistik nach Lomé-Kalendertag
+    // --------------------------------------------------
+
+    const today = getLomeDate();
+    const tomorrow = getNextDate(today);
+
+    const startOfDay = `${today}T00:00:00+00:00`;
+    const startOfTomorrow = `${tomorrow}T00:00:00+00:00`;
+
+    const { data: dailyTransactions, error: dailyError } =
+      await supabase
+        .from("transactions")
+        .select("amount")
+        .eq("employee_id", userId)
+        .eq("status", "completed")
+        .gte("created_at", startOfDay)
+        .lt("created_at", startOfTomorrow);
+
+    if (dailyError) {
+      throw dailyError;
+    }
+
+    const dailyPaidWashes = dailyTransactions?.length || 0;
+
+    const dailyPersonalFreeWashes = (
+      personalFreeWashes || []
+    ).filter((wash: any) => wash.wash_date === today).length;
+
+    // Persönliche Gratiswäschen zählen als gewaschene Fahrzeuge.
+    // Sie erzeugen aber keinen Umsatz.
+    const dailyWashes =
+      dailyPaidWashes + dailyPersonalFreeWashes;
+
+    const dailyRevenue = (dailyTransactions || []).reduce(
+      (total, transaction) =>
+        total + Number(transaction.amount),
+      0,
+    );
+
+    // --------------------------------------------------
+    // 5. Antwort
+    // --------------------------------------------------
+
+    return new Response(
+      JSON.stringify({
+        success: true,
+        history,
+        personal_free_washes: personalHistory,
+        stats: {
+          dailyWashes,
+          dailyPaidWashes,
+          dailyPersonalFreeWashes,
+          dailyRevenue,
+        },
+      }),
+      { status: 200, headers: jsonHeaders },
+    );
   } catch (error) {
     console.error("Employee history error:", error);
 
     return new Response(
-      JSON.stringify({ error: "Impossible de charger l'historique." }),
-      { status: 500, headers: jsonHeaders }
+      JSON.stringify({
+        error: "Impossible de charger l'historique.",
+      }),
+      { status: 500, headers: jsonHeaders },
     );
   }
 });
