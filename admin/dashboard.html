@@ -1,18 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#edf6fc">
-
 <title>MT ROYAL WASH | Admin Dashboard</title>
-
 <style>
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     padding: 22px 18px 35px;
@@ -20,14 +16,10 @@ body {
     color: #18324f;
     background: #edf6fc;
 }
-
 .container {
     max-width: 1000px;
     margin: auto;
 }
-
-/* HEADER */
-
 header {
     display: flex;
     justify-content: space-between;
@@ -35,21 +27,18 @@ header {
     gap: 12px;
     margin-bottom: 25px;
 }
-
 h1 {
     margin: 0;
     color: #1769aa;
     font-size: 25px;
     font-weight: 800;
 }
-
 .subtitle {
     margin-top: 6px;
     color: #7892a8;
     font-size: 13px;
     letter-spacing: 1px;
 }
-
 button {
     border: 0;
     border-radius: 11px;
@@ -59,27 +48,25 @@ button {
     font-weight: bold;
     cursor: pointer;
 }
-
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
 .logout {
     background: #df5353;
 }
-
-/* SECTION TITLES */
-
 .section-title {
     margin: 25px 0 13px;
     font-size: 17px;
     font-weight: 700;
     color: #18324f;
 }
-
 .period-selector {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
     margin: 15px 0 20px;
 }
-
 .period-button {
     background: #ffffff;
     color: #333333;
@@ -88,23 +75,18 @@ button {
     padding: 10px 16px;
     font-size: 14px;
     font-weight: 600;
-    cursor: pointer;
 }
-
 .period-button.active {
     background: #2563eb;
     color: #ffffff;
     border-color: #2563eb;
 }
-
 /* MENU */
-
 .menu {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
-
 .menu button {
     min-height: 76px;
     padding: 16px;
@@ -117,20 +99,12 @@ button {
     border-radius: 14px;
     box-shadow: 0 4px 14px rgba(30,90,130,.05);
 }
-
-.menu button:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-}
-
 /* FINANCIAL CARDS */
-
 .cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
-
 .card, .panel {
     padding: 18px;
     background: white;
@@ -138,13 +112,11 @@ button {
     border-radius: 17px;
     box-shadow: 0 4px 15px rgba(30,90,130,.05);
 }
-
 .label {
     color: #7892a8;
     font-size: 13px;
     line-height: 1.4;
 }
-
 .value {
     margin-top: 12px;
     color: #1769aa;
@@ -152,25 +124,20 @@ button {
     font-weight: 800;
     overflow-wrap: anywhere;
 }
-
 .card.primary {
     background: #1769aa;
     border-color: #1769aa;
 }
-
 .card.primary .label,
 .card.primary .value {
     color: white;
 }
-
-/* PAYMENT METHODS */
-
+/* PAYMENTS */
 .payments {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
 }
-
 .payment-card {
     padding: 15px 10px;
     text-align: center;
@@ -178,98 +145,141 @@ button {
     border: 1px solid #dceaf4;
     border-radius: 14px;
 }
-
 .payment-card .label {
     font-size: 12px;
 }
-
 .payment-card .value {
     font-size: 15px;
     margin-top: 9px;
 }
-
 /* VEHICLES */
-
 .panel {
     margin-top: 25px;
 }
-
 h2 {
     margin: 0 0 17px;
     font-size: 17px;
 }
-
 #vehicles {
     color: #627d92;
     font-size: 14px;
     line-height: 1.7;
 }
-
 #vehicles > div {
     padding: 12px 0;
     border-bottom: 1px solid #edf2f6;
 }
-
 #vehicles > div:last-child {
     border-bottom: 0;
 }
-
 #vehicles strong {
     color: #1769aa;
 }
-
-/* MESSAGE */
-
 #message {
     margin-top: 18px;
     color: #b44;
     font-size: 13px;
 }
-
-/* RESPONSIVE */
-
-@media (min-width: 700px) {
-    body {
-        padding: 35px;
-    }
-
-    .menu {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .cards {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .card {
-        padding: 22px;
-    }
+/* CUSTOMER MANAGEMENT */
+.customer-panel {
+    display: none;
+    margin-top: 25px;
 }
-
-@media (max-width: 380px) {
-    body {
-        padding: 16px 12px 25px;
-    }
-
-    h1 {
-        font-size: 20px;
-    }
-
-    .logout {
-        padding: 11px;
-        font-size: 12px;
-    }
-
-    .value {
-        font-size: 19px;
-    }
-
-    .payment-card .value {
-        font-size: 13px;
-    }
+.customer-search {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 15px;
 }
-
-/* MOBILE DASHBOARD LAYOUT */
+.customer-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #d5e3ed;
+    border-radius: 11px;
+    font-size: 15px;
+    color: #18324f;
+    background: #fff;
+}
+.customer-search input:focus {
+    outline: 2px solid #9bc9eb;
+    border-color: #1769aa;
+}
+.customer-info {
+    padding: 15px;
+    margin-top: 12px;
+    border: 1px solid #e1edf5;
+    border-radius: 13px;
+    background: #f9fcff;
+}
+.customer-info h3 {
+    margin: 0 0 10px;
+    color: #1769aa;
+    font-size: 16px;
+}
+.customer-info p {
+    margin: 7px 0;
+    color: #526d82;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.customer-result {
+    width: 100%;
+    display: block;
+    text-align: left;
+    margin-top: 9px;
+    padding: 14px;
+    color: #18324f;
+    background: #fff;
+    border: 1px solid #dceaf4;
+    border-radius: 12px;
+    line-height: 1.5;
+}
+.customer-result strong {
+    color: #1769aa;
+}
+.customer-result small {
+    color: #7892a8;
+}
+.customer-subtitle {
+    margin: 18px 0 9px;
+    color: #1769aa;
+    font-size: 14px;
+    font-weight: 700;
+}
+.customer-history-row {
+    padding: 11px 0;
+    border-bottom: 1px solid #e6eef4;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #526d82;
+}
+.customer-history-row:last-child {
+    border-bottom: 0;
+}
+.customer-status {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f2f8fc;
+    color: #526d82;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.customer-error {
+    color: #b44;
+    background: #fff5f5;
+}
+.customer-back {
+    margin-top: 12px;
+    background: #e8f2fa;
+    color: #1769aa;
+}
+#revenueChart {
+    position: relative;
+    width: 100% !important;
+    min-width: 0;
+}
 .cards,
 .payments,
 .card,
@@ -277,222 +287,218 @@ h2 {
     width: 100%;
     min-width: 0;
 }
-
-.section-title {
-    display: block;
-    width: 100%;
-    margin: 25px 0 13px;
-}
-
-.payments {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .payment-card {
     min-width: 0;
     overflow: hidden;
 }
-
 .payment-card .value {
     font-size: clamp(11px, 3.5vw, 15px);
     overflow-wrap: anywhere;
 }
-
-#revenueChart {
-    position: relative;
-    width: 100% !important;
-    min-width: 0;
-}
-
 #vehicles {
     width: 100%;
     min-width: 0;
     overflow-wrap: anywhere;
 }
-
+/* RESPONSIVE */
+@media (min-width: 700px) {
+    body {
+        padding: 35px;
+    }
+    .menu {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .card {
+        padding: 22px;
+    }
+}
+@media (max-width: 380px) {
+    body {
+        padding: 16px 12px 25px;
+    }
+    h1 {
+        font-size: 20px;
+    }
+    .logout {
+        padding: 11px;
+        font-size: 12px;
+    }
+    .value {
+        font-size: 19px;
+    }
+    .payment-card .value {
+        font-size: 13px;
+    }
+    .customer-search {
+        flex-direction: column;
+    }
+    .customer-search button {
+        width: 100%;
+    }
+}
 </style>
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 </head>
-
 <body>
-
 <div class="container">
-
 <header>
     <div>
         <h1>MT ROYAL WASH</h1>
         <div class="subtitle">ESPACE ADMINISTRATEUR</div>
     </div>
-
-    <button class="logout" id="logoutButton">
-        Déconnexion
-    </button>
+<button class="logout" id="logoutButton">
+    Déconnexion
+</button>
 </header>
-
 <!-- ADMIN MENU -->
-
 <div class="section-title">
     Administration
 </div>
-
 <nav class="menu">
-
-    <button id="employeesButton">
-        👥 Gestion des employés
-    </button>
-
-    <button id="historyButton" type="button">
+<button id="employeesButton">
+    👥 Gestion des employés
+</button>
+<button id="historyButton" type="button">
     📋 Historique
 </button>
-
-    <button id="expensesButton" type="button">
-        💰 Gestion des dépenses
-    </button>
-    
-    <button id="closingButton" type="button">
+<button id="expensesButton" type="button">
+    💰 Gestion des dépenses
+</button>
+<button id="closingButton" type="button">
     🔒 Clôture journalière
 </button>
-
-    <button id="reportsButton" type="button">
+<button id="reportsButton" type="button">
     📊 Rapports
 </button>
-
 <button id="employeeReportsButton" type="button">
     👥 Rapports des employés
 </button>
-
-    <button id="settingsButton" type="button">
+<button id="settingsButton" type="button">
     ⚙️ Paramètres
 </button>
-
+<button id="customersButton" type="button">
+    👤 Gestion des clients
+</button>
 </nav>
-
+<!-- CUSTOMER MANAGEMENT -->
+<section class="panel customer-panel" id="customerPanel">
+<h2>👤 Gestion des clients</h2>
+<p class="label">
+    Rechercher un client par son nom ou son numéro de téléphone.
+</p>
+<form class="customer-search" id="customerSearchForm">
+    <input
+        type="search"
+        id="customerSearchInput"
+        placeholder="Nom ou numéro de téléphone..."
+        minlength="2"
+        autocomplete="off"
+        required
+    >
+    <button type="submit" id="customerSearchButton">
+        Rechercher
+    </button>
+</form>
+<div id="customerStatus" class="customer-status" role="status" aria-live="polite">
+    Entrez un nom ou un numéro pour rechercher un client.
+</div>
+<div id="customerResults"></div>
+<div id="customerDetails"></div>
+<button type="button" class="customer-back" id="customerBackButton" hidden>
+    ← Retour aux résultats
+</button>
+</section>
 <!-- FINANCIAL OVERVIEW -->
-
 <div class="section-title" id="financialTitle">
     📊 Résumé de la journée
 </div>
-
 <div class="period-selector">
-    <button type="button" class="period-button active" data-period="today">
-        Aujourd'hui
-    </button>
-
-    <button type="button" class="period-button" data-period="week">
-        Cette semaine
-    </button>
-
-    <button type="button" class="period-button" data-period="month">
-        Ce mois
-    </button>
+<button type="button" class="period-button active" data-period="today">
+    Aujourd'hui
+</button>
+<button type="button" class="period-button" data-period="week">
+    Cette semaine
+</button>
+<button type="button" class="period-button" data-period="month">
+    Ce mois
+</button>
 </div>
-
 <section class="cards">
-
-    <div class="card primary">
-        <div class="label">
-            Chiffre d'affaires
-        </div>
-        <div class="value" id="revenue">—</div>
-    </div>
-
-    <div class="card">
-        <div class="label">
-            🚗 Véhicules lavés
-        </div>
-        <div class="value" id="washes">—</div>
-    </div>
-
-    <div class="card">
-        <div class="label">
-            💸 Dépenses
-        </div>
-        <div class="value" id="expenses">—</div>
-    </div>
-
-    <div class="card">
-        <div class="label">
-            📈 Bénéfice
-        </div>
-        <div class="value" id="profit">—</div>
-    </div>
-    
-    </section>
-
+<div class="card primary">
+    <div class="label">Chiffre d'affaires</div>
+    <div class="value" id="revenue">—</div>
+</div>
+<div class="card">
+    <div class="label">🚗 Véhicules lavés</div>
+    <div class="value" id="washes">—</div>
+</div>
+<div class="card">
+    <div class="label">💸 Dépenses</div>
+    <div class="value" id="expenses">—</div>
+</div>
+<div class="card">
+    <div class="label">📈 Bénéfice</div>
+    <div class="value" id="profit">—</div>
+</div>
+</section>
 <!-- PAYMENT METHODS -->
-
 <div class="section-title">
     💳 Moyens de paiement
 </div>
-
 <section class="payments">
-
-    <div class="payment-card">
-        <div class="label">💵 Cash</div>
-        <div class="value" id="cash">0 FCFA</div>
-    </div>
-
-    <div class="payment-card">
-        <div class="label">📱 TMoney</div>
-        <div class="value" id="tmoney">0 FCFA</div>
-    </div>
-
-    <div class="payment-card">
-        <div class="label">📱 Flooz</div>
-        <div class="value" id="flooz">0 FCFA</div>
-    </div>
-
+<div class="payment-card">
+    <div class="label">💵 Cash</div>
+    <div class="value" id="cash">0 FCFA</div>
+</div>
+<div class="payment-card">
+    <div class="label">📱 TMoney</div>
+    <div class="value" id="tmoney">0 FCFA</div>
+</div>
+<div class="payment-card">
+    <div class="label">📱 Flooz</div>
+    <div class="value" id="flooz">0 FCFA</div>
+</div>
 </section>
-
 <!-- REVENUE CHART -->
 <div class="section-title">
     📈 Évolution du chiffre d'affaires
 </div>
-
 <section class="card">
-    <div class="label">
-        Chiffre d'affaires des 30 derniers jours
-    </div>
-
-    <div id="revenueChart" style="width:100%; min-height:300px;">
-        Chargement du graphique...
-    </div>
-</section>
-
-<!-- RECENT VEHICLES -->
-
-<section class="panel">
-
-    <h2>🚘 Derniers véhicules enregistrés</h2>
-
-    <div id="vehicles">
-        Chargement...
-    </div>
-
-</section>
-
-<div id="message" role="status" aria-live="polite"></div>
-
+<div class="label">
+    Chiffre d'affaires des 30 derniers jours
 </div>
-
+<div id="revenueChart" style="width:100%; min-height:300px;">
+    Chargement du graphique...
+</div>
+</section>
+<!-- RECENT VEHICLES -->
+<section class="panel">
+<h2>🚘 Derniers véhicules enregistrés</h2>
+<div id="vehicles">
+    Chargement...
+</div>
+</section>
+<div id="message" role="status" aria-live="polite"></div>
+</div>
 <script>
-
+/* =====================================================
+   CONFIGURATION
+===================================================== */
 const API_URL =
 "https://cgilxwdxiakfriroixih.supabase.co/functions/v1/admin-dashboard";
-
+const CUSTOMER_API_URL =
+"https://cgilxwdxiakfriroixih.supabase.co/functions/v1/admin-customers";
 const savedSession =
 sessionStorage.getItem("mtRoyalWashAdminSession");
-
 let loginData = null;
-
 try {
     loginData = JSON.parse(savedSession);
 } catch {
     loginData = null;
 }
-
 if (
     !loginData ||
     !loginData.access_token ||
@@ -501,30 +507,59 @@ if (
 ) {
     window.location.replace("index.html");
 }
-
+/* =====================================================
+   GENERAL HELPERS
+===================================================== */
 function formatCFA(amount) {
     return Number(amount || 0).toLocaleString("fr-FR") + " FCFA";
 }
-
+function createElement(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text !== undefined && text !== null) {
+        element.textContent = String(text);
+    }
+    if (className) {
+        element.className = className;
+    }
+    return element;
+}
+function appendInfo(parent, label, value) {
+    const paragraph = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    paragraph.append(
+        strong,
+        document.createTextNode(
+            value === null || value === undefined || value === ""
+                ? "—"
+                : String(value)
+        )
+    );
+    parent.appendChild(paragraph);
+}
+function showCustomerStatus(text, error = false) {
+    const status = document.getElementById("customerStatus");
+    status.textContent = text;
+    status.classList.toggle("customer-error", error);
+}
+/* =====================================================
+   FINANCIAL DASHBOARD
+===================================================== */
 let dashboardStats = null;
-
 let revenueChart = null;
-
 function renderRevenueChart(dailyData) {
-
     const chartContainer = document.getElementById("revenueChart");
-
     if (!chartContainer) return;
-
+    if (typeof Chart === "undefined") {
+        chartContainer.textContent = "Graphique indisponible.";
+        return;
+    }
     if (revenueChart) {
         revenueChart.destroy();
     }
-
     chartContainer.replaceChildren();
-
     const canvas = document.createElement("canvas");
     chartContainer.appendChild(canvas);
-
     const labels = dailyData.map(item => {
         const date = new Date(item.date + "T00:00:00");
         return date.toLocaleDateString("fr-FR", {
@@ -532,11 +567,9 @@ function renderRevenueChart(dailyData) {
             month: "2-digit"
         });
     });
-
     const revenues = dailyData.map(item =>
         Number(item.revenue || 0)
     );
-
     revenueChart = new Chart(canvas, {
         type: "bar",
         data: {
@@ -562,43 +595,31 @@ function renderRevenueChart(dailyData) {
             }
         }
     });
-
     chartContainer.style.height = "300px";
 }
-
 function renderPeriodStats(period) {
-
     if (!dashboardStats) return;
-
     const stats = dashboardStats[period];
-
     if (!stats) {
         document.getElementById("message").textContent =
             "Statistiques indisponibles.";
         return;
     }
-
     document.getElementById("revenue").textContent =
         formatCFA(stats.revenue);
-
     document.getElementById("washes").textContent =
         Number(stats.washes || 0);
-
     document.getElementById("expenses").textContent =
         formatCFA(stats.expenses);
-
     document.getElementById("profit").textContent =
         formatCFA(stats.profit);
-
     const titles = {
         today: "📊 Résumé de la journée",
         week: "📊 Résumé de la semaine",
         month: "📊 Résumé du mois"
     };
-
     document.getElementById("financialTitle").textContent =
         titles[period];
-
     document.querySelectorAll(".period-button").forEach(button => {
         button.classList.toggle(
             "active",
@@ -606,171 +627,436 @@ function renderPeriodStats(period) {
         );
     });
 }
-
 async function loadDashboard() {
-
     const message = document.getElementById("message");
-
     try {
-
         const response = await fetch(API_URL, {
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": "Bearer " + loginData.access_token
             },
-
             body: JSON.stringify({})
         });
-
         const data = await response.json();
-
         if (!response.ok || !data.success) {
-
             if (response.status === 401 || response.status === 403) {
-
                 sessionStorage.removeItem("mtRoyalWashAdminSession");
-
                 window.location.replace("index.html");
-
                 return;
             }
-
             throw new Error(data.message || "Chargement impossible.");
         }
-
         dashboardStats = data.stats || {};
-
-renderPeriodStats("today");
-
-renderRevenueChart(
-    dashboardStats.dailyRevenueByDay || []
-);
-
-const paymentTotals = dashboardStats.paymentTotals || {};
-
-document.getElementById("cash").textContent =
-    formatCFA(paymentTotals.cash);
-
-document.getElementById("tmoney").textContent =
-    formatCFA(paymentTotals.tmoney);
-
-document.getElementById("flooz").textContent =
-    formatCFA(paymentTotals.flooz);
-
+        renderPeriodStats("today");
+        renderRevenueChart(
+            dashboardStats.dailyRevenueByDay || []
+        );
+        const paymentTotals = dashboardStats.paymentTotals || {};
+        document.getElementById("cash").textContent =
+            formatCFA(paymentTotals.cash);
+        document.getElementById("tmoney").textContent =
+            formatCFA(paymentTotals.tmoney);
+        document.getElementById("flooz").textContent =
+            formatCFA(paymentTotals.flooz);
         const vehicles = data.vehicles || [];
-
         const vehicleBox = document.getElementById("vehicles");
-
         if (vehicles.length === 0) {
-
             vehicleBox.textContent = "Aucun véhicule enregistré.";
-
         } else {
-
             vehicleBox.replaceChildren();
-
             vehicles.forEach(function(vehicle) {
-
                 const row = document.createElement("div");
-
                 const type = document.createElement("strong");
-
                 const price = document.createElement("span");
-
                 type.textContent = vehicle.vehicle_type || "Véhicule";
-
-                price.textContent = " — " + formatCFA(vehicle.price);
-
+                price.textContent =
+                    " — " + formatCFA(vehicle.price);
                 row.append(type, price);
-
                 vehicleBox.appendChild(row);
-
             });
-
         }
-
     } catch (error) {
-
         message.textContent =
             "Erreur : " + (error.message || "Connexion impossible.");
-
     }
-
 }
-
+/* =====================================================
+   CUSTOMER MANAGEMENT
+===================================================== */
+const customerPanel =
+document.getElementById("customerPanel");
+const customerResults =
+document.getElementById("customerResults");
+const customerDetails =
+document.getElementById("customerDetails");
+const customerSearchInput =
+document.getElementById("customerSearchInput");
+const customerSearchButton =
+document.getElementById("customerSearchButton");
+const customerBackButton =
+document.getElementById("customerBackButton");
+let lastCustomerResults = [];
+function openCustomerManagement() {
+    customerPanel.style.display = "block";
+    customerPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+    customerSearchInput.focus();
+}
+function renderCustomerResults(customers) {
+    customerResults.replaceChildren();
+    customerDetails.replaceChildren();
+    customerBackButton.hidden = true;
+    lastCustomerResults = customers;
+    if (!customers.length) {
+        showCustomerStatus("Aucun client trouvé.");
+        return;
+    }
+    showCustomerStatus(
+        customers.length + " client(s) trouvé(s). Sélectionnez un client."
+    );
+    customers.forEach((customer, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "customer-result";
+        const name = createElement(
+            "strong",
+            customer.full_name || "Client sans nom"
+        );
+        const phone = createElement(
+            "small",
+            customer.phone || "Téléphone non renseigné"
+        );
+        const lineBreak = document.createElement("br");
+        button.append(name, lineBreak, phone);
+        button.addEventListener("click", () => {
+            renderCustomerDetails(customer);
+        });
+        customerResults.appendChild(button);
+    });
+}
+function renderCustomerDetails(customer) {
+    customerResults.replaceChildren();
+    customerDetails.replaceChildren();
+    customerBackButton.hidden = false;
+    showCustomerStatus("Détails du client");
+    const main = createElement("div", null, "customer-info");
+    main.appendChild(
+        createElement(
+            "h3",
+            customer.full_name || "Client sans nom"
+        )
+    );
+    appendInfo(main, "Téléphone", customer.phone);
+    appendInfo(main, "Date de naissance", customer.date_of_birth);
+    appendInfo(
+        main,
+        "Date d'inscription",
+        customer.created_at
+            ? new Date(customer.created_at).toLocaleDateString("fr-FR")
+            : "—"
+    );
+    customerDetails.appendChild(main);
+    /* CUSTOMER VEHICLES */
+    const vehicles = Array.isArray(customer.vehicles)
+        ? customer.vehicles
+        : [];
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "🚘 Véhicules du client (" + vehicles.length + ")",
+            "customer-subtitle"
+        )
+    );
+    if (!vehicles.length) {
+        customerDetails.appendChild(
+            createElement(
+                "div",
+                "Aucun véhicule associé.",
+                "customer-info"
+            )
+        );
+    } else {
+        vehicles.forEach(vehicle => {
+            const box = createElement("div", null, "customer-info");
+            box.appendChild(
+                createElement(
+                    "h3",
+                    vehicle.license_plate || "Plaque non renseignée"
+                )
+            );
+            appendInfo(box, "Type", vehicle.vehicle_type);
+            customerDetails.appendChild(box);
+        });
+    }
+    /* LOYALTY CARDS */
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "🎁 Cartes de fidélité",
+            "customer-subtitle"
+        )
+    );
+    vehicles.forEach(vehicle => {
+        const cards = Array.isArray(vehicle.loyalty_cards)
+            ? vehicle.loyalty_cards
+            : [];
+        cards.forEach(card => {
+            const box = createElement("div", null, "customer-info");
+            box.appendChild(
+                createElement("h3", "Carte de fidélité")
+            );
+            appendInfo(box, "Lavages payants", card.total_paid_washes);
+            appendInfo(box, "Lavages gratuits utilisés", card.total_free_washes);
+            appendInfo(box, "Tampons", card.stamps_count);
+            appendInfo(box, "Lavages gratuits disponibles", card.free_washes_available);
+            customerDetails.appendChild(box);
+        });
+    });
+    /* WASH HISTORY */
+    const history = Array.isArray(customer.wash_history)
+        ? customer.wash_history
+        : [];
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "📋 Historique des lavages (" + history.length + ")",
+            "customer-subtitle"
+        )
+    );
+    if (!history.length) {
+        customerDetails.appendChild(
+            createElement(
+                "div",
+                "Aucun lavage trouvé.",
+                "customer-info"
+            )
+        );
+    } else {
+        history.forEach(wash => {
+            const box = createElement(
+                "div",
+                null,
+                "customer-history-row"
+            );
+            const date = wash.wash_date || wash.created_at || "Date inconnue";
+            const type = wash.vehicle_type || "Véhicule";
+            const category = wash.wash_category || "Lavage";
+            const amount = formatCFA(wash.amount);
+            box.textContent =
+                date + " — " + type + " — " + category + " — " + amount;
+            customerDetails.appendChild(box);
+        });
+    }
+    /* LOYALTY REDEMPTIONS */
+    const redemptions = Array.isArray(customer.loyalty_redemptions)
+        ? customer.loyalty_redemptions
+        : [];
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "🎟️ Lavages gratuits fidélité (" + redemptions.length + ")",
+            "customer-subtitle"
+        )
+    );
+    if (!redemptions.length) {
+        customerDetails.appendChild(
+            createElement(
+                "div",
+                "Aucun lavage fidélité utilisé.",
+                "customer-info"
+            )
+        );
+    } else {
+        redemptions.forEach(item => {
+            const box = createElement(
+                "div",
+                null,
+                "customer-history-row"
+            );
+            box.textContent =
+                (item.wash_date || item.created_at || "Date inconnue") +
+                " — " +
+                (item.vehicle_type || "Véhicule") +
+                " — " +
+                formatCFA(item.amount);
+            customerDetails.appendChild(box);
+        });
+    }
+    /* BIRTHDAY REDEMPTIONS */
+    const birthdays = Array.isArray(customer.birthday_redemptions)
+        ? customer.birthday_redemptions
+        : [];
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "🎂 Lavages anniversaire (" + birthdays.length + ")",
+            "customer-subtitle"
+        )
+    );
+    if (!birthdays.length) {
+        customerDetails.appendChild(
+            createElement(
+                "div",
+                "Aucun lavage anniversaire utilisé.",
+                "customer-info"
+            )
+        );
+    } else {
+        birthdays.forEach(item => {
+            const box = createElement(
+                "div",
+                null,
+                "customer-history-row"
+            );
+            box.textContent =
+                (item.wash_date || item.created_at || "Date inconnue") +
+                " — " +
+                (item.vehicle_type || "Véhicule") +
+                " — " +
+                "Année " + (item.birthday_year || "—") +
+                " — " +
+                formatCFA(item.amount);
+            customerDetails.appendChild(box);
+        });
+    }
+    customerPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+async function searchCustomers(searchTerm) {
+    const term = String(searchTerm || "").trim();
+    if (term.length < 2) {
+        showCustomerStatus(
+            "Veuillez saisir au moins 2 caractères.",
+            true
+        );
+        return;
+    }
+    customerSearchButton.disabled = true;
+    customerSearchButton.textContent = "Recherche...";
+    customerResults.replaceChildren();
+    customerDetails.replaceChildren();
+    customerBackButton.hidden = true;
+    showCustomerStatus("Recherche des clients en cours...");
+    try {
+        const response = await fetch(CUSTOMER_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + loginData.access_token
+            },
+            body: JSON.stringify({
+                search: term
+            })
+        });
+        let data = {};
+        try {
+            data = await response.json();
+        } catch {
+            data = {};
+        }
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message ||
+                data.error ||
+                "La recherche des clients a échoué."
+            );
+        }
+        const customers = Array.isArray(data.customers)
+            ? data.customers
+            : [];
+        renderCustomerResults(customers);
+    } catch (error) {
+        showCustomerStatus(
+            "Erreur : " + (error.message || "Recherche impossible."),
+            true
+        );
+    } finally {
+        customerSearchButton.disabled = false;
+        customerSearchButton.textContent = "Rechercher";
+    }
+}
+/* =====================================================
+   EVENTS
+===================================================== */
 document.querySelectorAll(".period-button").forEach(button => {
     button.addEventListener("click", function() {
         renderPeriodStats(this.dataset.period);
     });
 });
-
+document.getElementById("customersButton").addEventListener(
+    "click",
+    openCustomerManagement
+);
+document.getElementById("customerSearchForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+        searchCustomers(customerSearchInput.value);
+    }
+);
+customerBackButton.addEventListener("click", function() {
+    renderCustomerResults(lastCustomerResults);
+});
 document.getElementById("historyButton").addEventListener(
     "click",
     function() {
         window.location.href = "history.html";
     }
 );
-
 document.getElementById("reportsButton").addEventListener(
     "click",
     function() {
         window.location.href = "reports.html";
     }
 );
-
 document.getElementById("employeeReportsButton").addEventListener(
     "click",
     function() {
         window.location.href = "employee-reports.html";
     }
 );
-
 document.getElementById("settingsButton").addEventListener(
     "click",
     function() {
         window.location.href = "settings.html";
     }
 );
-
 document.getElementById("employeesButton").addEventListener(
     "click",
     function() {
         window.location.href = "employees.html";
     }
 );
-
 document.getElementById("expensesButton").addEventListener(
     "click",
     function() {
         window.location.href = "expenses.html";
     }
 );
-
 document.getElementById("closingButton").addEventListener(
     "click",
     function() {
         window.location.href = "closing.html";
     }
 );
-
 document.getElementById("logoutButton").addEventListener(
     "click",
     function() {
-
         sessionStorage.removeItem("mtRoyalWashAdminSession");
-
         window.location.replace("index.html");
-
     }
 );
-
+/* =====================================================
+   START
+===================================================== */
 if (loginData && loginData.access_token) {
     loadDashboard();
 }
-
 </script>
-
 </body>
 </html>
