@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eaf6ff">
 
+<!-- MT ROYAL WASH – APP BRANDING -->
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="shortcut icon" href="icons/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="apple-mobile-web-app-title" content="MT Royal Wash">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="MT Royal Wash">
+<meta name="theme-color" content="#0b1f3a">
+    
 <title>MT ROYAL WASH | BY MAISON TRAORÉ</title>
 
 <style>
@@ -657,30 +671,21 @@ body {
     text-align: center;
 }
 
-/* CAR SYMBOL */
-
-.car-icon {
-    width: 90px;
-    height: 90px;
-    margin: 0 auto 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: rgba(255,255,255,.75);
-    border: 1px solid rgba(88,170,220,.25);
-    box-shadow: 0 10px 35px rgba(44,120,170,.12);
-    animation: float 4s ease-in-out infinite;
+/* MT ROYAL WASH - PREMIUM LOGIN LOGO */
+.login-brand-logo {
+    display: block;
+    width: min(230px, 68vw);
+    height: auto;
+    max-height: 230px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 8px 18px rgba(11, 31, 58, .16));
+    animation: brandFloat 4s ease-in-out infinite;
 }
 
-.car-icon svg {
-    width: 57px;
-    height: 57px;
-}
-
-@keyframes float {
+@keyframes brandFloat {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
+    50% { transform: translateY(-5px); }
 }
 
 /* BRAND */
@@ -1149,87 +1154,11 @@ button:disabled {
 
 <div class="container">
 
-    <div class="car-icon">
-        <svg viewBox="0 0 120 100" fill="none"
-     xmlns="http://www.w3.org/2000/svg">
-
-    <!-- Wasserreflex -->
-    <path d="M12 85 Q60 95 108 85"
-          stroke="#80C9EB" stroke-width="2"
-          stroke-linecap="round"/>
-
-    <!-- Karosserie -->
-    <path d="M12 62 L20 45
-             C23 39 29 36 37 35
-             L48 21
-             C52 16 57 14 64 14
-             H79
-             C86 14 91 19 95 26
-             L105 45
-             L112 54
-             V72
-             C112 77 108 80 103 80
-             H17
-             C12 80 8 76 8 71
-             V65 Z"
-          fill="#D8F1FF"
-          stroke="#174B72"
-          stroke-width="3"
-          stroke-linejoin="round"/>
-
-    <!-- Scheiben -->
-    <path d="M29 43 L49 23
-             H78
-             C84 23 87 27 90 33
-             L96 43 Z"
-          fill="#83C8EA"
-          stroke="#174B72"
-          stroke-width="2.5"/>
-
-    <!-- Mittelstrebe -->
-    <path d="M61 23 V43"
-          stroke="#174B72" stroke-width="2"/>
-
-    <!-- Kühlergrill -->
-    <path d="M48 59 H73"
-          stroke="#174B72" stroke-width="3"
-          stroke-linecap="round"/>
-
-    <path d="M52 65 H69"
-          stroke="#65A9D0" stroke-width="2"
-          stroke-linecap="round"/>
-
-    <!-- LED-Scheinwerfer -->
-    <path d="M12 54 L30 50"
-          stroke="#FFFFFF" stroke-width="5"
-          stroke-linecap="round"/>
-
-    <path d="M91 50 L109 54"
-          stroke="#FFFFFF" stroke-width="5"
-          stroke-linecap="round"/>
-
-    <!-- Räder -->
-    <circle cx="31" cy="76" r="10"
-            fill="#174B72"/>
-    <circle cx="31" cy="76" r="4"
-            fill="#D8F1FF"/>
-
-    <circle cx="89" cy="76" r="10"
-            fill="#174B72"/>
-    <circle cx="89" cy="76" r="4"
-            fill="#D8F1FF"/>
-
-    <!-- Wassertropfen -->
-    <path d="M105 9 C105 9 98 18 98 23
-             C98 28 101 31 105 31
-             C109 31 112 28 112 23
-             C112 18 105 9 105 9Z"
-          fill="#55BCEB"
-          stroke="#17618F"
-          stroke-width="1.5"/>
-
-</svg>
-    </div>
+    <<img
+    src="icons/icon-512.png"
+    alt="MT Royal Wash"
+    class="login-brand-logo"
+>
 
     <div class="logo">MT ROYAL WASH</div>
 
