@@ -1300,6 +1300,104 @@ $("redeemLoyaltyButton").addEventListener("click", async () => {
    ========================================================= */
 
 $("saveBirthdayButton").addEventListener("click", async () => {
+  const fullName = $("customerName").value.trim();
+  const phone = $("customerPhone").value.trim();
+  const date = $("customerDateOfBirth").value || null;
+
+  const messageBox = $("birthdaySaveMessage");
+  const button = $("saveBirthdayButton");
+
+  if (!customerId) {
+    if (!fullName) {
+      showMessage(
+        messageBox,
+        "Veuillez saisir le nom du client.",
+        "error"
+      );
+      return;
+    }
+
+    if (!phone) {
+      showMessage(
+        messageBox,
+        "Veuillez saisir le numéro de téléphone.",
+        "error"
+      );
+      return;
+    }
+  }
+
+  if (
+    date &&
+    date > new Date().toISOString().slice(0, 10)
+  ) {
+    showMessage(
+      messageBox,
+      "La date de naissance ne peut pas être dans le futur.",
+      "error"
+    );
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    if (!customerId) {
+      const result = await rpc("register_customer_without_wash", {
+        p_full_name: fullName,
+        p_phone: phone,
+        p_date_of_birth: date
+      });
+
+      customerId = result?.customer_id || null;
+
+      if (!customerId) {
+        throw new Error(
+          "Le client a été enregistré, mais son identifiant est introuvable."
+        );
+      }
+
+      showMessage(
+        messageBox,
+        "Nouveau client enregistré avec succès.",
+        "success"
+      );
+
+    } else {
+      if (!date) {
+        showMessage(
+          messageBox,
+          "Veuillez saisir une date de naissance.",
+          "error"
+        );
+        return;
+      }
+
+      await rpc("update_customer_date_of_birth", {
+        p_customer_id: customerId,
+        p_date_of_birth: date
+      });
+
+      showMessage(
+        messageBox,
+        "Date de naissance enregistrée.",
+        "success"
+      );
+    }
+
+    await checkBirthdayEligibility();
+
+  } catch (error) {
+    showMessage(
+      messageBox,
+      error.message,
+      "error"
+    );
+
+  } finally {
+    button.disabled = false;
+  }
+});
   if (!customerId) {
     showMessage(
       $("birthdaySaveMessage"),
