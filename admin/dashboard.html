@@ -27,6 +27,21 @@ header {
     gap: 12px;
     margin-bottom: 25px;
 }
+
+/* MT ROYAL WASH – ADMIN BRANDING */
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-brand-logo {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
 h1 {
     margin: 0;
     color: #1769aa;
@@ -345,14 +360,26 @@ h2 {
 <body>
 <div class="container">
 <header>
-    <div>
-        <h1>MT ROYAL WASH</h1>
-        <div class="subtitle">ESPACE ADMINISTRATEUR</div>
+    <div class="admin-brand">
+
+        <img
+            src="../icons/icon-192.png"
+            alt="MT Royal Wash"
+            class="admin-brand-logo"
+        >
+
+        <div>
+            <h1>MT ROYAL WASH</h1>
+            <div class="subtitle">ESPACE ADMINISTRATEUR</div>
+        </div>
+
     </div>
-<button class="logout" id="logoutButton">
-    Déconnexion
-</button>
+
+    <button class="logout" id="logoutButton">
+        Déconnexion
+    </button>
 </header>
+
 <!-- ADMIN MENU -->
 <div class="section-title">
     Administration
