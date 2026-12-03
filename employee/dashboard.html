@@ -1447,12 +1447,89 @@ $("redeemBirthdayButton").addEventListener("click", async () => {
 });
 
 /* =========================================================
-   MT ROYAL WASH – IMPROVED CAMERA / OCR
+   MT ROYAL WASH – TOGO PLATE OCR V2
+   Photo → Crop → Preprocessing → OCR → Manual verification
    ========================================================= */
 
 $("cameraButton").addEventListener("click", () => {
   $("plateCamera").click();
 });
+
+function createCanvas(width, height) {
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(width));
+  canvas.height = Math.max(1, Math.round(height));
+  return canvas;
+}
+
+function cropCanvas(source, x, y, width, height) {
+  const canvas = createCanvas(width, height);
+  const ctx = canvas.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  ctx.drawImage(
+    source,
+    x, y, width, height,
+    0, 0, canvas.width, canvas.height
+  );
+
+  return canvas;
+}
+
+function makeProcessedCanvas(source, mode = "gray") {
+  const canvas = createCanvas(source.width, source.height);
+  const ctx = canvas.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  ctx.drawImage(source, 0, 0);
+
+  const imageData = ctx.getImageData(
+    0, 0, canvas.width, canvas.height
+  );
+
+  const data = imageData.data;
+
+  let grayValues = [];
+
+  for (let i = 0; i < data.length; i += 4) {
+    const gray =
+      0.299 * data[i] +
+      0.587 * data[i + 1] +
+      0.114 * data[i + 2];
+
+    grayValues.push(gray);
+  }
+
+  const sorted = [...grayValues].sort((a, b) => a - b);
+  const threshold = sorted[
+    Math.floor(sorted.length * 0.48)
+  ] || 128;
+
+  for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+    let value = grayValues[p];
+
+    if (mode === "contrast") {
+      value = (value - 128) * 2 + 128;
+    }
+
+    if (mode === "binary") {
+      value = value > threshold ? 255 : 0;
+    }
+
+    value = Math.max(0, Math.min(255, value));
+
+    data[i] = value;
+    data[i + 1] = value;
+    data[i + 2] = value;
+    data[i + 3] = 255;
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+
+  return canvas;
+}
 
 function preparePlateImage(file) {
   return new Promise((resolve, reject) => {
@@ -1461,98 +1538,109 @@ function preparePlateImage(file) {
 
     image.onload = () => {
       try {
-        const canvas = document.createElement("canvas");
-
         const maxWidth = 1800;
         const scale = Math.min(
           2,
           maxWidth / image.naturalWidth
         );
 
-        canvas.width = Math.round(image.naturalWidth * scale);
-        canvas.height = Math.round(image.naturalHeight * scale);
+        const width = Math.round(
+          image.naturalWidth * scale
+        );
 
-        const ctx = canvas.getContext("2d", {
-          willReadFrequently: true
-        });
+        const height = Math.round(
+          image.naturalHeight * scale
+        );
 
-        ctx.drawImage(
+        const original = createCanvas(width, height);
+
+        original.getContext("2d").drawImage(
           image,
           0,
           0,
-          canvas.width,
-          canvas.height
+          width,
+          height
         );
 
-        const original = ctx.getImageData(
-          0,
-          0,
-          canvas.width,
-          canvas.height
+        const crops = [];
+
+        // 1. Ganzes Foto
+        crops.push(original);
+
+        // 2. Zentraler Bildbereich
+        crops.push(
+          cropCanvas(
+            original,
+            width * 0.10,
+            height * 0.20,
+            width * 0.80,
+            height * 0.65
+          )
         );
 
-        const gray = new ImageData(
-          new Uint8ClampedArray(original.data),
-          canvas.width,
-          canvas.height
+        // 3. Unterer Bildbereich
+        crops.push(
+          cropCanvas(
+            original,
+            width * 0.05,
+            height * 0.45,
+            width * 0.90,
+            height * 0.45
+          )
         );
 
-        const contrast = new ImageData(
-          new Uint8ClampedArray(original.data),
-          canvas.width,
-          canvas.height
+        // 4. Mittlerer horizontaler Streifen
+        crops.push(
+          cropCanvas(
+            original,
+            width * 0.05,
+            height * 0.30,
+            width * 0.90,
+            height * 0.40
+          )
         );
 
-        for (let i = 0; i < original.data.length; i += 4) {
-          const r = original.data[i];
-          const g = original.data[i + 1];
-          const b = original.data[i + 2];
+        // 5. Zentraler Bereich mit stärkerer Vergrößerung
+        crops.push(
+          cropCanvas(
+            original,
+            width * 0.20,
+            height * 0.25,
+            width * 0.60,
+            height * 0.50
+          )
+        );
 
-          const value =
-            0.299 * r +
-            0.587 * g +
-            0.114 * b;
+        const variants = [];
 
-          gray.data[i] = value;
-          gray.data[i + 1] = value;
-          gray.data[i + 2] = value;
-
-          const enhanced = Math.max(
-            0,
-            Math.min(
-              255,
-              (value - 128) * 1.7 + 128
-            )
+        crops.forEach(crop => {
+          const enlarged = createCanvas(
+            crop.width * 2,
+            crop.height * 2
           );
 
-          contrast.data[i] = enhanced;
-          contrast.data[i + 1] = enhanced;
-          contrast.data[i + 2] = enhanced;
-        }
+          enlarged.getContext("2d").drawImage(
+            crop,
+            0,
+            0,
+            enlarged.width,
+            enlarged.height
+          );
 
-        ctx.putImageData(gray, 0, 0);
+          variants.push(
+            makeProcessedCanvas(enlarged, "gray")
+          );
 
-        const grayscaleCanvas = document.createElement("canvas");
-        grayscaleCanvas.width = canvas.width;
-        grayscaleCanvas.height = canvas.height;
+          variants.push(
+            makeProcessedCanvas(enlarged, "contrast")
+          );
 
-        grayscaleCanvas
-          .getContext("2d")
-          .putImageData(gray, 0, 0);
+          variants.push(
+            makeProcessedCanvas(enlarged, "binary")
+          );
+        });
 
-        const contrastCanvas = document.createElement("canvas");
-        contrastCanvas.width = canvas.width;
-        contrastCanvas.height = canvas.height;
-
-        contrastCanvas
-          .getContext("2d")
-          .putImageData(contrast, 0, 0);
-
-        resolve([
-          canvas,
-          grayscaleCanvas,
-          contrastCanvas
-        ]);
+        resolve(variants);
 
       } catch (error) {
         reject(error);
@@ -1563,7 +1651,9 @@ function preparePlateImage(file) {
 
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("Impossible de préparer la photo."));
+      reject(
+        new Error("Impossible de préparer la photo.")
+      );
     };
 
     image.src = url;
@@ -1578,22 +1668,85 @@ function cleanPlateText(text) {
     .trim();
 }
 
-function plateQuality(text, confidence) {
-  const compact = normalizePlate(text);
+function normalizeOcrPlate(text) {
+  return String(text || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+}
+
+function evaluateTogoPlate(text, confidence) {
+  const compact = normalizeOcrPlate(text);
 
   let score = Number(confidence || 0);
+  let valid = false;
+  let result = compact;
 
-  // Togo: horizontal formats, e.g. TG 5003 BK
-  if (/TG\d{3,4}[A-Z]{1,3}/.test(compact)) {
-    score += 30;
+  // Beispiele: EL3426, AB1234
+  if (/^[A-Z]{1,3}\d{3,5}$/.test(compact)) {
+    score += 55;
+    valid = true;
   }
 
-  // Togo: two-line formats, e.g. EL 3426
-  if (/[A-Z]{1,3}\d{3,5}/.test(compact)) {
-    score += 15;
+  // Beispiele: TG5003BK
+  if (/^TG\d{3,5}[A-Z]{1,3}$/.test(compact)) {
+    score += 65;
+    valid = true;
   }
 
-  return score;
+  // Andere horizontale Formate
+  if (/^[A-Z]{1,3}\d{3,5}[A-Z]{1,3}$/.test(compact)) {
+    score += 45;
+    valid = true;
+  }
+
+  // Wenn TG nur als Länderkennzeichen erkannt wurde,
+  // wird es bei einem passenden Rest entfernt.
+  if (
+    compact.startsWith("TG") &&
+    /^[A-Z]{1,3}\d{3,5}$/.test(compact.substring(2))
+  ) {
+    const withoutCountry = compact.substring(2);
+
+    if (withoutCountry.length >= 5) {
+      score += 35;
+      result = withoutCountry;
+      valid = true;
+    }
+  }
+
+  // Zu kurze oder zu lange Ergebnisse abwerten
+  if (compact.length < 5 || compact.length > 10) {
+    score -= 35;
+  }
+
+  // Ergebnisse ohne Buchstaben oder Zahlenstruktur abwerten
+  if (!/[A-Z]/.test(compact) || !/\d/.test(compact)) {
+    score -= 25;
+  }
+
+  return {
+    text: result,
+    original: compact,
+    confidence: Number(confidence || 0),
+    score,
+    valid
+  };
+}
+
+async function recognizePlateImage(worker, image, psm) {
+  await worker.setParameters({
+    tessedit_char_whitelist:
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+
+    tessedit_pageseg_mode: String(psm)
+  });
+
+  const result = await worker.recognize(image);
+
+  return {
+    text: cleanPlateText(result.data.text),
+    confidence: result.data.confidence || 0
+  };
 }
 
 $("plateCamera").addEventListener("change", async event => {
@@ -1606,6 +1759,7 @@ $("plateCamera").addEventListener("change", async event => {
       "Le système de lecture d'image n'est pas disponible.",
       "error"
     );
+    event.target.value = "";
     return;
   }
 
@@ -1614,6 +1768,7 @@ $("plateCamera").addEventListener("change", async event => {
       "Veuillez sélectionner une photo valide.",
       "error"
     );
+    event.target.value = "";
     return;
   }
 
@@ -1623,7 +1778,7 @@ $("plateCamera").addEventListener("change", async event => {
 
   try {
     showPlateMessage(
-      "Préparation et amélioration de la photo...",
+      "Préparation de la photo...",
       "info"
     );
 
@@ -1648,43 +1803,64 @@ $("plateCamera").addEventListener("change", async event => {
       }
     );
 
-    await worker.setParameters({
-      tessedit_char_whitelist:
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+    const modes = [7, 6, 11];
 
-      tessedit_pageseg_mode: "6"
-    });
+    let completed = 0;
+    const total = images.length * modes.length;
 
     for (let i = 0; i < images.length; i++) {
-      showPlateMessage(
-        "Analyse de l'image " + (i + 1) +
-        " / " + images.length + "...",
-        "info"
-      );
+      for (const psm of modes) {
+        completed++;
 
-      const result = await worker.recognize(images[i]);
+        showPlateMessage(
+          "Analyse du numéro : " +
+          completed + " / " + total,
+          "info"
+        );
 
-      const text = cleanPlateText(result.data.text);
+        const recognized = await recognizePlateImage(
+          worker,
+          images[i],
+          psm
+        );
 
-      results.push({
-        text,
-        confidence: result.data.confidence || 0,
-        score: plateQuality(
-          text,
-          result.data.confidence || 0
-        )
-      });
+        if (!recognized.text) continue;
+
+        const evaluated = evaluateTogoPlate(
+          recognized.text,
+          recognized.confidence
+        );
+
+        results.push(evaluated);
+      }
     }
 
-    results.sort((a, b) => b.score - a.score);
-
-    const best = results.find(item => item.text);
-
-    if (!best) {
+    if (!results.length) {
       $("licensePlate").value = "";
 
       showPlateMessage(
         "Aucune immatriculation détectée. Veuillez saisir le numéro manuellement.",
+        "error"
+      );
+
+      return;
+    }
+
+    results.sort((a, b) => {
+      if (a.valid !== b.valid) {
+        return a.valid ? -1 : 1;
+      }
+
+      return b.score - a.score;
+    });
+
+    const best = results[0];
+
+    if (!best.text || best.text.length < 5) {
+      $("licensePlate").value = "";
+
+      showPlateMessage(
+        "Lecture incertaine. Veuillez saisir le numéro manuellement.",
         "error"
       );
 
@@ -1696,12 +1872,14 @@ $("plateCamera").addEventListener("change", async event => {
     resetCustomer();
 
     showPlateMessage(
-      "Numéro détecté : " + best.text +
-      ". Vérifiez le résultat avant de rechercher le client.",
+      "Lecture proposée : " + best.text +
+      ". Vérifiez et corrigez le numéro si nécessaire avant la recherche.",
       "success"
     );
 
   } catch (error) {
+    console.error("Plate OCR:", error);
+
     showPlateMessage(
       "Erreur de lecture : " + error.message,
       "error"
@@ -1709,7 +1887,9 @@ $("plateCamera").addEventListener("change", async event => {
 
   } finally {
     if (worker) {
-      await worker.terminate();
+      try {
+        await worker.terminate();
+      } catch (_) {}
     }
 
     $("cameraButton").disabled = false;
