@@ -7,6 +7,9 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 Deno.serve(async (req) => {
   const json = (data: unknown, status = 200) =>
     new Response(JSON.stringify(data), {
@@ -50,8 +53,6 @@ Deno.serve(async (req) => {
     }
 
     const token = authHeader.slice(7);
-
-    // Authentification de l'utilisateur
     const authClient = createClient(supabaseUrl, anonKey);
 
     const { data: authData, error: authError } =
@@ -64,15 +65,14 @@ Deno.serve(async (req) => {
       }, 401);
     }
 
-    // Client serveur : accès aux données après vérification admin
+    // Accès serveur uniquement après vérification de l'administrateur.
     const db = createClient(supabaseUrl, serviceKey);
 
-    const { data: profile, error: profileError } =
-      await db
-        .from("profiles")
-        .select("role, is_active")
-        .eq("id", authData.user.id)
-        .maybeSingle();
+    const { data: profile, error: profileError } = await db
+      .from("profiles")
+      .select("role, is_active")
+      .eq("id", authData.user.id)
+      .maybeSingle();
 
     if (
       profileError ||
@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
       }, 400);
     }
 
-    // Récupération complète d'un client
+    // Récupération complète d'un client.
     async function getCustomerDetails(customerId: string) {
       const { data: customer, error } = await db
         .from("customers")
@@ -131,6 +131,7 @@ Deno.serve(async (req) => {
 
         cards = cardData || [];
 
+        // Waschvorgänge und zugehörige Transaktionen laden.
         const { data: washData, error: washError } = await db
           .from("vehicles")
           .select(`
@@ -156,9 +157,36 @@ Deno.serve(async (req) => {
 
         if (washError) throw washError;
 
-        washHistory = washData || [];
+        // WICHTIG:
+        // Das Dashboard erwartet eine flache Liste von Waschvorgängen.
+        // Deshalb werden die verschachtelten Transaktionen hier abgeflacht.
+        washHistory = (washData || []).flatMap((vehicle: any) =>
+          (vehicle.transactions || [])
+            .filter((transaction: any) =>
+              transaction.status === "completed"
+            )
+            .map((transaction: any) => ({
+              ...transaction,
+              vehicle_type: vehicle.vehicle_type,
+              wash_category: transaction.offer_name || "Lavage",
+              amount: transaction.amount,
+            }))
+        );
+
+        washHistory.sort((a: any, b: any) => {
+          const dateA = new Date(
+            a.wash_date || a.created_at || 0
+          ).getTime();
+
+          const dateB = new Date(
+            b.wash_date || b.created_at || 0
+          ).getTime();
+
+          return dateB - dateA;
+        });
       }
 
+      // Treuekarten inklusive Einlösungen und Stempel.
       const loyaltyCards = [];
 
       for (const card of cards) {
@@ -185,6 +213,7 @@ Deno.serve(async (req) => {
         });
       }
 
+      // Geburtstagsaktionen.
       const { data: birthdayRedemptions, error: birthdayError } =
         await db
           .from("birthday_redemptions")
@@ -195,23 +224,28 @@ Deno.serve(async (req) => {
 
       return {
         ...customer,
+
         vehicles: customerVehicles.map((vehicle) => ({
           ...vehicle,
           loyalty_cards: loyaltyCards.filter(
             (card) => card.customer_vehicle_id === vehicle.id
           ),
         })),
+
         loyalty_cards: loyaltyCards,
         wash_history: washHistory,
+
         loyalty_redemptions: loyaltyCards.flatMap(
           (card) => card.redemptions
         ),
+
         birthday_redemptions: birthdayRedemptions || [],
       };
     }
 
-    // ACTION 1: Kundensuche
-    // Kompatibel mit dem bisherigen Request { search: "..." }
+    // ACTION 1: Kundensuche.
+    // Unterstützt Name, Telefonnummer und Kennzeichen.
+    // Der bisherige Request { search: "..." } bleibt kompatibel.
 
     if (!body.action || body.action === "search") {
       const search = String(body.search || "").trim();
@@ -257,7 +291,9 @@ Deno.serve(async (req) => {
       }
 
       for (const row of plateResult.data || []) {
-        ids.add(row.customer_id);
+        if (row.customer_id) {
+          ids.add(row.customer_id);
+        }
       }
 
       if (ids.size === 0) {
@@ -283,14 +319,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    // ACTION 2: Kundendaten bearbeiten
+    // ACTION 2: Kundendaten bearbeiten.
 
     if (body.action === "update") {
       const customerId = body.customer_id;
 
       if (
         typeof customerId !== "string" ||
-        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(customerId)
+        !UUID_REGEX.test(customerId)
       ) {
         return json({
           success: false,
@@ -381,24 +417,28 @@ Deno.serve(async (req) => {
 
       if (updateError) throw updateError;
 
-      const customer = await getCustomerDetails(customerId);
+      const updatedCustomer = await getCustomerDetails(customerId);
 
       return json({
         success: true,
         message: "Client modifié avec succès.",
-        customer,
+        customer: updatedCustomer,
       });
     }
 
-    // ACTION 3: Client archiver
+    // ACTION 3: Client archiver.
+    // Les données historiques ne sont pas supprimées.
 
     if (body.action === "archive") {
       const customerId = body.customer_id;
 
-      if (typeof customerId !== "string") {
+      if (
+        typeof customerId !== "string" ||
+        !UUID_REGEX.test(customerId)
+      ) {
         return json({
           success: false,
-          error: "Identifiant client manquant.",
+          error: "Identifiant client invalide.",
         }, 400);
       }
 
@@ -424,11 +464,13 @@ Deno.serve(async (req) => {
         }, 400);
       }
 
+      const now = new Date().toISOString();
+
       const { error: archiveError } = await db
         .from("customers")
         .update({
-          archived_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
+          archived_at: now,
+          updated_at: now,
         })
         .eq("id", customerId);
 
@@ -440,15 +482,18 @@ Deno.serve(async (req) => {
       });
     }
 
-    // ACTION 4: Client restaurer
+    // ACTION 4: Client restaurer.
 
     if (body.action === "restore") {
       const customerId = body.customer_id;
 
-      if (typeof customerId !== "string") {
+      if (
+        typeof customerId !== "string" ||
+        !UUID_REGEX.test(customerId)
+      ) {
         return json({
           success: false,
-          error: "Identifiant client manquant.",
+          error: "Identifiant client invalide.",
         }, 400);
       }
 
