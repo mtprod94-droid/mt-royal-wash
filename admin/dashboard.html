@@ -866,6 +866,40 @@ h1 {
         overflow-wrap: anywhere;
     }
 }
+
+/* =========================================
+   IPHONE – PREMIUM ZAHLUNGSKARTEN
+========================================= */
+
+@media (max-width: 700px) {
+
+    .payments {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .payment-card {
+        min-width: 0;
+        padding: 13px 5px;
+        border-radius: 13px;
+        text-align: center;
+        box-sizing: border-box;
+        box-shadow: 0 4px 12px rgba(11, 23, 48, 0.07);
+    }
+
+    .payment-card .value {
+        font-size: 15px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .payment-card h3 {
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
