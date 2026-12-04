@@ -751,6 +751,59 @@ h1 {
         font-size: 17px;
     }
 }
+
+/* =========================================
+   MOBILE NAVIGATION – PLUS MENU
+========================================= */
+
+#mobileMoreButton {
+    display: none;
+}
+
+/* iPhone */
+@media (max-width: 700px) {
+
+    #mobileMoreButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #f5d58b;
+        background: rgba(201,169,110,.15);
+
+        border: 1px solid #c9a96e;
+        border-radius: 9px;
+
+        font-size: 11px;
+        font-weight: 800;
+        min-height: 39px;
+        padding: 7px 3px;
+    }
+
+    /* Nur die ersten drei Menüpunkte anzeigen */
+    .menu:not(.mobile-expanded) button:not(#mobileMoreButton):nth-of-type(n+4) {
+        display: none;
+    }
+
+    /* Zusatzmenü geöffnet */
+    .menu.mobile-expanded {
+        height: auto;
+        max-height: 55vh;
+        overflow-y: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px;
+    }
+
+    .menu.mobile-expanded button {
+        display: flex;
+        min-height: 43px;
+        font-size: 11px;
+    }
+
+    .menu.mobile-expanded #mobileMoreButton {
+        grid-column: 1 / -1;
+    }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -805,6 +858,14 @@ h1 {
 </button>
 <button id="customersButton" type="button">
     👤 Gestion des clients
+</button>
+
+<button
+    type="button"
+    id="mobileMoreButton"
+    aria-expanded="false"
+>
+    ☰ Plus
 </button>
 </nav>
 <!-- CUSTOMER MANAGEMENT -->
@@ -1662,6 +1723,33 @@ async function searchCustomers(searchTerm) {
 /* =====================================================
    EVENTS
 ===================================================== */
+/* =========================================
+   MOBILE NAVIGATION – PLUS MENU
+========================================= */
+
+const mobileMoreButton = document.getElementById(
+    "mobileMoreButton"
+);
+
+mobileMoreButton.addEventListener("click", function () {
+
+    const menu = document.querySelector(".menu");
+
+    const isExpanded = menu.classList.toggle(
+        "mobile-expanded"
+    );
+
+    mobileMoreButton.setAttribute(
+        "aria-expanded",
+        String(isExpanded)
+    );
+
+    mobileMoreButton.textContent = isExpanded
+        ? "✕ Fermer"
+        : "☰ Plus";
+
+});
+
 document.querySelectorAll(".period-button").forEach(button => {
     button.addEventListener("click", function() {
         renderPeriodStats(this.dataset.period);
