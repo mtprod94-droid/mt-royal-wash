@@ -21,1105 +21,34 @@
     
 <title>MT ROYAL WASH | BY MAISON TRAORÉ</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+/* =========================================
+   MT ROYAL WASH – FULLSCREEN DASHBOARDS
+========================================= */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 35px 20px;
-    font-family: 'DM Sans', sans-serif;
-    color: #12304b;
-    background:
-        radial-gradient(circle at 20% 15%, #ffffff 0%, transparent 35%),
-        linear-gradient(145deg, #eaf7ff, #c8e8fa 55%, #f8fcff);
-}
-
-/* ANIMATED WATER BACKGROUND */
-
-.water {
+.dashboard:not(.hidden) {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 100;
+}
+
+/* Login-Bereich ausblenden, wenn Admin angemeldet ist */
+.container:has(> #dashboard:not(.hidden)) > :not(#dashboard),
+.container:has(> #employeeDashboard:not(.hidden)) > :not(#employeeDashboard) {
+    display: none;
+}
+
+/* Hintergrund während des Dashboards neutralisieren */
+body:has(.dashboard:not(.hidden)) {
+    display: block;
+    padding: 0;
+    min-height: 100vh;
     overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
 }
-
-.bubble {
-    position: absolute;
-    bottom: -100px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.85);
-    background: radial-gradient(circle at 30% 25%,
-        rgba(255,255,255,.95),
-        rgba(120,200,245,.13) 65%);
-    box-shadow: inset -3px -4px 10px rgba(75,165,220,.12);
-    animation: rise linear infinite;
-}
-
-.bubble:nth-child(1) {
-    width: 24px;
-    height: 24px;
-    left: 8%;
-    animation-duration: 13s;
-}
-
-.bubble:nth-child(2) {
-    width: 13px;
-    height: 13px;
-    left: 23%;
-    animation-duration: 17s;
-    animation-delay: 3s;
-}
-
-.bubble:nth-child(3) {
-    width: 32px;
-    height: 32px;
-    left: 72%;
-    animation-duration: 15s;
-    animation-delay: 2s;
-}
-
-.bubble:nth-child(4) {
-    width: 18px;
-    height: 18px;
-    left: 88%;
-    animation-duration: 12s;
-    animation-delay: 5s;
-}
-
-.bubble:nth-child(5) {
-    width: 11px;
-    height: 11px;
-    left: 52%;
-    animation-duration: 18s;
-    animation-delay: 1s;
-}
-
-.bubble:nth-child(6) {
-    width: 27px;
-    height: 27px;
-    left: 40%;
-    animation-duration: 16s;
-    animation-delay: 7s;
-}
-
-.bubble:nth-child(7) {
-    width: 16px;
-    height: 16px;
-    left: 15%;
-    animation-duration: 11s;
-    animation-delay: 2s;
-}
-
-.bubble:nth-child(8) {
-    width: 35px;
-    height: 35px;
-    left: 30%;
-    animation-duration: 19s;
-    animation-delay: 5s;
-}
-
-.bubble:nth-child(9) {
-    width: 10px;
-    height: 10px;
-    left: 45%;
-    animation-duration: 12s;
-    animation-delay: 1s;
-}
-
-.bubble:nth-child(10) {
-    width: 23px;
-    height: 23px;
-    left: 60%;
-    animation-duration: 16s;
-    animation-delay: 4s;
-}
-
-.bubble:nth-child(11) {
-    width: 14px;
-    height: 14px;
-    left: 80%;
-    animation-duration: 13s;
-    animation-delay: 6s;
-}
-
-.bubble:nth-child(12) {
-    width: 30px;
-    height: 30px;
-    left: 95%;
-    animation-duration: 18s;
-    animation-delay: 3s;
-}
-
-.bubble:nth-child(13) {
-    width: 12px;
-    height: 12px;
-    left: 5%;
-    animation-duration: 15s;
-    animation-delay: 8s;
-}
-
-.bubble:nth-child(14) {
-    width: 20px;
-    height: 20px;
-    left: 38%;
-    animation-duration: 14s;
-    animation-delay: 9s;
-}
-
-.bubble:nth-child(15) {
-    width: 28px;
-    height: 28px;
-    left: 68%;
-    animation-duration: 20s;
-    animation-delay: 7s;
-}
-
-.bubble:nth-child(16) {
-    width: 9px;
-    height: 9px;
-    left: 53%;
-    animation-duration: 12s;
-    animation-delay: 6s;
-}
-
-.bubble:nth-child(17) {
-    width: 18px;
-    height: 18px;
-    left: 90%;
-    animation-duration: 17s;
-    animation-delay: 10s;
-}
-
-.bubble:nth-child(18) {
-    width: 25px;
-    height: 25px;
-    left: 25%;
-    animation-duration: 16s;
-    animation-delay: 11s;
-}
-
-@keyframes rise {
-    0% {
-        transform: translateY(0) translateX(0);
-        opacity: 0;
-    }
-    15% {
-        opacity: .8;
-    }
-    85% {
-        opacity: .7;
-    }
-    100% {
-        transform: translateY(-115vh) translateX(35px);
-        opacity: 0;
-    }
-}
-
-/* WATER WAVES */
-
-.waves {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 200%;
-    height: 110px;
-    pointer-events: none;
-    opacity: .35;
-    background:
-        radial-gradient(ellipse at 50% 100%,
-        #68bde8 0%, #a9ddf5 55%, transparent 70%);
-    animation: waveMove 9s ease-in-out infinite alternate;
-}
-
-@keyframes waveMove {
-    from { transform: translateX(-10%) translateY(12px); }
-    to { transform: translateX(-30%) translateY(-8px); }
-}
-
-/* PREMIUM IRIDESCENT SOAP BUBBLES */
-
-.soap-bubble {
-    position: fixed;
-    z-index: 1;
-    pointer-events: none;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.9);
-
-    background:
-        radial-gradient(circle at 28% 24%,
-            rgba(255,255,255,.95) 0 3%,
-            transparent 13%),
-        radial-gradient(circle at 72% 75%,
-            rgba(90,210,255,.24),
-            transparent 35%),
-        radial-gradient(circle at 30% 80%,
-            rgba(255,170,220,.22),
-            transparent 40%),
-        radial-gradient(circle at 65% 25%,
-            rgba(160,225,255,.30),
-            transparent 42%),
-        rgba(255,255,255,.10);
-
-    box-shadow:
-        inset 3px 3px 9px rgba(255,255,255,.9),
-        inset -4px -5px 12px rgba(100,180,230,.20),
-        0 0 12px rgba(255,255,255,.35);
-
-    animation: soapFloat 12s ease-in-out infinite;
-}
-
-.soap-bubble::after {
-    content: "";
-    position: absolute;
-    top: 18%;
-    left: 22%;
-    width: 22%;
-    height: 12%;
-    border-radius: 50%;
-    background: rgba(255,255,255,.9);
-    filter: blur(2px);
-    transform: rotate(-35deg);
-}
-
-.soap-bubble.one {
-    width: 45px;
-    height: 45px;
-    left: 7%;
-    bottom: 12%;
-}
-
-.soap-bubble.two {
-    width: 28px;
-    height: 28px;
-    right: 9%;
-    bottom: 22%;
-    animation-delay: 3s;
-}
-
-.soap-bubble.three {
-    width: 58px;
-    height: 58px;
-    right: 17%;
-    bottom: 8%;
-    animation-delay: 5s;
-}
-
-.soap-bubble.four {
-    width: 35px;
-    height: 35px;
-    left: 22%;
-    bottom: 30%;
-    animation-delay: 2s;
-}
-
-@keyframes soapFloat {
-    0%, 100% {
-        transform: translateY(0) translateX(0) scale(1);
-    }
-    50% {
-        transform: translateY(-24px) translateX(9px) scale(1.06);
-    }
-}
-
-/* PREMIUM REALISTIC CAR WASH FOAM */
-
-.foam {
-    position: fixed;
-    bottom: -35px;
-    left: -5%;
-    width: 110%;
-    height: 125px;
-    z-index: 1;
-    pointer-events: none;
-    opacity: .92;
-
-    background:
-        radial-gradient(ellipse at 5% 75%, #fff 0 35px, transparent 37px),
-        radial-gradient(ellipse at 13% 60%, #fff 0 42px, transparent 44px),
-        radial-gradient(ellipse at 23% 78%, #fdfefe 0 38px, transparent 40px),
-        radial-gradient(ellipse at 34% 58%, #fff 0 48px, transparent 50px),
-        radial-gradient(ellipse at 46% 75%, #fdfefe 0 40px, transparent 42px),
-        radial-gradient(ellipse at 58% 60%, #fff 0 45px, transparent 47px),
-        radial-gradient(ellipse at 70% 78%, #fff 0 38px, transparent 40px),
-        radial-gradient(ellipse at 82% 58%, #fdfefe 0 46px, transparent 48px),
-        radial-gradient(ellipse at 95% 75%, #fff 0 42px, transparent 44px),
-        linear-gradient(to top, #fff 0%, #f8fcff 48%, transparent 100%);
-
-    filter: drop-shadow(0 -5px 12px rgba(255,255,255,.65));
-    animation: royalFoamMove 8s ease-in-out infinite alternate;
-}
-
-.foam::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 5px;
-    width: 100%;
-    height: 65px;
-
-    background:
-        radial-gradient(ellipse at 8% 75%, white 0 13px, transparent 15px),
-        radial-gradient(ellipse at 18% 45%, white 0 17px, transparent 19px),
-        radial-gradient(ellipse at 30% 75%, white 0 14px, transparent 16px),
-        radial-gradient(ellipse at 43% 40%, white 0 19px, transparent 21px),
-        radial-gradient(ellipse at 56% 75%, white 0 15px, transparent 17px),
-        radial-gradient(ellipse at 68% 45%, white 0 18px, transparent 20px),
-        radial-gradient(ellipse at 80% 75%, white 0 14px, transparent 16px),
-        radial-gradient(ellipse at 93% 45%, white 0 18px, transparent 20px);
-
-    filter: blur(5px);
-}
-
-@keyframes royalFoamMove {
-    from {
-        transform: translateX(-8px);
-    }
-    to {
-        transform: translateX(8px);
-    }
-}
-
-/* =================================
-   MT ROYAL WASH - ADMIN DASHBOARD
-================================= */
-
-.dashboard {
-    display: flex;
-    min-height: 100vh;
-    width: 100%;
-    background: #f3f7fc;
-    color: #18324f;
-    position: relative;
-    z-index: 5;
-    font-family: 'DM Sans', sans-serif;
-}
-
-.dashboard.hidden {
-    display: none;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: 250px;
-    min-width: 250px;
-    min-height: 100vh;
-    background: #ffffff;
-    border-right: 1px solid #e5edf6;
-    padding: 28px 18px;
-    display: flex;
-    flex-direction: column;
-}
-
-.sidebar-brand {
-    padding: 0 10px 35px;
-}
-
-.sidebar-brand h2 {
-    color: #1769aa;
-    font-size: 19px;
-    font-weight: 800;
-    margin: 0;
-}
-
-.sidebar-brand span {
-    display: block;
-    margin-top: 6px;
-    color: #8ba2ba;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.sidebar-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.sidebar-menu button {
-    width: 100%;
-    border: none;
-    background: transparent;
-    color: #71859b;
-    padding: 14px 13px;
-    text-align: left;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.sidebar-menu button.active,
-.sidebar-menu button:hover {
-    background: #eaf4ff;
-    color: #1769aa;
-}
-
-.logout-button {
-    margin-top: auto;
-    padding: 13px;
-    border: none;
-    border-radius: 10px;
-    background: #fff0f0;
-    color: #d94b4b;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-/* MAIN AREA */
-
-.dashboard-main {
-    flex: 1;
-    min-width: 0;
-    padding: 35px;
-}
-
-.dashboard-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 35px;
-}
-
-.dashboard-header h1 {
-    margin: 0;
-    font-size: 27px;
-    color: #18324f;
-}
-
-.dashboard-header p {
-    color: #8a9db1;
-    font-size: 13px;
-}
-
-.admin-profile {
-    text-align: right;
-}
-
-.admin-profile span {
-    display: inline-block;
-    background: #eaf4ff;
-    color: #1769aa;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.admin-profile p {
-    font-weight: 700;
-    color: #18324f;
-}
-
-/* STATISTICS */
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.stat-card {
-    background: #ffffff;
-    border: 1px solid #e8eff7;
-    border-radius: 16px;
-    padding: 24px 20px;
-    box-shadow: 0 5px 20px rgba(30, 75, 120, .04);
-}
-
-.stat-card span {
-    color: #8296ab;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.stat-card h2 {
-    color: #1769aa;
-    font-size: 24px;
-    margin: 15px 0 0;
-}
-
-/* WELCOME AREA */
-
-.dashboard-content {
-    margin-top: 28px;
-    padding: 30px;
-    background: #ffffff;
-    border: 1px solid #e8eff7;
-    border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(30, 75, 120, .04);
-}
-
-.dashboard-content h2 {
-    color: #18324f;
-    font-size: 20px;
-}
-
-.dashboard-content p {
-    color: #8296ab;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 900px) {
-
-    .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-@media (max-width: 650px) {
-
-    .dashboard {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-        min-height: auto;
-        padding: 18px;
-        border-right: none;
-        border-bottom: 1px solid #e5edf6;
-    }
-
-    .sidebar-brand {
-        padding: 0 5px 18px;
-    }
-
-    .sidebar-menu {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .sidebar-menu button {
-        font-size: 11px;
-        padding: 12px 8px;
-    }
-
-    .logout-button {
-        margin-top: 15px;
-    }
-
-    .dashboard-main {
-        padding: 22px 16px;
-    }
-
-    .dashboard-header {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-bottom: 25px;
-    }
-
-    .dashboard-header h1 {
-        font-size: 23px;
-    }
-
-    .admin-profile {
-        text-align: left;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .stat-card {
-        padding: 17px 13px;
-    }
-
-    .stat-card span {
-        font-size: 9px;
-    }
-
-    .stat-card h2 {
-        font-size: 19px;
-    }
-
-    .dashboard-content {
-        padding: 22px 17px;
-    }
-
-}
-
-/* MAIN CONTENT */
-
-.container {
-    width: 100%;
-    max-width: 430px;
-    position: relative;
-    z-index: 2;
-    text-align: center;
-}
-
-/* MT ROYAL WASH - PREMIUM LOGIN LOGO */
-.login-brand-logo {
-    display: block;
-    width: min(230px, 68vw);
-    height: auto;
-    max-height: 230px;
-    object-fit: contain;
-    margin: 0 auto 18px;
-    filter: drop-shadow(0 8px 18px rgba(11, 31, 58, .16));
-    animation: brandFloat 4s ease-in-out infinite;
-}
-
-@keyframes brandFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-}
-
-/* BRAND */
-
-.logo {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(27px, 8vw, 36px);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: #123c61;
-}
-
-.brand {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: #5487aa;
-    margin-top: 9px;
-    font-weight: 600;
-}
-
-.tagline {
-    font-size: 12px;
-    color: #63849d;
-    margin-top: 16px;
-    letter-spacing: .4px;
-}
-
-.line {
-    width: 55px;
-    height: 2px;
-    background: linear-gradient(90deg, #65bde8, #17618f);
-    margin: 27px auto;
-    border-radius: 5px;
-}
-
-/* LOGIN CARD */
-
-.card {
-    background: rgba(255,255,255,.82);
-    border: 1px solid rgba(255,255,255,.95);
-    border-radius: 22px;
-    padding: 34px 25px;
-    box-shadow:
-        0 20px 55px rgba(40,100,140,.13),
-        inset 0 1px 0 #fff;
-    backdrop-filter: blur(12px);
-}
-
-h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 24px;
-    color: #174b72;
-    margin-bottom: 11px;
-}
-
-.subtitle {
-    font-size: 13px;
-    color: #7994a9;
-    margin-bottom: 27px;
-    line-height: 1.6;
-}
-
-/* INPUTS */
-
-input {
-    width: 100%;
-    padding: 16px;
-    margin-bottom: 15px;
-    border-radius: 11px;
-    border: 1px solid #d6e8f3;
-    background: rgba(255,255,255,.95);
-    color: #173d59;
-    font-family: inherit;
-    font-size: 15px;
-    outline: none;
-    transition: .3s;
-}
-
-input:focus {
-    border-color: #55a9d8;
-    box-shadow: 0 0 0 3px rgba(85,169,216,.12);
-}
-
-input::placeholder {
-    color: #a2b8c8;
-}
-
-/* BUTTON */
-
-button {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #287eae, #124c76);
-    color: white;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(26,91,135,.2);
-    transition: .3s;
-}
-
-button:active {
-    transform: scale(.98);
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: wait;
-}
-
-#message {
-    min-height: 22px;
-    margin-top: 17px;
-    font-size: 13px;
-    color: #c04b4b;
-}
-
-.footer {
-    margin-top: 27px;
-    color: #7292a9;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    line-height: 1.8;
-}
-
-.hidden {
-    display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-}
-
-/* MT ROYAL WASH - LOGIN FIELD DESIGN */
-
-.login-section input,
-.login-section select {
-    display: block;
-    width: 100%;
-    height: 58px;
-    box-sizing: border-box;
-    padding: 0 18px;
-    font-size: 16px;
-    font-family: 'DM Sans', sans-serif;
-    border-radius: 12px;
-    margin-bottom: 16px;
-}
-
-.login-section select {
-    cursor: pointer;
-}
-
-/* LOGIN SECTIONS */
-
-.login-sections {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    width: 100%;
-}
-
-.login-section {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.login-section h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 18px;
-    color: #2d6592;
-    letter-spacing: 1px;
-}
-
-.login-section button {
-    width: 100%;
-    min-height: 54px;
-    border: none;
-    border-radius: 12px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 4px;
-}
-
-.login-section + .login-section {
-    padding-top: 24px;
-    border-top: 1px solid rgba(45, 101, 146, 0.2);
-}
-/* EMPLOYEE WASH HISTORY */
-
-.history-item {
-    background: #ffffff;
-    border: 1px solid #dce8f5;
-    border-left: 4px solid #3b82f6;
-    border-radius: 12px;
-    padding: 15px;
-    margin-bottom: 12px;
-}
-
-.history-item strong {
-    display: block;
-    color: #1e3a5f;
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.history-item p {
-    color: #526579;
-    margin: 5px 0;
-    font-size: 14px;
-}
-
-.history-item small {
-    display: block;
-    color: #8293a6;
-    margin-top: 8px;
-}
-
-/* EMPLOYEE - NEW WASH SELECTION DESIGN */
-
-#employeeNewWashView .wash-selection-group {
-    margin-top: 25px;
-}
-
-#employeeNewWashView .wash-selection-title {
-    display: block;
-    margin-bottom: 13px;
-    color: #18324f;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .8px;
-    text-transform: uppercase;
-}
-
-#employeeNewWashView .wash-choice-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-#employeeNewWashView .wash-choice {
-    min-height: 90px;
-    padding: 15px 10px;
-    border: 1px solid #dce8f5;
-    border-radius: 14px;
-    background: #f8fbff;
-    color: #18324f;
-    box-shadow: none;
-    letter-spacing: 0;
-    text-align: center;
-    transition: .2s ease;
-}
-
-#employeeNewWashView .wash-choice strong {
-    display: block;
-    margin-top: 7px;
-    font-size: 14px;
-}
-
-#employeeNewWashView .wash-choice span {
-    display: block;
-    margin-top: 5px;
-    color: #71859b;
-    font-size: 12px;
-}
-
-#employeeNewWashView .wash-choice.selected {
-    border: 2px solid #287eae;
-    background: #eaf5ff;
-    color: #1769aa;
-}
-
-#employeeNewWashView .wash-choice:focus-visible {
-    outline: 3px solid rgba(40,126,174,.25);
-    outline-offset: 3px;
-}
-
-#employeeNewWashView .wash-hidden-select {
-    display: none;
-}
-
-#employeeNewWashView #registerWashButton {
-    margin-top: 28px;
-}
-
-@media (max-width: 380px) {
-    #employeeNewWashView .wash-choice-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ADMIN - NEW WASH SELECTION DESIGN */
-
-#adminNewWashView .wash-selection-group {
-    margin-top: 25px;
-}
-
-#adminNewWashView .wash-selection-title {
-    display: block;
-    margin-bottom: 13px;
-    color: #18324f;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .8px;
-    text-transform: uppercase;
-}
-
-#adminNewWashView .wash-choice-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-#adminNewWashView .wash-choice {
-    min-height: 90px;
-    padding: 15px 10px;
-    border: 1px solid #dce8f5;
-    border-radius: 14px;
-    background: #f8fbff;
-    color: #18324f;
-    box-shadow: none;
-    letter-spacing: 0;
-    text-align: center;
-    transition: .2s ease;
-}
-
-#adminNewWashView .wash-choice strong {
-    display: block;
-    margin-top: 7px;
-    font-size: 14px;
-}
-
-#adminNewWashView .wash-choice span {
-    display: block;
-    margin-top: 5px;
-    color: #71859b;
-    font-size: 12px;
-}
-
-#adminNewWashView .wash-choice.selected {
-    border: 2px solid #287eae;
-    background: #eaf5ff;
-    color: #1769aa;
-}
-
-#adminNewWashView .wash-choice:focus-visible {
-    outline: 3px solid rgba(40,126,174,.25);
-    outline-offset: 3px;
-}
-
-#adminNewWashView .wash-hidden-select {
-    display: none;
-}
-
-#adminNewWashView #adminRegisterWashButton {
-    margin-top: 28px;
-}
-
-@media (max-width: 380px) {
-    #adminNewWashView .wash-choice-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ADMIN - EXPENSE CATEGORY CARDS */
-
-#adminExpensesView .wash-selection-title {
-    display: block;
-    margin-bottom: 13px;
-    color: #18324f;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .8px;
-    text-transform: uppercase;
-}
-
-#adminExpensesView .wash-choice-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 12px;
-}
-
-#adminExpensesView .wash-choice {
-    min-height: 90px;
-    padding: 15px 10px;
-    border: 1px solid #dce8f5;
-    border-radius: 14px;
-    background: #f8fbff;
-    color: #18324f;
-    box-shadow: none;
-    letter-spacing: 0;
-    text-align: center;
-    transition: .2s ease;
-}
-
-#adminExpensesView .wash-choice strong {
-    display: block;
-    margin-top: 7px;
-    font-size: 13px;
-}
-
-#adminExpensesView .wash-choice.selected {
-    border: 2px solid #287eae;
-    background: #eaf5ff;
-    color: #1769aa;
-}
-
-#adminExpensesView .wash-choice:focus-visible {
-    outline: 3px solid rgba(40,126,174,.25);
-    outline-offset: 3px;
-}
-
-#adminExpensesView .wash-hidden-select {
-    display: none;
-}
-
-@media (max-width: 380px) {
-    #adminExpensesView .wash-choice-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-</style>
 </head>
 
 <body>
@@ -1182,54 +111,26 @@ button:disabled {
 
         <div class="login-sections">
 
-    <!-- ADMINISTRATOR -->
     <div class="login-section">
-
-        <h3>ADMINISTRATEUR</h3>
 
         <input
             type="text"
-            id="adminUsername"
+            id="username"
             placeholder="Nom d'utilisateur"
             autocomplete="username"
+            required
         >
 
         <input
             type="password"
-            id="adminPassword"
+            id="password"
             placeholder="Mot de passe"
             autocomplete="current-password"
+            required
         >
 
-        <button type="button" id="adminLoginButton">
-            CONNEXION ADMINISTRATEUR
-        </button>
-
-    </div>
-
-    <!-- EMPLOYÉS -->
-    <div class="login-section">
-
-        <h3>ESPACE EMPLOYÉ</h3>
-
-        <select
-            id="employeeUsername"
-            autocomplete="username"
-        >
-            <option value="" disabled selected>
-                Choisir un employé
-            </option>
-        </select>
-
-        <input
-            type="password"
-            id="employeePassword"
-            placeholder="Mot de passe"
-            autocomplete="current-password"
-        >
-
-        <button type="button" id="employeeLoginButton">
-            CONNEXION EMPLOYÉ
+        <button type="button" id="loginButton">
+            👑 SE CONNECTER
         </button>
 
     </div>
@@ -1927,50 +828,16 @@ const ADMIN_VEHICLES_URL =
 
 const message = document.getElementById("message");
 let currentSession = null;
+
 // =====================================
-// MITARBEITER AUTOMATISCH LADEN
+// FONCTION DE CONNEXION
 // =====================================
-async function loadUsers() {
-    const usernameSelect =
-        document.getElementById("employeeUsername");
-    try {
-        const response = await fetch(USERS_URL, {
-            method: "GET"
-        });
-        const data = await response.json();
-        if (!response.ok || !Array.isArray(data.users)) {
-            throw new Error("Impossible de charger les employés.");
-        }
-        usernameSelect.innerHTML = `
-            <option value="" disabled selected>
-                Choisir un employé
-            </option>
-        `;
-        data.users.forEach(user => {
-            const option = document.createElement("option");
-            option.value = user.username;
-            option.textContent =
-                (user.full_name || user.username) +
-                " (" + user.username + ")";
-            usernameSelect.appendChild(option);
-        });
-    } catch (error) {
-        console.error("Erreur utilisateurs:", error);
-        usernameSelect.innerHTML = `
-            <option value="" disabled selected>
-                Erreur de chargement
-            </option>
-        `;
-    }
-}
-loadUsers();
 // =====================================
 // FONCTION DE CONNEXION
 // =====================================
 async function login(username, password, button, buttonText) {
     if (!username || !password) {
-        message.textContent =
-            "Veuillez remplir tous les champs.";
+        message.textContent = "Veuillez remplir tous les champs.";
         return;
     }
     button.disabled = true;
@@ -1989,84 +856,55 @@ async function login(username, password, button, buttonText) {
         });
         const data = await response.json();
         if (!response.ok || !data.access_token) {
-    throw new Error(
-        data.error || "Identifiants incorrects."
-    );
-}
-
-if (!data.user || !data.user.role) {
-    throw new Error("Rôle utilisateur introuvable.");
-}
-
-if (!["admin", "employee"].includes(data.user.role)) {
-    throw new Error("Rôle utilisateur non autorisé.");
-}
+            throw new Error(data.error || "Identifiants incorrects.");
+        }
+        if (!data.user || !data.user.role) {
+            throw new Error("Rôle utilisateur introuvable.");
+        }
+        if (!["admin", "employee"].includes(data.user.role)) {
+            throw new Error("Rôle utilisateur non autorisé.");
+        }
         currentSession = data;
-
-document.getElementById("loginCard")
-    .classList.add("hidden");
-
-document.getElementById("dashboard")
-    .classList.add("hidden");
-
-document.getElementById("employeeDashboard")
-    .classList.add("hidden");
-
-if (data.user.role === "admin") {
-    document.getElementById("dashboard")
-        .classList.remove("hidden");
-
-    document.getElementById("welcomeUser")
-        .textContent =
-        "Utilisateur : " + data.user.username;
-
-} else if (data.user.role === "employee") {
-    document.getElementById("employeeDashboard")
-        .classList.remove("hidden");
-
-    document.getElementById("employeeWelcomeUser")
-        .textContent = data.user.username;
-}
-        document.getElementById("adminPassword").value = "";
-        document.getElementById("employeePassword").value = "";
+        document.getElementById("loginCard").classList.add("hidden");
+        document.getElementById("dashboard").classList.add("hidden");
+        document.getElementById("employeeDashboard").classList.add("hidden");
+        if (data.user.role === "admin") {
+            document.getElementById("dashboard").classList.remove("hidden");
+            document.getElementById("welcomeUser").textContent =
+                "Utilisateur : " + data.user.username;
+            loadAdminDashboard();
+        } else {
+            document.getElementById("employeeDashboard").classList.remove("hidden");
+            document.getElementById("employeeWelcomeUser").textContent =
+                data.user.username;
+            loadEmployeeHistory();
+        }
+        document.getElementById("password").value = "";
     } catch (error) {
-        message.textContent =
-            error.message || "Erreur de connexion.";
+        message.textContent = error.message || "Erreur de connexion.";
     } finally {
         button.disabled = false;
         button.textContent = buttonText;
     }
 }
 // =====================================
-// CONNEXION ADMINISTRATEUR
+// CONNEXION UNIQUE MT ROYAL WASH
 // =====================================
-document.getElementById("adminLoginButton")
+
+document.getElementById("loginButton")
     .addEventListener("click", function() {
+
         const username =
-            document.getElementById("adminUsername").value.trim();
+            document.getElementById("username").value.trim();
+
         const password =
-            document.getElementById("adminPassword").value;
+            document.getElementById("password").value;
+
         login(
             username,
             password,
             this,
-            "CONNEXION ADMINISTRATEUR"
-        );
-    });
-// =====================================
-// CONNEXION EMPLOYÉ
-// =====================================
-document.getElementById("employeeLoginButton")
-    .addEventListener("click", function() {
-        const username =
-            document.getElementById("employeeUsername").value;
-        const password =
-            document.getElementById("employeePassword").value;
-        login(
-            username,
-            password,
-            this,
-            "CONNEXION EMPLOYÉ"
+            "👑 SE CONNECTER"
         );
     });
     
@@ -2995,21 +1833,19 @@ if (tab === "history") {
 
 function logout() {
     currentSession = null;
-    
+
     document.getElementById("dashboard")
         .classList.add("hidden");
-        
-        document.getElementById("employeeDashboard")
-    .classList.add("hidden");
-    
+
+    document.getElementById("employeeDashboard")
+        .classList.add("hidden");
+
     document.getElementById("loginCard")
         .classList.remove("hidden");
-        
-    document.getElementById("adminUsername").value = "";
-    document.getElementById("adminPassword").value = "";
-    document.getElementById("employeeUsername").selectedIndex = 0;
-    document.getElementById("employeePassword").value = "";
-    
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+
     message.textContent = "";
 }
 
