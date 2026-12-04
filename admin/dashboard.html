@@ -804,6 +804,38 @@ h1 {
         grid-column: 1 / -1;
     }
 }
+
+/* =========================================
+   IPHONE – KOMPAKTE MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 700px) {
+
+    .menu {
+        height: 82px;
+        padding: 6px 7px;
+        box-sizing: border-box;
+        gap: 5px;
+    }
+
+    .menu button {
+        min-height: 54px;
+        padding: 5px 2px;
+        font-size: 10px;
+        line-height: 1.2;
+        border-radius: 9px;
+    }
+
+    .menu.mobile-expanded {
+        height: auto;
+        max-height: 55vh;
+        padding: 12px;
+    }
+
+    body {
+        padding-bottom: 105px;
+    }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
