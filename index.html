@@ -865,6 +865,12 @@ async function login(username, password, button, buttonText) {
             throw new Error("Rôle utilisateur non autorisé.");
         }
         currentSession = data;
+      
+      sessionStorage.setItem(
+    "mtRoyalWashAdminSession",
+    JSON.stringify(data)
+);
+
         document.getElementById("loginCard").classList.add("hidden");
         document.getElementById("dashboard").classList.add("hidden");
         document.getElementById("employeeDashboard").classList.add("hidden");
@@ -1832,6 +1838,9 @@ if (tab === "history") {
 }
 
 function logout() {
+   
+   sessionStorage.removeItem("mtRoyalWashAdminSession");
+   
     currentSession = null;
 
     document.getElementById("dashboard")
