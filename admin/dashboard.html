@@ -354,6 +354,403 @@ h2 {
         width: 100%;
     }
 }
+
+/* ==========================================
+   MT ROYAL WASH – PREMIUM ADMIN NAVIGATION
+   DESIGN VERSION 1
+========================================== */
+
+:root {
+    --royal-navy: #0b1730;
+    --royal-dark: #071225;
+    --royal-blue: #1264df;
+    --royal-gold: #c9a96e;
+    --royal-white: #ffffff;
+    --royal-text: #18243a;
+}
+
+/* HAUPTHINTERGRUND */
+
+body {
+    background: #f1f4fa;
+    color: var(--royal-text);
+    font-family: 'DM Sans', Arial, sans-serif;
+    padding: 28px 30px 40px 275px;
+}
+
+.container {
+    max-width: 1500px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* SEITENLEISTE */
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 245px;
+    padding: 25px 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #102747 0%,
+            #08162d 55%,
+            #050e20 100%
+        );
+
+    border-right: 2px solid rgba(201,169,110,.65);
+
+    box-shadow:
+        8px 0 30px rgba(5,15,35,.16);
+
+    z-index: 500;
+}
+
+/* BRANDING IN DER SEITENLEISTE */
+
+.menu::before {
+    content: "👑 MT ROYAL WASH";
+    display: block;
+
+    padding: 20px 5px 28px;
+
+    text-align: center;
+
+    color: var(--royal-gold);
+
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid rgba(201,169,110,.35);
+
+    margin-bottom: 15px;
+}
+
+/* NAVIGATIONSKARTEN */
+
+.menu button {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 13px 14px;
+
+    display: flex;
+    align-items: center;
+
+    color: #e7edf8;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: none;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
+}
+
+.menu button:hover {
+    color: white;
+
+    background: rgba(255,255,255,.09);
+
+    border-color: rgba(201,169,110,.35);
+
+    transform: translateX(3px);
+}
+
+/* AKTIVER MENÜPUNKT */
+
+.menu button.active {
+    color: white;
+
+    background: linear-gradient(
+        110deg,
+        #1264df,
+        #1746a0
+    );
+
+    border-color: var(--royal-gold);
+
+    box-shadow:
+        0 5px 16px rgba(18,100,223,.25);
+}
+
+/* ADMIN HEADER */
+
+header {
+    min-height: 82px;
+
+    padding: 17px 22px;
+
+    background: white;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 17px;
+
+    box-shadow:
+        0 5px 22px rgba(20,40,75,.06);
+}
+
+h1 {
+    color: var(--royal-navy);
+    font-size: 26px;
+    letter-spacing: .3px;
+}
+
+.subtitle {
+    color: #8793a7;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+}
+
+/* TITEL ÜBER DEM MENÜ AUSBLENDEN */
+
+.section-title:has(+ .menu) {
+    display: none;
+}
+
+/* FINANZÜBERSICHT */
+
+.section-title {
+    color: var(--royal-navy);
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 30px;
+}
+
+.period-button {
+    border-radius: 10px;
+    color: #334155;
+    background: white;
+    border: 1px solid #dce3ed;
+}
+
+.period-button.active {
+    color: white;
+    background: var(--royal-blue);
+    border-color: var(--royal-blue);
+}
+
+/* DASHBOARD-KARTEN */
+
+.card,
+.panel,
+.payment-card {
+    border: 1px solid #e4eaf2;
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 6px 22px rgba(20,40,75,.055);
+}
+
+.card {
+    transition: transform .2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card.primary {
+    background: linear-gradient(
+        135deg,
+        #1264df,
+        #0845a7
+    );
+
+    border: none;
+}
+
+.value {
+    color: var(--royal-navy);
+    font-weight: 900;
+}
+
+/* ZAHLUNGSARTEN */
+
+.payment-card {
+    background: white;
+}
+
+/* KUNDENVERWALTUNG */
+
+.customer-info {
+    background: #f8faff;
+    border-color: #e3eaf5;
+}
+
+.customer-info h3 {
+    color: var(--royal-navy);
+}
+
+/* ABMELDEN */
+
+.logout {
+    color: white;
+    background: #b83242;
+    border-radius: 10px;
+}
+
+.logout:hover {
+    background: #922535;
+}
+
+/* ==========================================
+   IPHONE UND MOBILE NAVIGATION
+========================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px 13px 125px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    header {
+        padding: 13px;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .admin-brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+    }
+
+    .logout {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    /* MOBILE NAVIGATION */
+
+    .menu {
+        top: auto;
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+        height: 105px;
+
+        padding: 9px 7px;
+
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        gap: 5px;
+
+        overflow-y: hidden;
+        overflow-x: auto;
+
+        border-right: none;
+        border-top: 2px solid var(--royal-gold);
+
+        background: #08162d;
+    }
+
+    .menu::before {
+        display: none;
+    }
+
+    .menu button {
+        min-height: 39px;
+        padding: 7px 3px;
+
+        justify-content: center;
+        text-align: center;
+
+        font-size: 10px;
+        line-height: 1.25;
+
+        border-radius: 8px;
+    }
+
+    .menu button:hover {
+        transform: none;
+    }
+
+    .menu button.active {
+        border-color: var(--royal-gold);
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .value {
+        font-size: 19px;
+    }
+
+    .payments {
+        gap: 7px;
+    }
+
+    .payment-card {
+        padding: 12px 5px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+
+/* KLEINE IPHONES */
+
+@media (max-width: 380px) {
+
+    body {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .menu {
+        height: 100px;
+    }
+
+    .menu button {
+        font-size: 9px;
+    }
+
+    .value {
+        font-size: 17px;
+    }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
