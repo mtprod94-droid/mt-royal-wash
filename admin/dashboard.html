@@ -795,6 +795,107 @@ function renderCustomerDetails(customer) {
             : "—"
     );
     customerDetails.appendChild(main);
+    
+    /* CUSTOMER ACTIONS */
+const actions = createElement("div", null, "customer-info");
+
+const editButton = createElement("button", "✏️ Modifier le client");
+editButton.type = "button";
+
+editButton.addEventListener("click", async () => {
+    const fullName = prompt("Nom complet :", customer.full_name || "");
+    if (fullName === null) return;
+
+    const phone = prompt("Téléphone :", customer.phone || "");
+    if (phone === null) return;
+
+    const birthDate = prompt(
+        "Date de naissance (AAAA-MM-JJ) :",
+        customer.date_of_birth || ""
+    );
+    if (birthDate === null) return;
+
+    if (!fullName.trim()) {
+        alert("Le nom est obligatoire.");
+        return;
+    }
+
+    editButton.disabled = true;
+
+    try {
+        const response = await fetch(CUSTOMER_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + loginData.access_token
+            },
+            body: JSON.stringify({
+                action: "update",
+                customer_id: customer.id,
+                full_name: fullName.trim(),
+                phone: phone.trim(),
+                date_of_birth: birthDate.trim() || null
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || data.message || "Modification impossible.");
+        }
+
+        alert("Client modifié avec succès.");
+        await searchCustomers(customerSearchInput.value);
+
+    } catch (error) {
+        alert("Erreur : " + error.message);
+        editButton.disabled = false;
+    }
+});
+
+const archiveButton = createElement("button", "📁 Archiver le client");
+archiveButton.type = "button";
+archiveButton.style.background = "#b44";
+archiveButton.style.marginLeft = "8px";
+
+archiveButton.addEventListener("click", async () => {
+    if (!confirm(
+        "Voulez-vous vraiment archiver ce client ? Son historique sera conservé."
+    )) return;
+
+    archiveButton.disabled = true;
+
+    try {
+        const response = await fetch(CUSTOMER_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + loginData.access_token
+            },
+            body: JSON.stringify({
+                action: "archive",
+                customer_id: customer.id
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || data.message || "Archivage impossible.");
+        }
+
+        alert("Client archivé avec succès.");
+        await searchCustomers(customerSearchInput.value);
+
+    } catch (error) {
+        alert("Erreur : " + error.message);
+        archiveButton.disabled = false;
+    }
+});
+
+actions.append(editButton, archiveButton);
+customerDetails.appendChild(actions);
+
     /* CUSTOMER VEHICLES */
     const vehicles = Array.isArray(customer.vehicles)
         ? customer.vehicles
