@@ -429,6 +429,15 @@ h2 {
         Rechercher
     </button>
 </form>
+
+<div class="customer-archive-controls">
+    <button type="button" id="showArchivedCustomersButton">
+        📁 Clients archivés
+    </button>
+</div>
+
+<div id="archivedCustomerResults"></div>
+
 <div id="customerStatus" class="customer-status" role="status" aria-live="polite">
     Entrez un nom ou un numéro pour rechercher un client.
 </div>
@@ -954,6 +963,151 @@ function renderCustomerDetails(customer) {
         block: "start"
     });
 }
+
+/* =====================================================
+   ARCHIVED CUSTOMERS
+===================================================== */
+
+const archivedResults = document.getElementById(
+    "archivedCustomerResults"
+);
+
+const showArchivedButton = document.getElementById(
+    "showArchivedCustomersButton"
+);
+
+async function loadArchivedCustomers() {
+    showArchivedButton.disabled = true;
+    showArchivedButton.textContent = "Chargement...";
+
+    archivedResults.replaceChildren();
+
+    try {
+        const response = await fetch(CUSTOMER_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + loginData.access_token
+            },
+            body: JSON.stringify({
+                action: "list_archived"
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.error || "Chargement impossible."
+            );
+        }
+
+        const customers = data.customers || [];
+
+        const title = createElement(
+            "div",
+            "📁 Clients archivés (" + customers.length + ")",
+            "customer-subtitle"
+        );
+
+        archivedResults.appendChild(title);
+
+        if (customers.length === 0) {
+            archivedResults.appendChild(
+                createElement(
+                    "div",
+                    "Aucun client archivé.",
+                    "customer-info"
+                )
+            );
+            return;
+        }
+
+        customers.forEach(customer => {
+            const box = createElement(
+                "div",
+                null,
+                "customer-info"
+            );
+
+            box.appendChild(
+                createElement(
+                    "h3",
+                    customer.full_name || "Client sans nom"
+                )
+            );
+
+            appendInfo(box, "Téléphone", customer.phone);
+            appendInfo(box, "Naissance", customer.date_of_birth);
+
+            const restoreButton = createElement(
+                "button",
+                "♻️ Restaurer ce client"
+            );
+
+            restoreButton.type = "button";
+
+            restoreButton.addEventListener("click", async () => {
+                if (!confirm(
+                    "Voulez-vous vraiment restaurer ce client ?"
+                )) {
+                    return;
+                }
+
+                restoreButton.disabled = true;
+
+                try {
+                    const restoreResponse = await fetch(
+                        CUSTOMER_API_URL,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization":
+                                    "Bearer " + loginData.access_token
+                            },
+                            body: JSON.stringify({
+                                action: "restore",
+                                customer_id: customer.id
+                            })
+                        }
+                    );
+
+                    const restoreData =
+                        await restoreResponse.json();
+
+                    if (!restoreResponse.ok || !restoreData.success) {
+                        throw new Error(
+                            restoreData.error ||
+                            "Restauration impossible."
+                        );
+                    }
+
+                    alert("Client restauré avec succès.");
+
+                    loadArchivedCustomers();
+
+                } catch (error) {
+                    alert(error.message);
+                    restoreButton.disabled = false;
+                }
+            });
+
+            box.appendChild(restoreButton);
+            archivedResults.appendChild(box);
+        });
+
+    } catch (error) {
+        archivedResults.textContent =
+            "Erreur : " + error.message;
+
+    } finally {
+        showArchivedButton.disabled = false;
+        showArchivedButton.textContent =
+            "📁 Clients archivés";
+    }
+}
+
 async function searchCustomers(searchTerm) {
     const term = String(searchTerm || "").trim();
     if (term.length < 2) {
@@ -1015,6 +1169,12 @@ document.querySelectorAll(".period-button").forEach(button => {
         renderPeriodStats(this.dataset.period);
     });
 });
+
+showArchivedButton.addEventListener(
+    "click",
+    loadArchivedCustomers
+);
+
 document.getElementById("customersButton").addEventListener(
     "click",
     openCustomerManagement
