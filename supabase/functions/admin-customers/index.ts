@@ -243,6 +243,34 @@ Deno.serve(async (req) => {
       };
     }
 
+// ACTION 0: Archivierte Kunden auflisten.
+
+if (body.action === "list_archived") {
+  const { data: archivedRows, error: archivedError } = await db
+    .from("customers")
+    .select("id")
+    .not("archived_at", "is", null)
+    .order("archived_at", { ascending: false })
+    .limit(100);
+
+  if (archivedError) throw archivedError;
+
+  const customers = [];
+
+  for (const row of archivedRows || []) {
+    const customer = await getCustomerDetails(row.id);
+
+    if (customer && customer.archived_at) {
+      customers.push(customer);
+    }
+  }
+
+  return json({
+    success: true,
+    customers,
+  });
+}
+
     // ACTION 1: Kundensuche.
     // Unterstützt Name, Telefonnummer und Kennzeichen.
     // Der bisherige Request { search: "..." } bleibt kompatibel.
