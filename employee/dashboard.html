@@ -2454,7 +2454,9 @@ async function loadDailyReport() {
     "&employee_id=eq." + encodeURIComponent(employeeId) +
     "&report_date=eq." + encodeURIComponent(date) +
     "&limit=1",
-    { headers: apiHeaders() }
+    {
+      headers: apiHeaders()
+    }
   );
 
   let reports = [];
@@ -2469,22 +2471,58 @@ async function loadDailyReport() {
     );
   }
 
+  // =====================================================
+  // TAGESBERICHT EXISTIERT NOCH NICHT
+  // =====================================================
+
   if (!reports.length) {
-    currentReport = null;
+    const createResponse = await fetch(
+      SUPABASE_URL +
+      "/rest/v1/rpc/create_employee_daily_report",
+      {
+        method: "POST",
+        headers: {
+          ...apiHeaders(),
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({})
+      }
+    );
 
-    $("reportVehicles").textContent = "0";
-    $("reportRevenue").textContent = formatMoney(0);
-    $("reportCash").textContent = formatMoney(0);
-    $("reportTmoney").textContent = formatMoney(0);
-    $("reportFlooz").textContent = formatMoney(0);
-    $("reportExpenses").textContent = formatMoney(0);
-    $("reportNet").textContent = formatMoney(0);
-    $("reportPersonalFree").textContent = "0";
+    let createdReport = null;
 
-    $("submitReportButton").disabled = false;
+    try {
+      createdReport = await createResponse.json();
+    } catch (_) {}
+
+    if (!createResponse.ok || !createdReport) {
+      throw new Error(
+        createdReport?.message ||
+        createdReport?.error ||
+        "Impossible de créer le rapport journalier."
+      );
+    }
+
+    if (Array.isArray(createdReport)) {
+      createdReport = createdReport[0];
+    }
+
+    if (!createdReport) {
+      throw new Error(
+        "Le rapport journalier n'a pas été créé."
+      );
+    }
+
+    currentReport = createdReport;
+
+    displayReport(createdReport);
 
     return;
   }
+
+  // =====================================================
+  // TAGESBERICHT EXISTIERT BEREITS
+  // =====================================================
 
   displayReport(reports[0]);
 }
