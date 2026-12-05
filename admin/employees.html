@@ -509,6 +509,193 @@
   }
 
 }
+
+/* =====================================================
+   MT ROYAL WASH – GESTION DES EMPLOYÉS
+   PREMIUM NAVY & GOLD – MOBILE ONLY
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        background: #f2f5f9;
+        color: #102746;
+    }
+
+    /* HEADER */
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+        background: linear-gradient(135deg, #101d2d, #1d3045);
+        border-bottom: 2px solid #c9a96e;
+        box-shadow: 0 5px 18px rgba(0,0,0,.15);
+    }
+
+    .brand {
+        color: #d6b778;
+        font-size: 18px;
+    }
+
+    .subtitle {
+        color: #c4ced8;
+        font-size: 10px;
+    }
+
+    /* RETOUR – PETIT BOUTON EN HAUT À DROITE */
+
+    header .back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: auto;
+        margin: 0 0 0 auto;
+        padding: 9px 13px;
+        background: rgba(201,169,110,.13);
+        color: #d6b778 !important;
+        border: 1px solid #c9a96e;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    /* PANELS */
+
+    .panel {
+        background: linear-gradient(145deg, #101d2d, #1d3045);
+        color: #ffffff;
+        border: 1px solid rgba(201,169,110,.45);
+        box-shadow: 0 5px 18px rgba(0,0,0,.10);
+    }
+
+    .panel h1,
+    .panel h2 {
+        color: #d6b778;
+    }
+
+    .muted {
+        color: #c4ced8;
+    }
+
+    /* FORMULAIRE */
+
+    input {
+        background: #ffffff;
+        color: #172536;
+        border: 1px solid #c9a96e;
+    }
+
+    input::placeholder {
+        color: #687386;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #e5c486;
+        box-shadow: 0 0 0 3px rgba(201,169,110,.15);
+    }
+
+    .primary {
+        background: linear-gradient(135deg, #c9a96e, #a9874c);
+        color: #101d2d;
+        border: 1px solid #f5d58b;
+        font-weight: 900;
+    }
+
+    .primary:disabled {
+        opacity: .6;
+    }
+
+    /* LISTE DES EMPLOYÉS */
+
+    .employee {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(201,169,110,.3);
+        box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    }
+
+    .employee:last-child {
+        border-bottom: 1px solid rgba(201,169,110,.3);
+    }
+
+    .employee-name {
+        color: #f5d58b;
+    }
+
+    .employee-info {
+        color: #c4ced8;
+    }
+
+    /* STATUTS */
+
+    .active {
+        background: rgba(42,170,105,.15);
+        color: #8ce0ad;
+        border: 1px solid rgba(140,224,173,.35);
+    }
+
+    .inactive {
+        background: rgba(180,50,50,.15);
+        color: #ffaaaa;
+        border: 1px solid rgba(255,120,120,.35);
+    }
+
+    /* ACTIONS EMPLOYÉS */
+
+    .activate {
+        background: rgba(42,170,105,.15);
+        color: #8ce0ad;
+        border: 1px solid rgba(140,224,173,.4);
+    }
+
+    .deactivate {
+        background: rgba(201,169,110,.13);
+        color: #f5d58b;
+        border: 1px solid rgba(201,169,110,.5);
+    }
+
+    /* MESSAGES */
+
+    .message.success {
+        background: rgba(42,170,105,.15);
+        color: #8ce0ad;
+        border: 1px solid rgba(140,224,173,.35);
+    }
+
+    .message.error {
+        background: rgba(180,50,50,.15);
+        color: #ffaaaa;
+        border: 1px solid rgba(255,120,120,.35);
+    }
+
+    .empty {
+        color: #c4ced8;
+    }
+
+    footer {
+        color: #718096;
+    }
+}
+
+/* TRÈS PETITS ÉCRANS */
+
+@media (max-width: 380px) {
+
+    .brand {
+        font-size: 16px;
+    }
+
+    header .back {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
   </style>
 </head>
 
