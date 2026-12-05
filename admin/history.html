@@ -189,6 +189,222 @@ button:disabled { opacity: .6; cursor: wait; }
     .filters, .form-grid { grid-template-columns: 1fr; }
     .search, .form-full { grid-column: auto; }
 }
+
+/* =====================================================
+   MT ROYAL WASH – HISTORIQUE MOBILE DESIGN
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 14px 12px 28px;
+        background: #f3f5f8;
+        color: #172536;
+    }
+
+    header {
+        background: linear-gradient(135deg, #101d2d, #1d3045);
+        padding: 15px;
+        margin: -14px -12px 20px;
+        border-bottom: 2px solid #c9a96e;
+        box-shadow: 0 4px 15px rgba(0,0,0,.13);
+        border-radius: 0 0 14px 14px;
+    }
+
+    h1 {
+        color: #d6b778;
+        font-size: 21px;
+    }
+
+    .subtitle {
+        color: #c4ced8;
+        font-size: 10px;
+        letter-spacing: 1.2px;
+    }
+
+    button {
+        min-height: 43px;
+        padding: 11px 13px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .back {
+        background: rgba(255,255,255,.1);
+        color: #fff;
+        border: 1px solid rgba(201,169,110,.5);
+    }
+
+    .panel {
+        padding: 16px 13px;
+        margin-bottom: 14px;
+        border: 1px solid #e4e9ef;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(20,40,60,.05);
+    }
+
+    h2 {
+        font-size: 17px;
+        color: #172536;
+        line-height: 1.4;
+    }
+
+    .filters,
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .search,
+    .form-full {
+        grid-column: auto;
+    }
+
+    .filters input,
+    .filters select,
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea {
+        min-height: 46px;
+        padding: 12px;
+        border: 1px solid #dce3eb;
+        border-radius: 9px;
+        background: #f9fafc;
+        font-size: 16px;
+    }
+
+    .form-grid textarea {
+        min-height: 100px;
+    }
+
+    .form-grid label {
+        color: #34485d;
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+    .form-note {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    #openHistoricalForm {
+        width: 100%;
+        background: linear-gradient(135deg, #172536, #263d55);
+        color: #e5c486;
+        border: 1px solid #c9a96e;
+    }
+
+    .primary,
+    #saveHistoricalButton {
+        background: linear-gradient(135deg, #172536, #263d55);
+        color: #e5c486;
+        border: 1px solid #c9a96e;
+    }
+
+    .secondary {
+        background: #e9edf2;
+        color: #34485d;
+    }
+
+    .success-button {
+        background: #27834c;
+        color: white;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .summary {
+        margin: 14px 0;
+        padding: 10px;
+        background: #f4f7fa;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    #resetButton,
+    #refreshButton {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    #resetButton {
+        background: #e9edf2;
+        color: #34485d;
+    }
+
+    #refreshButton {
+        background: linear-gradient(135deg, #172536, #263d55);
+        color: #e5c486;
+        border: 1px solid #c9a96e;
+    }
+
+    .transaction {
+        padding: 15px 0;
+        border-bottom: 1px solid #e8edf2;
+    }
+
+    .transaction-top {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .transaction-number {
+        font-size: 13px;
+        color: #9b793e;
+        overflow-wrap: anywhere;
+    }
+
+    .amount {
+        font-size: 14px;
+        color: #172536;
+        text-align: right;
+    }
+
+    .details {
+        margin-top: 11px;
+        font-size: 12px;
+        line-height: 1.8;
+        color: #66788a;
+    }
+
+    .status {
+        margin-top: 5px;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+    }
+
+    .empty,
+    .loading {
+        padding: 24px 8px;
+        font-size: 13px;
+    }
+
+    #error,
+    #formMessage {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 380px) {
+    .transaction-top {
+        flex-direction: column;
+    }
+
+    .amount {
+        text-align: left;
+    }
+}
 </style>
 </head>
 
