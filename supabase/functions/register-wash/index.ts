@@ -92,8 +92,79 @@ Deno.serve(async (req) => {
 
     const vehicleType = body.vehicle_type;
     const paymentMethod = body.payment_method;
-
     const updatePhone = body.update_phone === true;
+
+    if (!["moto", "small_car", "suv"].includes(vehicleType)) {
+      return respond(
+        { error: "Type de véhicule invalide." },
+        400
+      );
+    }
+
+    if (!["cash", "tmoney", "flooz"].includes(paymentMethod)) {
+      return respond(
+        { error: "Mode de paiement invalide." },
+        400
+      );
+    }
+
+    const hasCustomerData =
+      fullName !== "" || phone !== "" || licensePlate !== "";
+
+    // =====================================================
+    // LAUFKUNDE: OHNE KUNDENDATEN
+    // =====================================================
+
+    if (!hasCustomerData) {
+      const { data, error } = await supabase.rpc(
+        "register_wash",
+        {
+          p_vehicle_type: vehicleType,
+          p_payment_method: paymentMethod,
+        }
+      );
+
+      if (error) {
+        console.error("Walk-in wash error:", error);
+
+        return respond(
+          {
+            error:
+              error.message ||
+              "Impossible d'enregistrer le lavage.",
+          },
+          400
+        );
+      }
+
+      const transaction = Array.isArray(data)
+        ? data[0]
+        : data;
+
+      if (!transaction) {
+        return respond(
+          { error: "La transaction n'a pas été confirmée." },
+          400
+        );
+      }
+
+      return respond(
+        {
+          success: true,
+          customer_type: "walk_in",
+          customer_id: null,
+          customer_vehicle_id: null,
+          loyalty_card_id: null,
+          already_registered: false,
+          transaction,
+        },
+        201
+      );
+    }
+
+    // =====================================================
+    // STAMMKUNDE: VOLLSTÄNDIGE KUNDENDATEN ERFORDERLICH
+    // =====================================================
 
     if (!fullName) {
       return respond(
@@ -116,20 +187,6 @@ Deno.serve(async (req) => {
       );
     }
 
-    if (!["moto", "small_car", "suv"].includes(vehicleType)) {
-      return respond(
-        { error: "Type de véhicule invalide." },
-        400
-      );
-    }
-
-    if (!["cash", "tmoney", "flooz"].includes(paymentMethod)) {
-      return respond(
-        { error: "Mode de paiement invalide." },
-        400
-      );
-    }
-
     const { data, error } = await supabase.rpc(
       "register_customer_wash",
       {
@@ -139,6 +196,7 @@ Deno.serve(async (req) => {
         p_vehicle_type: vehicleType,
         p_payment_method: paymentMethod,
         p_update_phone: updatePhone,
+        p_date_of_birth: body.date_of_birth || null,
       }
     );
 
@@ -165,6 +223,7 @@ Deno.serve(async (req) => {
     return respond(
       {
         success: true,
+        customer_type: "registered_customer",
         customer_id: data.customer_id,
         customer_vehicle_id: data.customer_vehicle_id,
         loyalty_card_id: data.loyalty_card_id,
