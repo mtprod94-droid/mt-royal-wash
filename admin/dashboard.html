@@ -1149,10 +1149,19 @@ h1 {
 </section>
 <!-- RECENT VEHICLES -->
 <section class="panel">
-<h2>🚘 Derniers véhicules enregistrés</h2>
-<div id="vehicles">
-    Chargement...
-</div>
+    <h2>🚘 Derniers véhicules enregistrés</h2>
+
+    <div id="vehicles">
+        Chargement...
+    </div>
+
+    <button
+        type="button"
+        id="toggleVehiclesButton"
+        hidden
+    >
+        Voir tout
+    </button>
 </section>
 <div id="message" role="status" aria-live="polite"></div>
 </div>
@@ -1332,23 +1341,57 @@ async function loadDashboard() {
             formatCFA(paymentTotals.tmoney);
         document.getElementById("flooz").textContent =
             formatCFA(paymentTotals.flooz);
-        const vehicles = data.vehicles || [];
+                const vehicles = data.vehicles || [];
         const vehicleBox = document.getElementById("vehicles");
-        if (vehicles.length === 0) {
-            vehicleBox.textContent = "Aucun véhicule enregistré.";
-        } else {
+        const toggleVehiclesButton = document.getElementById(
+            "toggleVehiclesButton"
+        );
+
+        let showAllVehicles = false;
+
+        function renderVehicles() {
             vehicleBox.replaceChildren();
-            vehicles.forEach(function(vehicle) {
+
+            if (vehicles.length === 0) {
+                vehicleBox.textContent =
+                    "Aucun véhicule enregistré.";
+
+                toggleVehiclesButton.hidden = true;
+                return;
+            }
+
+            const visibleVehicles = showAllVehicles
+                ? vehicles
+                : vehicles.slice(0, 5);
+
+            visibleVehicles.forEach(function(vehicle) {
                 const row = document.createElement("div");
                 const type = document.createElement("strong");
                 const price = document.createElement("span");
-                type.textContent = vehicle.vehicle_type || "Véhicule";
+
+                type.textContent =
+                    vehicle.vehicle_type || "Véhicule";
+
                 price.textContent =
                     " — " + formatCFA(vehicle.price);
+
                 row.append(type, price);
                 vehicleBox.appendChild(row);
             });
+
+            toggleVehiclesButton.hidden = vehicles.length <= 5;
+
+            toggleVehiclesButton.textContent = showAllVehicles
+                ? "Réduire"
+                : "Voir tout";
         }
+
+        toggleVehiclesButton.onclick = function() {
+            showAllVehicles = !showAllVehicles;
+            renderVehicles();
+        };
+
+        renderVehicles();
     } catch (error) {
         message.textContent =
             "Erreur : " + (error.message || "Connexion impossible.");
