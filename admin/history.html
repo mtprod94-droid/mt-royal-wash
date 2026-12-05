@@ -550,6 +550,7 @@ const SESSION_KEY = "mtRoyalWashAdminSession";
 
 let loginData = null;
 let allHistory = [];
+let historyExpanded = false;
 
 try {
     loginData = JSON.parse(sessionStorage.getItem(SESSION_KEY));
@@ -726,7 +727,14 @@ function renderHistory() {
         return;
     }
 
-    filtered.forEach(item => {
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+
+    const visibleTransactions =
+        isMobile && !historyExpanded
+            ? filtered.slice(0, 5)
+            : filtered;
+
+    visibleTransactions.forEach(item => {
         const vehicle = item.vehicles || {};
         const employee = item.employee || {};
 
@@ -793,6 +801,24 @@ function renderHistory() {
         row.append(top, details);
         list.appendChild(row);
     });
+
+    if (isMobile && filtered.length > 5) {
+        const toggleButton = document.createElement("button");
+
+        toggleButton.type = "button";
+        toggleButton.className = "history-toggle";
+
+        toggleButton.textContent = historyExpanded
+            ? "Réduire ▲"
+            : "Voir tout (" + filtered.length + ") ▼";
+
+        toggleButton.addEventListener("click", () => {
+            historyExpanded = !historyExpanded;
+            renderHistory();
+        });
+
+        list.appendChild(toggleButton);
+    }
 }
 
 async function loadHistory() {
