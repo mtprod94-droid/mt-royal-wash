@@ -2125,42 +2125,73 @@ $("registerButton").addEventListener("click", async () => {
   const plate = $("licensePlate").value.trim();
   const dateOfBirth = $("customerDateOfBirth").value || null;
 
-  if (!plate) {
-    showMessage($("message"), "Veuillez saisir l'immatriculation.", "error");
-    return;
-  }
+  // Laufkunde oder Stammkunde erkennen
+  const hasCustomerData = Boolean(fullName || phone || plate);
 
-  if (!fullName) {
-    showMessage($("message"), "Veuillez saisir le nom du client.", "error");
-    return;
-  }
+  // Bei Stammkunden müssen alle Kundendaten vorhanden sein
+  if (hasCustomerData) {
+    if (!plate) {
+      showMessage(
+        $("message"),
+        "Veuillez saisir l'immatriculation du client.",
+        "error"
+      );
+      return;
+    }
 
-  if (!phone) {
-    showMessage($("message"), "Veuillez saisir le téléphone du client.", "error");
-    return;
+    if (!fullName) {
+      showMessage(
+        $("message"),
+        "Veuillez saisir le nom du client.",
+        "error"
+      );
+      return;
+    }
+
+    if (!phone) {
+      showMessage(
+        $("message"),
+        "Veuillez saisir le téléphone du client.",
+        "error"
+      );
+      return;
+    }
   }
 
   if (!selectedVehicle) {
-    showMessage($("message"), "Veuillez choisir le type de véhicule.", "error");
+    showMessage(
+      $("message"),
+      "Veuillez choisir le type de véhicule.",
+      "error"
+    );
     return;
   }
 
   if (!selectedPayment) {
-    showMessage($("message"), "Veuillez choisir le mode de paiement.", "error");
+    showMessage(
+      $("message"),
+      "Veuillez choisir le mode de paiement.",
+      "error"
+    );
     return;
   }
 
   if (!settingsLoaded) {
-    showMessage($("message"), "Les paramètres ne sont pas encore chargés.", "error");
+    showMessage(
+      $("message"),
+      "Les paramètres ne sont pas encore chargés.",
+      "error"
+    );
     return;
   }
 
   const phoneChanged =
-  knownCustomer &&
-  phone !== originalCustomerPhone;
+    hasCustomerData &&
+    knownCustomer &&
+    phone !== originalCustomerPhone;
 
-button.disabled = true;
-button.textContent = "Enregistrement...";
+  button.disabled = true;
+  button.textContent = "Enregistrement...";
 
   try {
     const result = await callFunction("register-wash", {
@@ -2170,12 +2201,14 @@ button.textContent = "Enregistrement...";
       vehicle_type: selectedVehicle,
       payment_method: selectedPayment,
       update_phone: phoneChanged,
-      date_of_birth: dateOfBirth
+      date_of_birth: hasCustomerData ? dateOfBirth : null
     });
 
     showMessage(
       $("message"),
-      result.message || "Lavage enregistré avec succès.",
+      hasCustomerData
+        ? "Lavage du client enregistré avec succès."
+        : "Lavage du client de passage enregistré avec succès.",
       "success"
     );
 
