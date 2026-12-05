@@ -2775,6 +2775,29 @@ document.getElementById("logoutButton").addEventListener(
 if (loginData && loginData.access_token) {
     loadDashboard();
 }
+
+/* =====================================================
+   MOBILE MENU – AUTOMATISCH SCHLIESSEN
+   ===================================================== */
+
+document.querySelector(".menu")?.addEventListener("click", function(event) {
+
+    const menuItem = event.target.closest("a, button");
+
+    if (!menuItem || menuItem.id === "mobileMoreButton") {
+        return;
+    }
+
+    this.classList.remove("mobile-expanded");
+
+    const mobileMoreButton = document.getElementById("mobileMoreButton");
+
+    if (mobileMoreButton) {
+        mobileMoreButton.textContent = "☰ Plus";
+        mobileMoreButton.setAttribute("aria-expanded", "false");
+    }
+
+});
 </script>
 </body>
 </html>
