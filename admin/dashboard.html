@@ -1386,6 +1386,326 @@ h1 {
         background: transparent !important;
     }
 }
+
+/* =====================================================
+   MT ROYAL WASH – DASHBOARD PREMIUM NAVY & GOLD
+   MOBILE DESIGN – IDENTIQUE À RAPPORTS
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+    /* HINTERGRUND */
+
+    body {
+        background: #f2f5f9;
+        color: #102746;
+    }
+
+    /* HEADER */
+
+    header {
+        background: linear-gradient(135deg, #101d2d, #1d3045);
+        border: 1px solid rgba(201,169,110,.5);
+        border-bottom: 2px solid #c9a96e;
+        border-radius: 14px;
+        box-shadow: 0 5px 18px rgba(0,0,0,.15);
+    }
+
+    .admin-brand h1 {
+        color: #d6b778;
+    }
+
+    .admin-brand .subtitle {
+        color: #c4ced8;
+    }
+
+    .admin-brand-logo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .logout {
+        background: rgba(201,169,110,.13);
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+        border-radius: 9px;
+    }
+
+    .logout:active {
+        background: #c9a96e;
+        color: #071426;
+    }
+
+    /* ÜBERSCHRIFTEN */
+
+    .section-title {
+        color: #102746;
+        font-size: 16px;
+        font-weight: 900;
+    }
+
+    /* ZEITRAUM-AUSWAHL */
+
+    .period-selector {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .period-button {
+        min-width: 0;
+        padding: 11px 5px;
+        background: #ffffff;
+        color: #102746;
+        border: 1px solid #dce3ed;
+        border-radius: 9px;
+        font-size: 11px;
+    }
+
+    .period-button.active {
+        background: #102746;
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+    }
+
+    /* KPI-KARTEN */
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .card {
+        min-width: 0;
+        padding: 14px 11px;
+        background: linear-gradient(145deg, #101d2d, #1d3045);
+        border: 1px solid rgba(201,169,110,.5);
+        border-radius: 14px;
+        box-shadow: 0 4px 13px rgba(0,0,0,.10);
+    }
+
+    .card.primary {
+        background: linear-gradient(145deg, #101d2d, #1d3045);
+        border: 1px solid rgba(201,169,110,.5);
+    }
+
+    .card .label,
+    .card.primary .label {
+        color: #c4ced8;
+        font-size: 11px;
+    }
+
+    .card .value,
+    .card.primary .value {
+        color: #f5d58b;
+        font-size: 19px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    /* ZAHLUNGSMITTEL */
+
+    .payments {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .payment-card {
+        min-width: 0;
+        padding: 13px 5px;
+        background: linear-gradient(145deg, #101d2d, #1d3045);
+        border: 1px solid rgba(201,169,110,.5);
+        border-radius: 13px;
+        box-shadow: 0 4px 12px rgba(0,0,0,.10);
+    }
+
+    .payment-card .label {
+        color: #c4ced8;
+        font-size: 11px;
+    }
+
+    .payment-card .value {
+        color: #f5d58b;
+        font-size: clamp(11px, 3.5vw, 15px);
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    /* UMSATZDIAGRAMM */
+
+    .card:has(#revenueChart) {
+        background: linear-gradient(145deg, #101d2d, #1d3045) !important;
+        border: 1px solid rgba(201,169,110,.5) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 5px 18px rgba(0,0,0,.16);
+        color: #ffffff !important;
+    }
+
+    .card:has(#revenueChart) .label {
+        color: #c4ced8 !important;
+    }
+
+    .card:has(#revenueChart) #revenueChart {
+        background: transparent !important;
+    }
+
+    /* LETZTE FAHRZEUGE */
+
+    .panel {
+        background: linear-gradient(145deg, #101d2d, #1d3045);
+        border: 1px solid rgba(201,169,110,.5);
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(0,0,0,.12);
+        color: #ffffff;
+    }
+
+    .panel h2 {
+        color: #d6b778;
+    }
+
+    #vehicles {
+        color: #c4ced8;
+    }
+
+    #vehicles > div {
+        padding: 12px;
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(201,169,110,.25);
+        border-radius: 10px;
+    }
+
+    #vehicles strong {
+        color: #f5d58b;
+    }
+
+    #toggleVehiclesButton {
+        width: 100%;
+        margin-top: 12px;
+        padding: 11px;
+        background: rgba(201,169,110,.13);
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    /* KUNDENVERWALTUNG */
+
+    .customer-panel {
+        background: linear-gradient(145deg, #101d2d, #1d3045);
+        border: 1px solid rgba(201,169,110,.5);
+        border-radius: 16px;
+        color: #ffffff;
+    }
+
+    .customer-panel h2,
+    .customer-info h3,
+    .customer-subtitle {
+        color: #d6b778;
+    }
+
+    .customer-panel > .label {
+        color: #c4ced8;
+    }
+
+    .customer-status {
+        background: rgba(255,255,255,.07);
+        color: #c4ced8;
+        border: 1px solid rgba(201,169,110,.25);
+    }
+
+    .customer-info {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(201,169,110,.25);
+    }
+
+    .customer-info p,
+    .customer-history-row {
+        color: #c4ced8;
+    }
+
+    .customer-result {
+        background: rgba(255,255,255,.07);
+        color: #ffffff;
+        border: 1px solid rgba(201,169,110,.3);
+    }
+
+    .customer-result strong {
+        color: #f5d58b;
+    }
+
+    .customer-result small {
+        color: #c4ced8;
+    }
+
+    .customer-search input {
+        background: #ffffff;
+        color: #102746;
+        border: 1px solid #c9a96e;
+    }
+
+    .customer-search button,
+    .customer-back {
+        background: #102746;
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+    }
+
+    .customer-archive-controls button {
+        background: rgba(201,169,110,.13);
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+    }
+
+    /* MOBILE NAVIGATION */
+
+    .menu {
+        background: linear-gradient(180deg, #101d2d, #071426);
+        border-top: 2px solid #c9a96e;
+        box-shadow: 0 -5px 20px rgba(0,0,0,.18);
+    }
+
+    .menu button {
+        color: #e7edf8;
+    }
+
+    .menu button.active {
+        background: linear-gradient(135deg, #c9a96e, #a9874c);
+        color: #071426;
+        border: 1px solid #f5d58b;
+        box-shadow: 0 3px 12px rgba(201,169,110,.2);
+    }
+
+    #mobileMoreButton {
+        background: rgba(201,169,110,.15);
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+    }
+
+    /* FEHLERMELDUNG */
+
+    #message {
+        color: #b44;
+    }
+}
+
+/* KLEINE IPHONES */
+
+@media (max-width: 380px) {
+
+    .card .value,
+    .card.primary .value {
+        font-size: 17px;
+    }
+
+    .admin-brand h1 {
+        font-size: 17px;
+    }
+
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
