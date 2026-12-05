@@ -666,6 +666,372 @@ footer {
     }
 
 }
+
+/* =====================================================
+   MT ROYAL WASH – GESTION DES DÉPENSES
+   PREMIUM NAVY & GOLD – MOBILE ONLY
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        background: #f2f5f9;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 15px 13px;
+        background: linear-gradient(135deg, #101d2d, #1d3045);
+        border-bottom: 2px solid #c9a96e;
+        box-shadow: 0 5px 18px rgba(0,0,0,.15);
+    }
+
+    .brand {
+        color: #d6b778;
+        font-size: 16px;
+        letter-spacing: .6px;
+    }
+
+    .subtitle {
+        color: #c4ced8;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    header .back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: auto;
+        margin: 0 0 0 auto;
+        padding: 9px 13px;
+        background: rgba(201,169,110,.13);
+        color: #d6b778 !important;
+        border: 1px solid #c9a96e;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    /* HAUPTBEREICH */
+
+    main {
+        width: calc(100% - 22px);
+        margin: 17px auto;
+    }
+
+    /* PANELS */
+
+    .panel {
+        width: 100%;
+        min-width: 0;
+        padding: 17px 13px;
+        margin-bottom: 14px;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #101d2d, #1d3045);
+        color: #ffffff;
+        border: 1px solid rgba(201,169,110,.45);
+        box-shadow: 0 5px 18px rgba(0,0,0,.10);
+        overflow: hidden;
+    }
+
+    h1 {
+        color: #d6b778;
+        font-size: 19px;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+
+    h2 {
+        color: #d6b778;
+        font-size: 16px;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    .muted {
+        color: #c4ced8;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* GESAMTAUSGABEN */
+
+    .total {
+        padding: 19px 14px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #172b43, #071426);
+        border: 1px solid #c9a96e;
+        color: #e7edf5;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .total strong {
+        color: #f5d58b;
+        font-size: 25px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    /* KATEGORIEN */
+
+    .category-heading {
+        color: #d6b778;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        margin: 17px 0;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-bottom: 17px;
+    }
+
+    .category-card {
+        min-width: 0;
+        min-height: 92px;
+        padding: 11px 5px;
+        gap: 7px;
+        border: 1px solid rgba(201,169,110,.35);
+        border-radius: 12px;
+        background: rgba(255,255,255,.07);
+        color: #e7edf5;
+        font-size: 12px;
+        line-height: 1.4;
+        box-shadow: 0 2px 7px rgba(0,0,0,.08);
+    }
+
+    .category-card span {
+        font-size: 23px;
+    }
+
+    .category-card.selected {
+        background: rgba(201,169,110,.16);
+        border: 2px solid #c9a96e;
+        color: #f5d58b;
+        box-shadow: 0 3px 10px rgba(0,0,0,.12);
+    }
+
+    /* FORMULARE */
+
+    #description,
+    #amount,
+    input,
+    select {
+        width: 100%;
+        min-height: 49px;
+        padding: 12px;
+        margin: 7px 0 13px;
+        border: 1px solid #d5deea;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #102746;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    #description,
+    #amount {
+        min-height: 52px;
+        font-weight: 600;
+    }
+
+    #description:focus,
+    #amount:focus,
+    input:focus,
+    select:focus {
+        outline: none;
+        border-color: #c9a96e;
+        box-shadow: 0 0 0 3px rgba(201,169,110,.15);
+        background: #ffffff;
+    }
+
+    #description::placeholder,
+    #amount::placeholder {
+        color: #8299ad;
+        font-weight: 500;
+    }
+
+    label {
+        display: block;
+        margin-top: 9px;
+        color: #d6b778;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    /* BUTTONS */
+
+    .primary {
+        width: 100%;
+        min-height: 47px;
+        padding: 12px;
+        border: 1px solid #f5d58b;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #c9a96e, #a9874c);
+        color: #101d2d;
+        font-size: 13px;
+        font-weight: 900;
+    }
+
+    .primary:disabled {
+        opacity: .6;
+    }
+
+    #filterButton,
+    #resetFilter,
+    #refresh {
+        width: 100%;
+        min-height: 43px;
+        margin: 5px 0;
+        font-size: 12px;
+    }
+
+    #resetFilter {
+        background: rgba(255,255,255,.08);
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+    }
+
+    /* AUSGABENLISTE */
+
+    .expense {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 12px;
+        margin-bottom: 11px;
+        border: 1px solid rgba(201,169,110,.35);
+        border-left: 3px solid #c9a96e;
+        border-radius: 12px;
+        background: rgba(255,255,255,.07);
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    .expense-title {
+        color: #f5d58b;
+        font-size: 14px;
+        font-weight: 900;
+        line-height: 1.5;
+    }
+
+    .expense-info {
+        color: #c4ced8;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .expense-amount {
+        color: #f5d58b;
+        font-size: 17px;
+        font-weight: 900;
+        margin-top: 9px;
+    }
+
+    /* BEARBEITEN UND LÖSCHEN */
+
+    .expense button {
+        min-height: 39px;
+        padding: 9px 12px;
+        margin-top: 12px;
+        margin-right: 5px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .expense button.logout {
+        background: rgba(201,169,110,.13);
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+    }
+
+    .expense button:not(.logout) {
+        background: rgba(180,50,50,.15);
+        color: #ffaaaa;
+        border: 1px solid rgba(255,120,120,.4);
+    }
+
+    /* MELDUNGEN */
+
+    .message {
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 12px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .message.success {
+        background: rgba(42,170,105,.15);
+        color: #8ce0ad;
+        border: 1px solid rgba(140,224,173,.35);
+    }
+
+    .message.error {
+        background: rgba(180,50,50,.15);
+        color: #ffaaaa;
+        border: 1px solid rgba(255,120,120,.35);
+    }
+
+    .empty {
+        padding: 20px 10px;
+        color: #c4ced8;
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 20px 12px;
+        color: #718096;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+}
+
+/* EXTRA KLEINE SMARTPHONES */
+
+@media (max-width: 380px) {
+
+    main {
+        width: calc(100% - 18px);
+    }
+
+    .panel {
+        padding: 14px 10px;
+    }
+
+    .category-card {
+        min-height: 85px;
+        font-size: 11px;
+    }
+
+    .total strong {
+        font-size: 22px;
+    }
+
+    header .back {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
 </style>
 </head>
 
