@@ -428,6 +428,183 @@ button:disabled { opacity: .6; cursor: wait; }
         opacity: .8;
     }
 }
+
+/* =====================================================
+   MT ROYAL WASH – HISTORIQUE
+   PREMIUM NAVY & GOLD – MOBILE ONLY
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        background: #f2f5f9;
+        color: #102746;
+    }
+
+    /* HEADER */
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 10px;
+        background: linear-gradient(135deg, #101d2d, #1d3045);
+        border-bottom: 2px solid #c9a96e;
+        box-shadow: 0 5px 18px rgba(0,0,0,.15);
+    }
+
+    header > div:first-child {
+        min-width: 0;
+    }
+
+    h1 {
+        color: #d6b778;
+        font-size: 21px;
+    }
+
+    .subtitle {
+        color: #c4ced8;
+    }
+
+    /* RETOUR – PETIT BOUTON EN HAUT À DROITE */
+
+    header .back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: auto;
+        min-height: 36px;
+        margin: 0;
+        padding: 8px 13px;
+        background: rgba(201,169,110,.13);
+        color: #d6b778;
+        border: 1px solid #c9a96e;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    /* PANELS */
+
+    .panel {
+        background: linear-gradient(145deg, #101d2d, #1d3045);
+        color: #ffffff;
+        border: 1px solid rgba(201,169,110,.45);
+        box-shadow: 0 5px 18px rgba(0,0,0,.10);
+    }
+
+    .panel h2 {
+        color: #d6b778;
+    }
+
+    /* FORMULAIRE */
+
+    .form-note,
+    .form-grid label {
+        color: #c4ced8;
+    }
+
+    .filters input,
+    .filters select,
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea {
+        background: #ffffff;
+        color: #172536;
+        border: 1px solid #c9a96e;
+    }
+
+    /* BOUTONS */
+
+    #openHistoricalForm,
+    .primary,
+    #saveHistoricalButton,
+    #refreshButton {
+        background: linear-gradient(135deg, #c9a96e, #a9874c);
+        color: #101d2d;
+        border: 1px solid #f5d58b;
+        font-weight: 900;
+    }
+
+    .secondary,
+    #resetButton {
+        background: rgba(255,255,255,.1);
+        color: #e2e9f2;
+        border: 1px solid rgba(201,169,110,.4);
+    }
+
+    .success-button {
+        background: #27834c;
+        color: #ffffff;
+        border: 1px solid #55b879;
+    }
+
+    /* SUMMARY */
+
+    .summary {
+        background: rgba(255,255,255,.08);
+        color: #c4ced8;
+        border: 1px solid rgba(201,169,110,.25);
+    }
+
+    /* TRANSACTIONS */
+
+    .transaction {
+        border-bottom: 1px solid rgba(201,169,110,.25);
+    }
+
+    .transaction-number {
+        color: #f5d58b;
+    }
+
+    .amount {
+        color: #f5d58b;
+    }
+
+    .details {
+        color: #c4ced8;
+    }
+
+    .status {
+        background: rgba(42,170,105,.15);
+        color: #8ce0ad;
+        border: 1px solid rgba(140,224,173,.35);
+    }
+
+    /* VOIR TOUT / RÉDUIRE */
+
+    .history-toggle {
+        background: linear-gradient(135deg, #c9a96e, #a9874c);
+        color: #101d2d;
+        border: 1px solid #f5d58b;
+    }
+
+    /* MESSAGES */
+
+    .empty,
+    .loading {
+        color: #c4ced8;
+    }
+
+    #error {
+        color: #ffaaaa;
+    }
+
+    .error-message {
+        background: rgba(180,50,50,.15);
+        color: #ffaaaa;
+        border: 1px solid rgba(255,120,120,.35);
+    }
+
+    .success-message {
+        background: rgba(42,170,105,.15);
+        color: #8ce0ad;
+        border: 1px solid rgba(140,224,173,.35);
+    }
+}
 </style>
 </head>
 
