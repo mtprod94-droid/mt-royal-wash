@@ -121,6 +121,218 @@ header p{margin:0;color:#d8e5f2;font-size:14px}
   .card-value{font-size:21px}
   .payments{grid-template-columns:1fr}
 }
+
+/* =====================================================
+   MT ROYAL WASH – RAPPORTS
+   PREMIUM NAVY & GOLD – MOBILE DESIGN
+   ===================================================== */
+
+@media (max-width: 699px) {
+
+  body {
+    background: #f2f5f9;
+    color: #102746;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+
+  header {
+    background: linear-gradient(135deg, #101d2d, #1d3045);
+    padding: 17px 14px;
+    border-bottom: 2px solid #c9a96e;
+    box-shadow: 0 5px 18px rgba(0,0,0,.15);
+  }
+
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .report-heading {
+    min-width: 0;
+  }
+
+  header h1 {
+    color: #d6b778;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 5px;
+  }
+
+  header p {
+    color: #c4ced8;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .back {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 9px 13px;
+    background: rgba(201,169,110,.13);
+    color: #d6b778;
+    border: 1px solid #c9a96e;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  /* HAUPTBEREICH */
+
+  .container {
+    padding: 16px 11px 30px;
+  }
+
+  .section-title {
+    color: #102746;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 21px 2px 12px;
+  }
+
+  /* ZEITRAUM-BUTTONS */
+
+  .periods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 17px;
+  }
+
+  .periods button {
+    min-width: 0;
+    padding: 11px 5px;
+    background: #ffffff;
+    color: #102746;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    font-size: 11px;
+  }
+
+  .periods button.active {
+    background: #102746;
+    color: #f5d58b;
+    border: 1px solid #c9a96e;
+  }
+
+  /* KPI-KARTEN */
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .card {
+    min-width: 0;
+    padding: 14px 11px;
+    background: linear-gradient(145deg, #101d2d, #1d3045);
+    border: 1px solid rgba(201,169,110,.5);
+    border-radius: 13px;
+    box-shadow: 0 4px 13px rgba(0,0,0,.10);
+  }
+
+  .card-label {
+    color: #c4ced8;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .card-value {
+    color: #f5d58b;
+    font-size: 19px;
+    line-height: 1.4;
+    margin-top: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .card small {
+    color: #b8c5d3;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* DIAGRAMM UND ZAHLUNGSMITTEL */
+
+  .panel {
+    padding: 15px 11px;
+    margin-top: 13px;
+    background: linear-gradient(145deg, #101d2d, #1d3045);
+    border: 1px solid rgba(201,169,110,.5);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.10);
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  .panel h3 {
+    color: #d6b778;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+
+  .chart-wrap {
+    height: 230px;
+    width: 100%;
+  }
+
+  .payments {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .payment {
+    padding: 13px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(201,169,110,.3);
+    border-radius: 10px;
+  }
+
+  .payment strong {
+    color: #f5d58b;
+    font-size: 17px;
+  }
+
+  .payment span {
+    color: #c4ced8;
+    font-size: 11px;
+  }
+
+  /* MELDUNG */
+
+  #message {
+    padding: 13px;
+    background: #ffffff;
+    border: 1px solid #e1e7ef;
+    border-radius: 10px;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+/* EXTRA KLEINE SMARTPHONES */
+
+@media (max-width: 380px) {
+
+  .card-value {
+    font-size: 17px;
+  }
+
+  header h1 {
+    font-size: 17px;
+  }
+
+  .back {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+}
 </style>
 </head>
 
@@ -128,9 +340,12 @@ header p{margin:0;color:#d8e5f2;font-size:14px}
 
 <header>
   <div class="header-inner">
-    <h1>📊 Rapports</h1>
-    <p>MT ROYAL WASH – Analyse de votre activité</p>
-    <a class="back" href="dashboard.html">← Retour au tableau de bord</a>
+    <div class="report-heading">
+      <h1>📊 Rapports</h1>
+      <p>MT ROYAL WASH – Analyse de votre activité</p>
+    </div>
+
+    <a class="back" href="dashboard.html">← Retour</a>
   </div>
 </header>
 
