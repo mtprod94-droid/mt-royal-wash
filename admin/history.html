@@ -405,6 +405,29 @@ button:disabled { opacity: .6; cursor: wait; }
         text-align: left;
     }
 }
+
+/* HISTORIQUE – VOIR TOUT / RÉDUIRE */
+
+@media (max-width: 600px) {
+    .history-toggle {
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #172536, #263d55);
+        color: #e5c486;
+        border: 1px solid #c9a96e;
+        font-size: 13px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(20,35,50,.10);
+    }
+
+    .history-toggle:active {
+        opacity: .8;
+    }
+}
 </style>
 </head>
 
