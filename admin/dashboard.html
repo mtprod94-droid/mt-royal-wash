@@ -1275,6 +1275,82 @@ h1 {
     }
 
 }
+
+/* =====================================================
+   MT ROYAL WASH – DASHBOARD HEADER
+   DESIGN WIE CLÔTURE JOURNALIÈRE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        min-height: 88px;
+        padding: 14px 13px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+
+        background: linear-gradient(
+            135deg,
+            #101d2d,
+            #1d3045
+        );
+
+        border: 1px solid rgba(201,169,110,.45);
+        border-bottom: 2px solid #c9a96e;
+        border-radius: 14px;
+
+        box-shadow: 0 4px 15px rgba(0,0,0,.13);
+    }
+
+    .admin-brand {
+        min-width: 0;
+        gap: 11px;
+    }
+
+    .admin-brand-logo {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .admin-brand h1 {
+        color: #d6b778;
+        font-size: 18px;
+        line-height: 1.25;
+        font-weight: 900;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .admin-brand .subtitle {
+        color: #c4ced8;
+        font-size: 9px;
+        letter-spacing: .8px;
+        margin-top: 5px;
+        white-space: nowrap;
+    }
+
+    .logout {
+        flex-shrink: 0;
+        min-width: 105px;
+        max-width: 115px;
+        min-height: 40px;
+        padding: 0 9px;
+
+        background: rgba(201,169,110,.13);
+        color: #f5d58b;
+        border: 1px solid #c9a96e;
+        border-radius: 9px;
+
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
