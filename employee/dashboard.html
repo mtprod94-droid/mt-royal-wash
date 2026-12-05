@@ -2662,10 +2662,32 @@ $("addExpenseButton").addEventListener("click", async () => {
 function applyEmployeeDayClosed() {
   // Waschbereich sperren
   document
-    .querySelectorAll("#view-wash input, #view-wash select, #view-wash textarea, #view-wash button, #view-benefit input, #view-benefit select, #view-benefit textarea, #view-benefit button")
+    .querySelectorAll(
+      "#view-wash input, #view-wash select, #view-wash textarea, #view-wash button, #view-benefit input, #view-benefit select, #view-benefit textarea, #view-benefit button"
+    )
     .forEach(element => {
       element.disabled = true;
     });
+
+  // Sichtbaren Hinweis unter dem Wasch-Button anzeigen
+  let closedNotice = $("employeeDayClosedNotice");
+
+  if (!closedNotice) {
+    closedNotice = document.createElement("div");
+    closedNotice.id = "employeeDayClosedNotice";
+    closedNotice.className = "message info";
+
+    $("registerButton").insertAdjacentElement(
+      "afterend",
+      closedNotice
+    );
+  }
+
+  showMessage(
+    closedNotice,
+    "🔒 Votre journée est clôturée. Les enregistrements sont désactivés jusqu'au prochain jour ouvrable.",
+    "info"
+  );
 
   // Ausgabenregistrierung sperren
   $("expenseDescription").disabled = true;
@@ -2679,7 +2701,6 @@ function applyEmployeeDayClosed() {
   // Abschlussbutton aktualisieren
   $("submitReportButton").disabled = true;
   $("submitReportButton").textContent = "✓ Journée clôturée";
-
   $("submitReportButton").style.background = "#64748b";
   $("submitReportButton").style.color = "#ffffff";
 
