@@ -236,6 +236,308 @@ footer {
     font-size: 17px;
   }
 }
+
+/* =====================================================
+   MT ROYAL WASH
+   MOBILE CLOSING – PREMIUM NAVY & GOLD
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+    /* HINTERGRUND */
+
+    body {
+        background: #f2f5f9;
+        color: #102746;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+
+    header {
+        padding: 15px 13px;
+        gap: 8px;
+        background: linear-gradient(
+            135deg,
+            #071426,
+            #102746,
+            #071426
+        );
+        border-bottom: 2px solid #c9a96e;
+        box-shadow: 0 5px 18px rgba(0,0,0,.15);
+    }
+
+    .brand {
+        color: #f5d58b;
+        font-size: 16px;
+        letter-spacing: .6px;
+    }
+
+    .subtitle {
+        color: #d5deea;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .logout {
+        flex-shrink: 0;
+        min-height: 39px;
+        padding: 9px 11px;
+        border: 1px solid #c9a96e;
+        border-radius: 9px;
+        background: #102746;
+        color: #f5d58b;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    /* HAUPTBEREICH */
+
+    main {
+        width: calc(100% - 22px);
+        margin: 17px auto;
+    }
+
+    .back {
+        margin-bottom: 13px;
+        color: #102746;
+        font-size: 12px;
+    }
+
+    /* PANELS */
+
+    .panel {
+        width: 100%;
+        min-width: 0;
+        padding: 16px 13px;
+        margin-bottom: 14px;
+        border-radius: 15px;
+        border: 1px solid #e1e7ef;
+        background: #ffffff;
+        box-shadow: 0 4px 15px rgba(11,23,48,.06);
+        overflow: hidden;
+    }
+
+    h1 {
+        color: #102746;
+        font-size: 19px;
+        line-height: 1.4;
+        margin-bottom: 9px;
+    }
+
+    h2 {
+        color: #102746;
+        font-size: 16px;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    .muted {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    /* DATUM UND STATUS */
+
+    .status {
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 11px;
+        background: #edf3fa;
+        color: #102746;
+        border: 1px solid #dce5ef;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .status.success {
+        background: #e7f6ed;
+        color: #176d3b;
+        border-color: #c8e9d4;
+    }
+
+    .status.error {
+        background: #fff0f0;
+        color: #b42f2f;
+        border-color: #f1cccc;
+    }
+
+    /* KENNZAHLEN */
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        min-width: 0;
+        min-height: 105px;
+        padding: 14px 11px;
+        border-radius: 13px;
+        background: #f8fafc;
+        border: 1px solid #e1e7ef;
+        box-shadow: 0 3px 10px rgba(11,23,48,.04);
+    }
+
+    .card .label {
+        color: #718096;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .card .value {
+        margin-top: 10px;
+        color: #102746;
+        font-size: 17px;
+        font-weight: 900;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    /* BÉNÉFICE NET */
+
+    .card.primary {
+        background: linear-gradient(
+            135deg,
+            #102746,
+            #071426
+        );
+        border: 1px solid #c9a96e;
+    }
+
+    .card.primary .label {
+        color: #e2e9f2;
+    }
+
+    .card.primary .value {
+        color: #f5d58b;
+        font-size: 18px;
+    }
+
+    /* PAIEMENTS */
+
+    .payment {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 2px;
+        border-bottom: 1px solid #e8edf3;
+        color: #102746;
+        font-size: 13px;
+    }
+
+    .payment:last-child {
+        border-bottom: 0;
+    }
+
+    .payment strong {
+        color: #102746;
+        font-size: 13px;
+        font-weight: 900;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* AKTUALISIEREN */
+
+    .primary-button {
+        width: 100%;
+        min-height: 47px;
+        margin-top: 8px;
+        padding: 12px;
+        border: 1px solid #c9a96e;
+        border-radius: 10px;
+        background: #102746;
+        color: #f5d58b;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+    .primary-button:disabled {
+        opacity: .55;
+    }
+
+    /* ENDGÜLTIGER TAGESABSCHLUSS */
+
+    .closing-button {
+        width: 100%;
+        min-height: 53px;
+        margin-top: 13px;
+        padding: 13px;
+        border-radius: 11px;
+        background: #c62828;
+        color: #ffffff;
+        border: 1px solid #a91f1f;
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1.5;
+        box-shadow: 0 4px 12px rgba(220,38,38,.16);
+    }
+
+    .closing-button:disabled {
+        opacity: .5;
+        box-shadow: none;
+    }
+
+    /* STATUSMELDUNG IM AKTIONSBEREICH */
+
+    #message {
+        margin-top: 14px;
+        padding: 13px;
+        border-radius: 11px;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 20px 12px;
+        color: #8497a8;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+}
+
+/* EXTRA KLEINE SMARTPHONES */
+
+@media (max-width: 380px) {
+
+    main {
+        width: calc(100% - 18px);
+    }
+
+    .panel {
+        padding: 14px 10px;
+    }
+
+    .card {
+        padding: 12px 9px;
+    }
+
+    .card .value {
+        font-size: 15px;
+    }
+
+    .card.primary .value {
+        font-size: 16px;
+    }
+
+    .payment {
+        font-size: 12px;
+    }
+
+    .payment strong {
+        font-size: 12px;
+    }
+
+}
 </style>
 </head>
 
