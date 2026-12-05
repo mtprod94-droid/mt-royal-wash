@@ -605,6 +605,33 @@ button:disabled { opacity: .6; cursor: wait; }
         border: 1px solid rgba(140,224,173,.35);
     }
 }
+
+/* FIX – DATUMSFELDER AUF MOBILEN GERÄTEN */
+
+@media (max-width: 600px) {
+
+    .filters {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filters > * {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .filters input[type="date"] {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        display: block;
+        box-sizing: border-box;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+}
 </style>
 </head>
 
