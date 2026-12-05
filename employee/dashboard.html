@@ -2228,6 +2228,7 @@ async function loadHistory() {
           : [];
 
     const stats = result.stats || {};
+
     if (stats.dailyWashes !== undefined) {
       $("dailyWashes").textContent = Number(stats.dailyWashes);
     } else if (result.daily_washes !== undefined) {
@@ -2251,45 +2252,90 @@ async function loadHistory() {
       return;
     }
 
-    container.innerHTML = transactions.map(item => {
-      const personal = item.wash_type === "personal_free";
-      const name = personal
-        ? "🎁 Lavage personnel gratuit"
-        : item.full_name || item.customer_name || item.customer?.full_name || "Client";
+    let expanded = false;
 
-      const plate = personal
-        ? "Véhicule personnel"
-        : item.license_plate || item.vehicle?.license_plate || "—";
+    function renderHistory() {
+      const visibleTransactions = expanded
+        ? transactions
+        : transactions.slice(0, 5);
 
-      const vehicle =
-        vehicleConfig[item.vehicle_type]?.label ||
-        item.vehicle_type ||
-        "Véhicule";
+      const historyHtml = visibleTransactions.map(item => {
+        const personal = item.wash_type === "personal_free";
 
-      const payment = personal
-        ? "Gratuit personnel"
-        : paymentConfig[item.payment_method]?.label || item.payment_method || "—";
+        const name = personal
+          ? "🎁 Lavage personnel gratuit"
+          : item.full_name ||
+            item.customer_name ||
+            item.customer?.full_name ||
+            "Client";
 
-      const amount = formatMoney(item.amount);
+        const plate = personal
+          ? "Véhicule personnel"
+          : item.license_plate ||
+            item.vehicle?.license_plate ||
+            "—";
 
-      const date = item.created_at
-        ? new Date(item.created_at).toLocaleString("fr-FR")
-        : item.wash_date || "";
+        const vehicle =
+          vehicleConfig[item.vehicle_type]?.label ||
+          item.vehicle_type ||
+          "Véhicule";
 
-      return `
-        <article class="history-item">
-          <div class="history-top">
-            <span>${escapeHtml(name)}</span>
-            <span>${escapeHtml(amount)}</span>
-          </div>
-          <div class="history-meta">
-            ${escapeHtml(plate)} · ${escapeHtml(vehicle)}<br>
-            Paiement : ${escapeHtml(payment)}<br>
-            ${escapeHtml(date)}
-          </div>
-        </article>
-      `;
-    }).join("");
+        const payment = personal
+          ? "Gratuit personnel"
+          : paymentConfig[item.payment_method]?.label ||
+            item.payment_method ||
+            "—";
+
+        const amount = formatMoney(item.amount);
+
+        const date = item.created_at
+          ? new Date(item.created_at).toLocaleString("fr-FR")
+          : item.wash_date || "";
+
+        return `
+          <article class="history-item">
+            <div class="history-top">
+              <span>${escapeHtml(name)}</span>
+              <span>${escapeHtml(amount)}</span>
+            </div>
+
+            <div class="history-meta">
+              ${escapeHtml(plate)} · ${escapeHtml(vehicle)}<br>
+              Paiement : ${escapeHtml(payment)}<br>
+              ${escapeHtml(date)}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const toggleHtml = transactions.length > 5
+        ? `
+          <button
+            type="button"
+            id="employeeHistoryToggle"
+            class="secondary full-button"
+            style="margin-top:14px"
+          >
+            ${expanded
+              ? "Réduire ▲"
+              : "Voir tout (" + transactions.length + ")"}
+          </button>
+        `
+        : "";
+
+      container.innerHTML = historyHtml + toggleHtml;
+
+      const toggleButton = $("employeeHistoryToggle");
+
+      if (toggleButton) {
+        toggleButton.addEventListener("click", () => {
+          expanded = !expanded;
+          renderHistory();
+        });
+      }
+    }
+
+    renderHistory();
 
   } catch (error) {
     container.innerHTML =
