@@ -54,21 +54,23 @@
     }
 
     .symbol {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 20px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #142b46, #081629);
-      border: 1px solid var(--gold);
-      box-shadow: 0 0 25px rgba(201, 169, 110, .15);
-    }
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
 
-    .symbol svg {
-      width: 49px;
-      height: 49px;
-    }
+.symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 
     h1 {
       margin: 0;
@@ -204,45 +206,11 @@
   <main class="login-card">
 
     <div class="symbol">
-      <svg viewBox="0 0 64 64" fill="none"
-           xmlns="http://www.w3.org/2000/svg">
-
-        <path
-          d="M9 39L14 25H50L55 39V48H9V39Z"
-          stroke="#FFFFFF"
-          stroke-width="2.5"
-          stroke-linejoin="round"
-        />
-
-        <path
-          d="M17 25L22 16H42L47 25"
-          stroke="#FFFFFF"
-          stroke-width="2.5"
-          stroke-linejoin="round"
-        />
-
-        <path
-          d="M8 39H56"
-          stroke="#C9A96E"
-          stroke-width="2.5"
-        />
-
-        <circle cx="19" cy="47" r="4"
-                fill="#C9A96E"/>
-
-        <circle cx="45" cy="47" r="4"
-                fill="#C9A96E"/>
-
-        <path
-          d="M25 10L28 14L32 8L36 14L39 10"
-          stroke="#C9A96E"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-
-      </svg>
-    </div>
+  <img
+    src="icons/mt-royal-wash-logo.PNG"
+    alt="MT ROYAL WASH Logo"
+  >
+</div>
 
     <h1>MT ROYAL WASH</h1>
 
