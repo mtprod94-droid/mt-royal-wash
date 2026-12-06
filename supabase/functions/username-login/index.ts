@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
     // Benutzer anhand seines Benutzernamens suchen
     const { data: profile, error: profileError } = await adminClient
       .from("profiles")
-      .select("id, username, role, is_active")
+      .select("id, username, role, is_active, full_name, phone")
       .eq("username", normalizedUsername)
       .maybeSingle();
 
@@ -127,10 +127,12 @@ Deno.serve(async (req) => {
       token_type: data.session.token_type,
       expires_in: data.session.expires_in,
       user: {
-        id: data.user.id,
-        username: profile.username,
-        role: profile.role,
-      },
+  id: data.user.id,
+  username: profile.username,
+  role: profile.role,
+  full_name: profile.full_name,
+  phone: profile.phone,
+},
     });
   } catch {
     return json({ error: "Invalid request" }, 400);
