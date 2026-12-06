@@ -2753,7 +2753,9 @@ showArchivedButton.addEventListener(
 
 document.getElementById("customersButton").addEventListener(
     "click",
-    openCustomerManagement
+    function() {
+        window.location.href = "customers.html";
+    }
 );
 document.getElementById("customerSearchForm").addEventListener(
     "submit",
