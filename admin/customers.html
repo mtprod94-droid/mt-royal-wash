@@ -424,8 +424,8 @@ button:disabled {
     </div>
 
     <button class="logout" id="logoutButton">
-        Déconnexion
-    </button>
+    ← Retour
+</button>
 </header>
 
 <div class="section-title">Administration</div>
@@ -1449,13 +1449,10 @@ document.getElementById("closingButton").onclick = function() {
     window.location.href = "closing.html";
 };
 
-/* LOGOUT */
+/* RETOUR AU DASHBOARD */
 
 document.getElementById("logoutButton").onclick = function() {
-
-    sessionStorage.removeItem("mtRoyalWashAdminSession");
-
-    window.location.replace("index.html");
+    window.location.href = "dashboard.html";
 };
 
 /* MOBILE MENU AUTO CLOSE */
