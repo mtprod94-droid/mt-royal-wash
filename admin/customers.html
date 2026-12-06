@@ -80,9 +80,20 @@ button {
     cursor: pointer;
 }
 
-button:disabled {
-    opacity: .55;
-    cursor: wait;
+/* CUSTOMER ACTION BUTTONS */
+
+.customer-edit-button {
+    background: linear-gradient(135deg, #c9a96e, #f5d58b);
+    color: #071426;
+    border: 1px solid #a9874c;
+    margin: 5px;
+}
+
+.customer-archive-button {
+    background: linear-gradient(135deg, #a83242, #d94b5b);
+    color: #ffffff;
+    border: 1px solid #8e2635;
+    margin: 5px;
 }
 
 .logout {
@@ -760,9 +771,10 @@ function renderCustomerDetails(customer) {
     );
 
     const editButton = createElement(
-        "button",
-        "✏️ Modifier le client"
-    );
+    "button",
+    "✏️ Modifier le client",
+    "customer-edit-button"
+);
 
     editButton.type = "button";
 
@@ -870,9 +882,10 @@ function renderCustomerDetails(customer) {
     });
 
     const archiveButton = createElement(
-        "button",
-        "📁 Archiver le client"
-    );
+    "button",
+    "📁 Archiver le client",
+    "customer-archive-button"
+);
 
     archiveButton.type = "button";
 
