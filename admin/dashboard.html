@@ -2217,8 +2217,41 @@ editButton.addEventListener("click", async () => {
     );
     if (birthDate === null) return;
 
+    // Véhicule existant du client (un seul véhicule)
+    const vehicles = Array.isArray(customer.vehicles)
+        ? customer.vehicles
+        : [];
+
+    const existingVehicle = vehicles.length > 0
+        ? vehicles[0]
+        : null;
+
+    const vehicleType = prompt(
+        "Type de véhicule (Moto, Petite voiture, SUV...) :",
+        existingVehicle?.vehicle_type || ""
+    );
+
+    if (vehicleType === null) return;
+
+    const licensePlate = prompt(
+        "Numéro d'immatriculation :",
+        existingVehicle?.license_plate || ""
+    );
+
+    if (licensePlate === null) return;
+
     if (!fullName.trim()) {
         alert("Le nom est obligatoire.");
+        return;
+    }
+
+    // Beide Fahrzeugfelder müssen ausgefüllt sein
+    // oder beide leer bleiben.
+    if (
+        (vehicleType.trim() && !licensePlate.trim()) ||
+        (!vehicleType.trim() && licensePlate.trim())
+    ) {
+        alert("Veuillez renseigner le type de véhicule et l'immatriculation.");
         return;
     }
 
@@ -2236,62 +2269,26 @@ editButton.addEventListener("click", async () => {
                 customer_id: customer.id,
                 full_name: fullName.trim(),
                 phone: phone.trim(),
-                date_of_birth: birthDate.trim() || null
+                date_of_birth: birthDate.trim() || null,
+                vehicle_type: vehicleType.trim(),
+                license_plate: licensePlate.trim()
             })
         });
 
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.error || data.message || "Modification impossible.");
+            throw new Error(
+                data.error || data.message || "Modification impossible."
+            );
         }
 
-        alert("Client modifié avec succès.");
+        alert("Client et véhicule modifiés avec succès.");
         await searchCustomers(customerSearchInput.value);
 
     } catch (error) {
         alert("Erreur : " + error.message);
         editButton.disabled = false;
-    }
-});
-
-const archiveButton = createElement("button", "📁 Archiver le client");
-archiveButton.type = "button";
-archiveButton.style.background = "#b44";
-archiveButton.style.marginLeft = "8px";
-
-archiveButton.addEventListener("click", async () => {
-    if (!confirm(
-        "Voulez-vous vraiment archiver ce client ? Son historique sera conservé."
-    )) return;
-
-    archiveButton.disabled = true;
-
-    try {
-        const response = await fetch(CUSTOMER_API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + loginData.access_token
-            },
-            body: JSON.stringify({
-                action: "archive",
-                customer_id: customer.id
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-            throw new Error(data.error || data.message || "Archivage impossible.");
-        }
-
-        alert("Client archivé avec succès.");
-        await searchCustomers(customerSearchInput.value);
-
-    } catch (error) {
-        alert("Erreur : " + error.message);
-        archiveButton.disabled = false;
     }
 });
 
