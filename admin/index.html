@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eaf6ff">
+  <meta name="theme-color" content="#071426">
+
   <title>MT ROYAL WASH | ADMIN</title>
 
   <style>
     * {
       box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #071426;
+      --navy-light: #10243d;
+      --navy-field: #0b1c31;
+      --gold: #c9a96e;
+      --gold-light: #e4c98e;
+      --white: #ffffff;
+      --muted: #9aaabd;
     }
 
     body {
@@ -19,107 +30,171 @@
       justify-content: center;
       padding: 24px;
       font-family: Arial, sans-serif;
-      color: #18324f;
-      background: linear-gradient(145deg, #ffffff, #d9efff, #eef8ff);
+      color: var(--white);
+      background:
+        radial-gradient(circle at 50% 10%, #19314e 0%, transparent 45%),
+        linear-gradient(145deg, #050d19, #0b1c31, #071426);
     }
 
     .login-card {
       width: 100%;
       max-width: 420px;
-      padding: 35px 25px;
+      padding: 40px 27px 30px;
       text-align: center;
-      background: rgba(255,255,255,.94);
-      border: 1px solid #dcecf7;
-      border-radius: 22px;
-      box-shadow: 0 15px 45px rgba(30,90,130,.13);
+      background: linear-gradient(
+        160deg,
+        rgba(19, 39, 63, .98),
+        rgba(7, 20, 38, .99)
+      );
+      border: 1px solid rgba(201, 169, 110, .55);
+      border-radius: 20px;
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, .45),
+        0 0 25px rgba(201, 169, 110, .08);
     }
 
     .symbol {
-      width: 75px;
-      height: 75px;
+      width: 82px;
+      height: 82px;
       margin: 0 auto 20px;
       display: grid;
       place-items: center;
       border-radius: 50%;
-      background: #e5f4ff;
-      font-size: 35px;
+      background: linear-gradient(145deg, #142b46, #081629);
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 25px rgba(201, 169, 110, .15);
+    }
+
+    .symbol svg {
+      width: 49px;
+      height: 49px;
     }
 
     h1 {
       margin: 0;
-      color: #1769aa;
+      color: var(--white);
       font-size: 25px;
-      letter-spacing: 1px;
+      letter-spacing: 2px;
     }
 
     .brand {
-      margin-top: 9px;
-      color: #7795ad;
-      font-size: 11px;
-      letter-spacing: 3px;
+      margin-top: 10px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    .gold-line {
+      width: 55px;
+      height: 2px;
+      margin: 22px auto;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+      );
     }
 
     h2 {
-      margin: 30px 0 8px;
-      font-size: 21px;
+      margin: 0 0 10px;
+      color: var(--gold-light);
+      font-size: 22px;
+      letter-spacing: 1px;
     }
 
     .subtitle {
-      margin-bottom: 25px;
-      color: #8296ab;
+      margin: 0 0 28px;
+      color: var(--muted);
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     input {
       display: block;
       width: 100%;
       min-height: 54px;
-      margin-bottom: 15px;
-      padding: 14px;
-      border: 1px solid #d5e5f1;
-      border-radius: 11px;
-      background: #fbfdff;
+      margin-bottom: 16px;
+      padding: 15px;
+      border: 1px solid rgba(201, 169, 110, .55);
+      border-radius: 10px;
+      background: var(--navy-field);
+      color: var(--white);
       font-size: 16px;
+      transition: .2s ease;
+    }
+
+    input::placeholder {
+      color: #8798aa;
     }
 
     input:focus {
-      outline: 2px solid #9bd3f5;
-      border-color: #398dc1;
+      outline: none;
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, .12);
     }
 
     button {
       width: 100%;
-      min-height: 54px;
-      border: 0;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #287eae, #124c76);
-      color: white;
-      font-size: 14px;
+      min-height: 55px;
+      margin-top: 5px;
+      border: 1px solid var(--gold-light);
+      border-radius: 10px;
+      background: linear-gradient(
+        135deg,
+        var(--gold-light),
+        var(--gold)
+      );
+      color: #101a27;
+      font-size: 13px;
       font-weight: bold;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       cursor: pointer;
+      transition: .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(201, 169, 110, .2);
     }
 
     button:disabled {
       opacity: .6;
       cursor: wait;
+      transform: none;
     }
 
     #message {
       min-height: 24px;
-      margin-top: 17px;
-      color: #c04444;
+      margin-top: 18px;
+      color: #ff8585;
       font-size: 13px;
       line-height: 1.5;
     }
 
     .footer {
-      margin-top: 28px;
-      color: #8ba2b5;
+      margin-top: 27px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(201, 169, 110, .2);
+      color: #8293a7;
       font-size: 10px;
       letter-spacing: 1px;
-      line-height: 1.8;
+      line-height: 1.9;
+    }
+
+    .footer strong {
+      color: var(--gold);
+      font-weight: normal;
+    }
+
+    @media (max-width: 380px) {
+      .login-card {
+        padding: 32px 20px 25px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
     }
   </style>
 </head>
@@ -128,10 +203,52 @@
 
   <main class="login-card">
 
-    <div class="symbol">🚘</div>
+    <div class="symbol">
+      <svg viewBox="0 0 64 64" fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <path
+          d="M9 39L14 25H50L55 39V48H9V39Z"
+          stroke="#FFFFFF"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M17 25L22 16H42L47 25"
+          stroke="#FFFFFF"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M8 39H56"
+          stroke="#C9A96E"
+          stroke-width="2.5"
+        />
+
+        <circle cx="19" cy="47" r="4"
+                fill="#C9A96E"/>
+
+        <circle cx="45" cy="47" r="4"
+                fill="#C9A96E"/>
+
+        <path
+          d="M25 10L28 14L32 8L36 14L39 10"
+          stroke="#C9A96E"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+      </svg>
+    </div>
 
     <h1>MT ROYAL WASH</h1>
+
     <div class="brand">BY MAISON TRAORÉ</div>
+
+    <div class="gold-line"></div>
 
     <h2>Administration</h2>
 
@@ -168,7 +285,7 @@
     <div class="footer">
       VOTRE VÉHICULE MÉRITE LE MEILLEUR.
       <br>
-      © 2026 MT ROYAL WASH
+      <strong>© 2026 MT ROYAL WASH</strong>
     </div>
 
   </main>
@@ -230,13 +347,14 @@
           JSON.stringify(data)
         );
 
-        message.style.color = "#16834a";
-        message.textContent = "Connexion réussie. Accès administrateur confirmé.";
+        message.style.color = "#c9a96e";
+        message.textContent =
+          "Connexion réussie. Accès administrateur confirmé.";
 
         window.location.href = "dashboard.html";
 
       } catch (error) {
-        message.style.color = "#c04444";
+        message.style.color = "#ff8585";
         message.textContent =
           error.message || "Erreur de connexion.";
       } finally {
