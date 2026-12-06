@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>MT ROYAL WASH – Gestion des clients</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #071426;
+    --navy-light: #102747;
+    --gold: #c9a96e;
+    --gold-light: #f5d58b;
+    --white: #ffffff;
+    --text: #18243a;
+}
+
+body {
+    margin: 0;
+    padding: 28px 30px 40px 275px;
+    font-family: Arial, sans-serif;
+    background: #f1f4fa;
+    color: var(--text);
+}
+
+.container {
+    max-width: 1500px;
+    width: 100%;
+    margin: auto;
+}
+
+header {
+    min-height: 82px;
+    padding: 17px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 17px;
+    box-shadow: 0 5px 22px rgba(20,40,75,.06);
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-brand-logo {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+}
+
+h1 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 25px;
+}
+
+.subtitle {
+    margin-top: 6px;
+    color: #8793a7;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+}
+
+button {
+    border: 0;
+    border-radius: 11px;
+    padding: 13px 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.logout {
+    color: white;
+    background: #b83242;
+}
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 245px;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    overflow-y: auto;
+    background: linear-gradient(
+        180deg,
+        #102747 0%,
+        #08162d 55%,
+        #050e20 100%
+    );
+    border-right: 2px solid rgba(201,169,110,.65);
+    box-shadow: 8px 0 30px rgba(5,15,35,.16);
+    z-index: 500;
+}
+
+.menu::before {
+    content: "👑 MT ROYAL WASH";
+    display: block;
+    padding: 20px 5px 28px;
+    text-align: center;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(201,169,110,.35);
+    margin-bottom: 15px;
+}
+
+.menu button {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    color: #e7edf8;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    transition: .2s;
+}
+
+.menu button:hover {
+    color: white;
+    background: rgba(255,255,255,.09);
+    border-color: rgba(201,169,110,.35);
+}
+
+.menu button.active {
+    color: #071426;
+    background: linear-gradient(135deg,#c9a96e,#a9874c);
+    border-color: #f5d58b;
+    box-shadow: 0 3px 12px rgba(201,169,110,.2);
+}
+
+.section-title {
+    margin: 30px 0 13px;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.panel {
+    margin-top: 25px;
+    padding: 22px;
+    background: linear-gradient(145deg,#101d2d,#1d3045);
+    border: 1px solid rgba(201,169,110,.5);
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    color: white;
+}
+
+.panel h2 {
+    margin: 0 0 17px;
+    color: var(--gold-light);
+    font-size: 20px;
+}
+
+.label {
+    color: #c4ced8;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.customer-search {
+    display: flex;
+    gap: 9px;
+    margin: 18px 0 15px;
+}
+
+.customer-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--gold);
+    border-radius: 11px;
+    font-size: 15px;
+    color: #102746;
+    background: white;
+}
+
+.customer-search button,
+.customer-back,
+.customer-archive-controls button {
+    background: #102746;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+}
+
+.customer-archive-controls {
+    margin: 15px 0;
+}
+
+.customer-status {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.07);
+    color: #c4ced8;
+    border: 1px solid rgba(201,169,110,.25);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.customer-error {
+    color: #ffb5b5;
+    background: rgba(150,25,25,.2);
+}
+
+.customer-result {
+    width: 100%;
+    display: block;
+    text-align: left;
+    margin-top: 9px;
+    padding: 14px;
+    color: white;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(201,169,110,.3);
+    border-radius: 12px;
+    line-height: 1.5;
+}
+
+.customer-result strong {
+    color: var(--gold-light);
+}
+
+.customer-result small {
+    color: #c4ced8;
+}
+
+.customer-info {
+    padding: 15px;
+    margin-top: 12px;
+    border: 1px solid rgba(201,169,110,.25);
+    border-radius: 13px;
+    background: rgba(255,255,255,.07);
+}
+
+.customer-info h3 {
+    margin: 0 0 10px;
+    color: var(--gold-light);
+    font-size: 16px;
+}
+
+.customer-info p {
+    margin: 7px 0;
+    color: #c4ced8;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.customer-subtitle {
+    margin: 20px 0 9px;
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.customer-history-row {
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(201,169,110,.2);
+    font-size: 13px;
+    line-height: 1.5;
+    color: #c4ced8;
+}
+
+.customer-back {
+    margin-top: 15px;
+}
+
+#message {
+    margin-top: 18px;
+    color: #ffb5b5;
+    font-size: 13px;
+}
+
+#mobileMoreButton {
+    display: none;
+}
+
+@media (max-width:700px) {
+    body {
+        padding: 15px 13px 115px;
+    }
+
+    header {
+        padding: 13px;
+    }
+
+    .admin-brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+    }
+
+    .logout {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .menu {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 82px;
+        padding: 6px 7px;
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 5px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: none;
+        border-top: 2px solid var(--gold);
+        background: linear-gradient(180deg,#101d2d,#071426);
+    }
+
+    .menu::before {
+        display: none;
+    }
+
+    .menu button {
+        min-height: 54px;
+        padding: 5px 2px;
+        justify-content: center;
+        text-align: center;
+        font-size: 10px;
+        line-height: 1.2;
+        border-radius: 9px;
+    }
+
+    #mobileMoreButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold-light);
+        background: rgba(201,169,110,.15);
+        border: 1px solid var(--gold);
+        font-size: 10px;
+        padding: 5px 2px;
+    }
+
+    .menu:not(.mobile-expanded) button:not(#mobileMoreButton):nth-of-type(n+4) {
+        display: none;
+    }
+
+    .menu.mobile-expanded {
+        height: auto;
+        max-height: 55vh;
+        overflow-y: auto;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        padding: 12px;
+    }
+
+    .menu.mobile-expanded button {
+        display: flex;
+        min-height: 43px;
+        font-size: 11px;
+    }
+
+    .menu.mobile-expanded #mobileMoreButton {
+        grid-column: 1 / -1;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .customer-search {
+        flex-direction: column;
+    }
+
+    .customer-search button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="admin-brand">
+        <img
+            src="../icons/icon-192.png"
+            alt="MT Royal Wash"
+            class="admin-brand-logo"
+        >
+        <div>
+            <h1>MT ROYAL WASH</h1>
+            <div class="subtitle">ESPACE ADMINISTRATEUR</div>
+        </div>
+    </div>
+
+    <button class="logout" id="logoutButton">
+        Déconnexion
+    </button>
+</header>
+
+<div class="section-title">Administration</div>
+
+<nav class="menu">
+
+    <button id="employeesButton">
+        👥 Gestion des employés
+    </button>
+
+    <button id="historyButton">
+        📋 Historique
+    </button>
+
+    <button id="expensesButton">
+        💰 Gestion des dépenses
+    </button>
+
+    <button id="closingButton">
+        🔒 Clôture journalière
+    </button>
+
+    <button id="reportsButton">
+        📊 Rapports
+    </button>
+
+    <button id="employeeReportsButton">
+        👥 Rapports des employés
+    </button>
+
+    <button id="settingsButton">
+        ⚙️ Paramètres
+    </button>
+
+    <button class="active" type="button">
+        👤 Gestion des clients
+    </button>
+
+    <button
+        type="button"
+        id="mobileMoreButton"
+        aria-expanded="false"
+    >
+        ☰ Plus
+    </button>
+
+</nav>
+
+<section class="panel">
+
+    <h2>👤 Gestion des clients</h2>
+
+    <p class="label">
+        Rechercher un client par son nom ou son numéro de téléphone.
+    </p>
+
+    <form class="customer-search" id="customerSearchForm">
+
+        <input
+            type="search"
+            id="customerSearchInput"
+            placeholder="Nom ou numéro de téléphone..."
+            minlength="2"
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit" id="customerSearchButton">
+            Rechercher
+        </button>
+
+    </form>
+
+    <div class="customer-archive-controls">
+        <button type="button" id="showArchivedCustomersButton">
+            📁 Clients archivés
+        </button>
+    </div>
+
+    <div id="archivedCustomerResults"></div>
+
+    <div
+        id="customerStatus"
+        class="customer-status"
+        role="status"
+        aria-live="polite"
+    >
+        Entrez un nom ou un numéro pour rechercher un client.
+    </div>
+
+    <div id="customerResults"></div>
+
+    <div id="customerDetails"></div>
+
+    <button
+        type="button"
+        class="customer-back"
+        id="customerBackButton"
+        hidden
+    >
+        ← Retour aux résultats
+    </button>
+
+</section>
+
+<div id="message" role="status"></div>
+
+</div>
+
+<script>
+/* =====================================================
+   CONFIGURATION
+===================================================== */
+
+const CUSTOMER_API_URL =
+"https://cgilxwdxiakfriroixih.supabase.co/functions/v1/admin-customers";
+
+const savedSession =
+sessionStorage.getItem("mtRoyalWashAdminSession");
+
+let loginData = null;
+
+try {
+    loginData = JSON.parse(savedSession);
+} catch {
+    loginData = null;
+}
+
+if (
+    !loginData ||
+    !loginData.access_token ||
+    !loginData.user ||
+    loginData.user.role !== "admin"
+) {
+    window.location.replace("index.html");
+}
+
+/* =====================================================
+   GENERAL HELPERS
+===================================================== */
+
+function formatCFA(amount) {
+    return Number(amount || 0).toLocaleString("fr-FR") + " FCFA";
+}
+
+function createElement(tag, text, className) {
+    const element = document.createElement(tag);
+
+    if (text !== undefined && text !== null) {
+        element.textContent = String(text);
+    }
+
+    if (className) {
+        element.className = className;
+    }
+
+    return element;
+}
+
+function appendInfo(parent, label, value) {
+    const paragraph = document.createElement("p");
+    const strong = document.createElement("strong");
+
+    strong.textContent = label + ": ";
+
+    paragraph.append(
+        strong,
+        document.createTextNode(
+            value === null || value === undefined || value === ""
+                ? "—"
+                : String(value)
+        )
+    );
+
+    parent.appendChild(paragraph);
+}
+
+function showCustomerStatus(text, error = false) {
+    const status = document.getElementById("customerStatus");
+
+    status.textContent = text;
+    status.classList.toggle("customer-error", error);
+}
+
+/* =====================================================
+   CUSTOMER ELEMENTS
+===================================================== */
+
+const customerResults =
+document.getElementById("customerResults");
+
+const customerDetails =
+document.getElementById("customerDetails");
+
+const customerSearchInput =
+document.getElementById("customerSearchInput");
+
+const customerSearchButton =
+document.getElementById("customerSearchButton");
+
+const customerBackButton =
+document.getElementById("customerBackButton");
+
+const archivedResults =
+document.getElementById("archivedCustomerResults");
+
+const showArchivedButton =
+document.getElementById("showArchivedCustomersButton");
+
+let lastCustomerResults = [];
+
+/* =====================================================
+   CUSTOMER SEARCH RESULTS
+===================================================== */
+
+function renderCustomerResults(customers) {
+
+    customerResults.replaceChildren();
+    customerDetails.replaceChildren();
+
+    customerBackButton.hidden = true;
+
+    lastCustomerResults = customers;
+
+    if (!customers.length) {
+        showCustomerStatus("Aucun client trouvé.");
+        return;
+    }
+
+    showCustomerStatus(
+        customers.length +
+        " client(s) trouvé(s). Sélectionnez un client."
+    );
+
+    customers.forEach(customer => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "customer-result";
+
+        const name = createElement(
+            "strong",
+            customer.full_name || "Client sans nom"
+        );
+
+        const phone = createElement(
+            "small",
+            customer.phone || "Téléphone non renseigné"
+        );
+
+        const lineBreak = document.createElement("br");
+
+        button.append(name, lineBreak, phone);
+
+        button.addEventListener("click", () => {
+            renderCustomerDetails(customer);
+        });
+
+        customerResults.appendChild(button);
+    });
+}
+
+/* =====================================================
+   CUSTOMER DETAILS
+===================================================== */
+
+function renderCustomerDetails(customer) {
+
+    customerResults.replaceChildren();
+    customerDetails.replaceChildren();
+
+    customerBackButton.hidden = false;
+
+    showCustomerStatus("Détails du client");
+
+    const main = createElement(
+        "div",
+        null,
+        "customer-info"
+    );
+
+    main.appendChild(
+        createElement(
+            "h3",
+            customer.full_name || "Client sans nom"
+        )
+    );
+
+    appendInfo(main, "Téléphone", customer.phone);
+    appendInfo(main, "Date de naissance", customer.date_of_birth);
+
+    appendInfo(
+        main,
+        "Date d'inscription",
+        customer.created_at
+            ? new Date(customer.created_at).toLocaleDateString("fr-FR")
+            : "—"
+    );
+
+    customerDetails.appendChild(main);
+
+    /* CUSTOMER ACTIONS */
+
+    const actions = createElement(
+        "div",
+        null,
+        "customer-info"
+    );
+
+    const editButton = createElement(
+        "button",
+        "✏️ Modifier le client"
+    );
+
+    editButton.type = "button";
+
+    editButton.addEventListener("click", async () => {
+
+        const fullName = prompt(
+            "Nom complet :",
+            customer.full_name || ""
+        );
+
+        if (fullName === null) return;
+
+        const phone = prompt(
+            "Téléphone :",
+            customer.phone || ""
+        );
+
+        if (phone === null) return;
+
+        const birthDate = prompt(
+            "Date de naissance (AAAA-MM-JJ) :",
+            customer.date_of_birth || ""
+        );
+
+        if (birthDate === null) return;
+
+        const vehicles = Array.isArray(customer.vehicles)
+            ? customer.vehicles
+            : [];
+
+        const existingVehicle = vehicles.length > 0
+            ? vehicles[0]
+            : null;
+
+        const vehicleType = prompt(
+            "Type de véhicule (Moto, Petite voiture, SUV...) :",
+            existingVehicle?.vehicle_type || ""
+        );
+
+        if (vehicleType === null) return;
+
+        const licensePlate = prompt(
+            "Numéro d'immatriculation :",
+            existingVehicle?.license_plate || ""
+        );
+
+        if (licensePlate === null) return;
+
+        if (!fullName.trim()) {
+            alert("Le nom est obligatoire.");
+            return;
+        }
+
+        if (
+            (vehicleType.trim() && !licensePlate.trim()) ||
+            (!vehicleType.trim() && licensePlate.trim())
+        ) {
+            alert(
+                "Veuillez renseigner le type de véhicule et l'immatriculation."
+            );
+            return;
+        }
+
+        editButton.disabled = true;
+
+        try {
+
+            const response = await fetch(CUSTOMER_API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + loginData.access_token
+                },
+                body: JSON.stringify({
+                    action: "update",
+                    customer_id: customer.id,
+                    full_name: fullName.trim(),
+                    phone: phone.trim(),
+                    date_of_birth: birthDate.trim() || null,
+                    vehicle_type: vehicleType.trim(),
+                    license_plate: licensePlate.trim()
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.error ||
+                    data.message ||
+                    "Modification impossible."
+                );
+            }
+
+            alert("Client et véhicule modifiés avec succès.");
+
+            await searchCustomers(customerSearchInput.value);
+
+        } catch (error) {
+
+            alert("Erreur : " + error.message);
+
+            editButton.disabled = false;
+        }
+    });
+
+    const archiveButton = createElement(
+        "button",
+        "📁 Archiver le client"
+    );
+
+    archiveButton.type = "button";
+
+    archiveButton.addEventListener("click", async () => {
+
+        if (!confirm("Voulez-vous vraiment archiver ce client ?")) {
+            return;
+        }
+
+        archiveButton.disabled = true;
+
+        try {
+
+            const response = await fetch(CUSTOMER_API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + loginData.access_token
+                },
+                body: JSON.stringify({
+                    action: "archive",
+                    customer_id: customer.id
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.error ||
+                    data.message ||
+                    "Archivage impossible."
+                );
+            }
+
+            alert("Client archivé avec succès.");
+
+            customerDetails.replaceChildren();
+            customerResults.replaceChildren();
+            customerBackButton.hidden = true;
+
+            await searchCustomers(customerSearchInput.value);
+
+        } catch (error) {
+
+            alert("Erreur : " + error.message);
+
+            archiveButton.disabled = false;
+        }
+    });
+
+    actions.append(editButton, archiveButton);
+
+    customerDetails.appendChild(actions);
+
+    /* CUSTOMER VEHICLES */
+
+    const vehicles = Array.isArray(customer.vehicles)
+        ? customer.vehicles
+        : [];
+
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "🚘 Véhicules du client (" + vehicles.length + ")",
+            "customer-subtitle"
+        )
+    );
+
+    if (!vehicles.length) {
+
+        customerDetails.appendChild(
+            createElement(
+                "div",
+                "Aucun véhicule associé.",
+                "customer-info"
+            )
+        );
+
+    } else {
+
+        vehicles.forEach(vehicle => {
+
+            const box = createElement(
+                "div",
+                null,
+                "customer-info"
+            );
+
+            box.appendChild(
+                createElement(
+                    "h3",
+                    vehicle.license_plate || "Plaque non renseignée"
+                )
+            );
+
+            appendInfo(box, "Type", vehicle.vehicle_type);
+
+            customerDetails.appendChild(box);
+        });
+    }
+
+    /* LOYALTY CARDS */
+
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "🎁 Cartes de fidélité",
+            "customer-subtitle"
+        )
+    );
+
+    vehicles.forEach(vehicle => {
+
+        const cards = Array.isArray(vehicle.loyalty_cards)
+            ? vehicle.loyalty_cards
+            : [];
+
+        cards.forEach(card => {
+
+            const box = createElement(
+                "div",
+                null,
+                "customer-info"
+            );
+
+            box.appendChild(
+                createElement("h3", "Carte de fidélité")
+            );
+
+            appendInfo(box, "Lavages payants", card.total_paid_washes);
+            appendInfo(box, "Lavages gratuits utilisés", card.total_free_washes);
+            appendInfo(box, "Tampons", card.stamps_count);
+            appendInfo(box, "Lavages gratuits disponibles", card.free_washes_available);
+
+            customerDetails.appendChild(box);
+        });
+    });
+
+    /* WASH HISTORY */
+
+    const history = Array.isArray(customer.wash_history)
+        ? customer.wash_history
+        : [];
+
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "📋 Historique des lavages (" + history.length + ")",
+            "customer-subtitle"
+        )
+    );
+
+    if (!history.length) {
+
+        customerDetails.appendChild(
+            createElement(
+                "div",
+                "Aucun lavage trouvé.",
+                "customer-info"
+            )
+        );
+
+    } else {
+
+        history.forEach(wash => {
+
+            const box = createElement(
+                "div",
+                null,
+                "customer-history-row"
+            );
+
+            const date =
+                wash.wash_date || wash.created_at || "Date inconnue";
+
+            const type =
+                wash.vehicle_type || "Véhicule";
+
+            const category =
+                wash.wash_category || "Lavage";
+
+            const amount =
+                formatCFA(wash.amount);
+
+            box.textContent =
+                date + " — " + type + " — " + category + " — " + amount;
+
+            customerDetails.appendChild(box);
+        });
+    }
+
+    /* LOYALTY REDEMPTIONS */
+
+    const redemptions = Array.isArray(customer.loyalty_redemptions)
+        ? customer.loyalty_redemptions
+        : [];
+
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "🎟️ Lavages gratuits fidélité (" + redemptions.length + ")",
+            "customer-subtitle"
+        )
+    );
+
+    if (!redemptions.length) {
+
+        customerDetails.appendChild(
+            createElement(
+                "div",
+                "Aucun lavage fidélité utilisé.",
+                "customer-info"
+            )
+        );
+
+    } else {
+
+        redemptions.forEach(item => {
+
+            const box = createElement(
+                "div",
+                null,
+                "customer-history-row"
+            );
+
+            box.textContent =
+                (item.wash_date || item.created_at || "Date inconnue") +
+                " — " +
+                (item.vehicle_type || "Véhicule") +
+                " — " +
+                formatCFA(item.amount);
+
+            customerDetails.appendChild(box);
+        });
+    }
+
+    /* BIRTHDAY REDEMPTIONS */
+
+    const birthdays = Array.isArray(customer.birthday_redemptions)
+        ? customer.birthday_redemptions
+        : [];
+
+    customerDetails.appendChild(
+        createElement(
+            "div",
+            "🎂 Lavages anniversaire (" + birthdays.length + ")",
+            "customer-subtitle"
+        )
+    );
+
+    if (!birthdays.length) {
+
+        customerDetails.appendChild(
+            createElement(
+                "div",
+                "Aucun lavage anniversaire utilisé.",
+                "customer-info"
+            )
+        );
+
+    } else {
+
+        birthdays.forEach(item => {
+
+            const box = createElement(
+                "div",
+                null,
+                "customer-history-row"
+            );
+
+            box.textContent =
+                (item.wash_date || item.created_at || "Date inconnue") +
+                " — " +
+                (item.vehicle_type || "Véhicule") +
+                " — Année " +
+                (item.birthday_year || "—") +
+                " — " +
+                formatCFA(item.amount);
+
+            customerDetails.appendChild(box);
+        });
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* =====================================================
+   ARCHIVED CUSTOMERS
+===================================================== */
+
+async function loadArchivedCustomers() {
+
+    showArchivedButton.disabled = true;
+    showArchivedButton.textContent = "Chargement...";
+
+    archivedResults.replaceChildren();
+
+    try {
+
+        const response = await fetch(CUSTOMER_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + loginData.access_token
+            },
+            body: JSON.stringify({
+                action: "list_archived"
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.error || "Chargement impossible."
+            );
+        }
+
+        const customers = data.customers || [];
+
+        const title = createElement(
+            "div",
+            "📁 Clients archivés (" + customers.length + ")",
+            "customer-subtitle"
+        );
+
+        archivedResults.appendChild(title);
+
+        if (customers.length === 0) {
+
+            archivedResults.appendChild(
+                createElement(
+                    "div",
+                    "Aucun client archivé.",
+                    "customer-info"
+                )
+            );
+
+            return;
+        }
+
+        customers.forEach(customer => {
+
+            const box = createElement(
+                "div",
+                null,
+                "customer-info"
+            );
+
+            box.appendChild(
+                createElement(
+                    "h3",
+                    customer.full_name || "Client sans nom"
+                )
+            );
+
+            appendInfo(box, "Téléphone", customer.phone);
+            appendInfo(box, "Naissance", customer.date_of_birth);
+
+            const restoreButton = createElement(
+                "button",
+                "♻️ Restaurer ce client"
+            );
+
+            restoreButton.type = "button";
+
+            restoreButton.addEventListener("click", async () => {
+
+                if (!confirm(
+                    "Voulez-vous vraiment restaurer ce client ?"
+                )) {
+                    return;
+                }
+
+                restoreButton.disabled = true;
+
+                try {
+
+                    const restoreResponse = await fetch(
+                        CUSTOMER_API_URL,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization":
+                                    "Bearer " + loginData.access_token
+                            },
+                            body: JSON.stringify({
+                                action: "restore",
+                                customer_id: customer.id
+                            })
+                        }
+                    );
+
+                    const restoreData = await restoreResponse.json();
+
+                    if (
+                        !restoreResponse.ok ||
+                        !restoreData.success
+                    ) {
+                        throw new Error(
+                            restoreData.error ||
+                            "Restauration impossible."
+                        );
+                    }
+
+                    alert("Client restauré avec succès.");
+
+                    loadArchivedCustomers();
+
+                } catch (error) {
+
+                    alert(error.message);
+
+                    restoreButton.disabled = false;
+                }
+            });
+
+            box.appendChild(restoreButton);
+
+            archivedResults.appendChild(box);
+        });
+
+    } catch (error) {
+
+        archivedResults.textContent =
+            "Erreur : " + error.message;
+
+    } finally {
+
+        showArchivedButton.disabled = false;
+        showArchivedButton.textContent =
+            "📁 Clients archivés";
+    }
+}
+
+/* =====================================================
+   CUSTOMER SEARCH
+===================================================== */
+
+async function searchCustomers(searchTerm) {
+
+    const term = String(searchTerm || "").trim();
+
+    if (term.length < 2) {
+
+        showCustomerStatus(
+            "Veuillez saisir au moins 2 caractères.",
+            true
+        );
+
+        return;
+    }
+
+    customerSearchButton.disabled = true;
+    customerSearchButton.textContent = "Recherche...";
+
+    customerResults.replaceChildren();
+    customerDetails.replaceChildren();
+
+    customerBackButton.hidden = true;
+
+    showCustomerStatus(
+        "Recherche des clients en cours..."
+    );
+
+    try {
+
+        const response = await fetch(CUSTOMER_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + loginData.access_token
+            },
+            body: JSON.stringify({
+                search: term
+            })
+        });
+
+        let data = {};
+
+        try {
+            data = await response.json();
+        } catch {
+            data = {};
+        }
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message ||
+                data.error ||
+                "La recherche des clients a échoué."
+            );
+        }
+
+        const customers = Array.isArray(data.customers)
+            ? data.customers
+            : [];
+
+        renderCustomerResults(customers);
+
+    } catch (error) {
+
+        showCustomerStatus(
+            "Erreur : " +
+            (error.message || "Recherche impossible."),
+            true
+        );
+
+    } finally {
+
+        customerSearchButton.disabled = false;
+        customerSearchButton.textContent = "Rechercher";
+    }
+}
+
+/* =====================================================
+   EVENTS
+===================================================== */
+
+document.getElementById("customerSearchForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        searchCustomers(customerSearchInput.value);
+    }
+);
+
+showArchivedButton.addEventListener(
+    "click",
+    loadArchivedCustomers
+);
+
+customerBackButton.addEventListener(
+    "click",
+    function() {
+        renderCustomerResults(lastCustomerResults);
+    }
+);
+
+/* MOBILE MENU */
+
+const mobileMoreButton =
+document.getElementById("mobileMoreButton");
+
+mobileMoreButton.addEventListener("click", function() {
+
+    const menu = document.querySelector(".menu");
+
+    const isExpanded = menu.classList.toggle(
+        "mobile-expanded"
+    );
+
+    mobileMoreButton.setAttribute(
+        "aria-expanded",
+        String(isExpanded)
+    );
+
+    mobileMoreButton.textContent = isExpanded
+        ? "✕ Fermer"
+        : "☰ Plus";
+});
+
+/* ADMIN NAVIGATION */
+
+document.getElementById("historyButton").onclick = function() {
+    window.location.href = "history.html";
+};
+
+document.getElementById("reportsButton").onclick = function() {
+    window.location.href = "reports.html";
+};
+
+document.getElementById("employeeReportsButton").onclick = function() {
+    window.location.href = "employee-reports.html";
+};
+
+document.getElementById("settingsButton").onclick = function() {
+    window.location.href = "settings.html";
+};
+
+document.getElementById("employeesButton").onclick = function() {
+    window.location.href = "employees.html";
+};
+
+document.getElementById("expensesButton").onclick = function() {
+    window.location.href = "expenses.html";
+};
+
+document.getElementById("closingButton").onclick = function() {
+    window.location.href = "closing.html";
+};
+
+/* LOGOUT */
+
+document.getElementById("logoutButton").onclick = function() {
+
+    sessionStorage.removeItem("mtRoyalWashAdminSession");
+
+    window.location.replace("index.html");
+};
+
+/* MOBILE MENU AUTO CLOSE */
+
+document.querySelector(".menu").addEventListener(
+    "click",
+    function(event) {
+
+        const menuItem = event.target.closest("button");
+
+        if (
+            !menuItem ||
+            menuItem.id === "mobileMoreButton"
+        ) {
+            return;
+        }
+
+        this.classList.remove("mobile-expanded");
+
+        mobileMoreButton.textContent = "☰ Plus";
+        mobileMoreButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+);
+
+</script>
+
+</body>
+</html>
