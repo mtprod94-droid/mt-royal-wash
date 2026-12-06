@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0877c9">
+  <meta name="theme-color" content="#071426">
+
   <title>MT ROYAL WASH – Espace Employé</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -16,17 +20,22 @@
       justify-content: center;
       padding: 20px;
       font-family: Arial, sans-serif;
-      color: #17324a;
-      background: linear-gradient(145deg, #eaf6ff, #c8e6fb);
+      color: #ffffff;
+      background:
+        radial-gradient(circle at top, #173653 0%, transparent 45%),
+        linear-gradient(145deg, #020914, #071426 55%, #102b43);
     }
 
     .login-card {
       width: 100%;
       max-width: 410px;
       padding: 34px 26px;
-      background: #fff;
+      background: linear-gradient(160deg, #10243a, #071426);
+      border: 1px solid rgba(201, 169, 110, .55);
       border-radius: 20px;
-      box-shadow: 0 12px 40px rgba(14, 83, 130, .13);
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, .45),
+        0 0 25px rgba(201, 169, 110, .08);
     }
 
     .brand {
@@ -34,35 +43,39 @@
       margin-bottom: 28px;
     }
 
-    .brand-mark {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
-      border-radius: 18px;
-      color: white;
-      background: linear-gradient(145deg, #0787d8, #07549a);
-      font-size: 25px;
-      font-weight: 800;
+    .brand-logo {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     h1 {
       margin: 0;
-      color: #07549a;
+      color: #c9a96e;
       font-size: 23px;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
     }
 
     .subtitle {
-      margin: 9px 0 0;
-      color: #71869a;
+      margin: 10px 0 0;
+      color: #d5dce5;
       font-size: 14px;
     }
 
     label {
       display: block;
       margin: 18px 0 8px;
+      color: #e8d6b2;
       font-size: 14px;
       font-weight: 700;
     }
@@ -70,15 +83,21 @@
     input {
       width: 100%;
       padding: 14px;
-      border: 1px solid #d6e3ed;
+      color: #ffffff;
+      background: #091a2d;
+      border: 1px solid rgba(201, 169, 110, .55);
       border-radius: 10px;
       font-size: 16px;
       outline: none;
     }
 
+    input::placeholder {
+      color: #8293a6;
+    }
+
     input:focus {
-      border-color: #0787d8;
-      box-shadow: 0 0 0 3px rgba(7, 135, 216, .12);
+      border-color: #c9a96e;
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, .13);
     }
 
     button {
@@ -87,11 +106,16 @@
       padding: 15px;
       border: 0;
       border-radius: 10px;
-      color: white;
-      background: #0877c9;
+      color: #071426;
+      background: linear-gradient(135deg, #e4c98e, #b58b48);
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
     }
 
     button:disabled {
@@ -110,29 +134,48 @@
 
     .error {
       display: block !important;
-      color: #a32626;
-      background: #fff0f0;
+      color: #ffb5b5;
+      background: rgba(150, 25, 25, .2);
+      border: 1px solid rgba(255, 100, 100, .3);
     }
 
     .footer {
       margin-top: 26px;
       text-align: center;
-      color: #91a1af;
+      color: #9ba9b8;
       font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .footer span {
+      color: #c9a96e;
     }
   </style>
 </head>
 
 <body>
+
   <main class="login-card">
+
     <header class="brand">
-      <div class="brand-mark">MT</div>
+
+      <div class="brand-logo">
+        <img
+          src="../icons/mt-royal-wash-logo.PNG"
+          alt="MT ROYAL WASH Logo"
+        >
+      </div>
+
       <h1>MT ROYAL WASH</h1>
+
       <p class="subtitle">Espace Employé</p>
+
     </header>
 
     <form id="loginForm">
+
       <label for="username">Nom d'utilisateur</label>
+
       <input
         id="username"
         type="text"
@@ -142,6 +185,7 @@
       >
 
       <label for="password">Mot de passe</label>
+
       <input
         id="password"
         type="password"
@@ -155,16 +199,22 @@
       </button>
 
       <div id="message" role="alert"></div>
+
     </form>
 
     <div class="footer">
-      BY MAISON TRAORÉ · Votre véhicule mérite le meilleur.
+      <span>BY MAISON TRAORÉ</span><br>
+      Votre véhicule mérite le meilleur.
     </div>
+
   </main>
 
   <script>
-    const SUPABASE_URL = "https://cgilxwdxiakfriroixih.supabase.co";
-    const LOGIN_URL = SUPABASE_URL + "/functions/v1/username-login";
+    const SUPABASE_URL =
+      "https://cgilxwdxiakfriroixih.supabase.co";
+
+    const LOGIN_URL =
+      SUPABASE_URL + "/functions/v1/username-login";
 
     const form = document.getElementById("loginForm");
     const button = document.getElementById("loginButton");
@@ -177,8 +227,11 @@
       message.textContent = "";
       message.style.display = "none";
 
-      const username = document.getElementById("username").value.trim();
-      const password = document.getElementById("password").value;
+      const username =
+        document.getElementById("username").value.trim();
+
+      const password =
+        document.getElementById("password").value;
 
       if (!username || !password) {
         showError("Veuillez remplir tous les champs.");
@@ -200,11 +253,15 @@
         const data = await response.json();
 
         if (!response.ok || !data.access_token || !data.user) {
-          throw new Error(data.error || "Identifiants incorrects.");
+          throw new Error(
+            data.error || "Identifiants incorrects."
+          );
         }
 
         if (data.user.role !== "employee") {
-          throw new Error("Cet espace est réservé aux employés.");
+          throw new Error(
+            "Cet espace est réservé aux employés."
+          );
         }
 
         sessionStorage.setItem(
@@ -215,7 +272,11 @@
         window.location.href = "dashboard.html";
 
       } catch (error) {
-        showError(error.message || "Connexion impossible.");
+
+        showError(
+          error.message || "Connexion impossible."
+        );
+
         button.disabled = false;
         button.textContent = "Se connecter";
       }
@@ -227,5 +288,6 @@
       message.style.display = "block";
     }
   </script>
+
 </body>
 </html>
