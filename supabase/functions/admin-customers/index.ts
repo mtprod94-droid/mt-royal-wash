@@ -381,6 +381,8 @@ if (body.action === "list_archived") {
         updated_at: new Date().toISOString(),
       };
 
+      // CLIENT: NOM
+
       if ("full_name" in body) {
         if (
           body.full_name !== null &&
@@ -395,6 +397,8 @@ if (body.action === "list_archived") {
         updates.full_name = body.full_name?.trim() || null;
       }
 
+      // CLIENT: TÉLÉPHONE
+
       if ("phone" in body) {
         if (
           body.phone !== null &&
@@ -408,6 +412,8 @@ if (body.action === "list_archived") {
 
         updates.phone = body.phone?.trim() || null;
       }
+
+      // CLIENT: DATE DE NAISSANCE
 
       if ("date_of_birth" in body) {
         const dob = body.date_of_birth;
@@ -430,20 +436,120 @@ if (body.action === "list_archived") {
         updates.date_of_birth = dob;
       }
 
-      if (Object.keys(updates).length === 1) {
+      // VÉHICULE: VALIDATION
+
+      const hasVehicleInput =
+        "vehicle_type" in body ||
+        "license_plate" in body;
+
+      let vehicleType: string | null = null;
+      let licensePlate: string | null = null;
+      let shouldSaveVehicle = false;
+
+      if (hasVehicleInput) {
+        if (
+          typeof body.vehicle_type !== "string" ||
+          typeof body.license_plate !== "string"
+        ) {
+          return json({
+            success: false,
+            error: "Type de véhicule et immatriculation invalides.",
+          }, 400);
+        }
+
+        vehicleType = body.vehicle_type.trim();
+        licensePlate = body.license_plate.trim();
+
+        // Les deux champs vides = aucune modification du véhicule.
+
+        if (vehicleType !== "" || licensePlate !== "") {
+          if (!vehicleType || !licensePlate) {
+            return json({
+              success: false,
+              error: "Le type de véhicule et l'immatriculation sont obligatoires.",
+            }, 400);
+          }
+
+          shouldSaveVehicle = true;
+        }
+      }
+
+      // VÉRIFIER QU'IL Y A AU MOINS UNE MODIFICATION
+
+      const hasCustomerUpdates = Object.keys(updates).length > 1;
+
+      if (!hasCustomerUpdates && !hasVehicleInput) {
         return json({
           success: false,
           error: "Aucune modification fournie.",
         }, 400);
       }
 
-      const { error: updateError } = await db
-        .from("customers")
-        .update(updates)
-        .eq("id", customerId)
-        .is("archived_at", null);
+      // VÉHICULE: RECHERCHER LE VÉHICULE EXISTANT
 
-      if (updateError) throw updateError;
+      let existingVehicle: { id: string } | null = null;
+
+      if (shouldSaveVehicle) {
+        const { data: vehicles, error: vehiclesError } = await db
+          .from("customer_vehicles")
+          .select("id")
+          .eq("customer_id", customerId)
+          .limit(2);
+
+        if (vehiclesError) throw vehiclesError;
+
+        if (vehicles && vehicles.length > 1) {
+          return json({
+            success: false,
+            error: "Plusieurs véhicules sont déjà associés à ce client. Veuillez vérifier les données.",
+          }, 409);
+        }
+
+        existingVehicle = vehicles && vehicles.length === 1
+          ? vehicles[0]
+          : null;
+      }
+
+      // CLIENT: ENREGISTRER LES MODIFICATIONS
+
+      if (hasCustomerUpdates) {
+        const { error: updateError } = await db
+          .from("customers")
+          .update(updates)
+          .eq("id", customerId)
+          .is("archived_at", null);
+
+        if (updateError) throw updateError;
+      }
+
+      // VÉHICULE: MODIFIER OU CRÉER
+
+      if (shouldSaveVehicle) {
+        if (existingVehicle) {
+          const { error: vehicleUpdateError } = await db
+            .from("customer_vehicles")
+            .update({
+              vehicle_type: vehicleType,
+              license_plate: licensePlate,
+            })
+            .eq("id", existingVehicle.id)
+            .eq("customer_id", customerId);
+
+          if (vehicleUpdateError) throw vehicleUpdateError;
+        } else {
+          const { error: vehicleInsertError } = await db
+            .from("customer_vehicles")
+            .insert({
+              customer_id: customerId,
+              vehicle_type: vehicleType,
+              license_plate: licensePlate,
+            });
+
+          if (vehicleInsertError) throw vehicleInsertError;
+        }
+      }
+
+      // RÉCUPÉRER LE CLIENT ACTUALISÉ
 
       const updatedCustomer = await getCustomerDetails(customerId);
 
