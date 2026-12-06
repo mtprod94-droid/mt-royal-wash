@@ -86,8 +86,19 @@ button:disabled {
 }
 
 .logout {
-    color: white;
-    background: #b83242;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 8px 13px;
+    background: rgba(201,169,110,.13);
+    color: #d6b778;
+    border: 1px solid #c9a96e;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
 .menu {
@@ -306,8 +317,22 @@ button:disabled {
     }
 
     header {
-        padding: 13px;
-    }
+    background: linear-gradient(135deg, #101d2d, #1d3045);
+    padding: 15px;
+    margin: -15px -13px 20px;
+    border: none;
+    border-bottom: 2px solid #c9a96e;
+    box-shadow: 0 4px 15px rgba(0,0,0,.13);
+    border-radius: 0 0 14px 14px;
+}
+
+h1 {
+    color: #d6b778;
+}
+
+.subtitle {
+    color: #c4ced8;
+}
 
     .admin-brand-logo {
         width: 42px;
