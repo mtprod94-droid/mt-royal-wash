@@ -30,4 +30,4 @@ jobs:
           version: latest
 
       - name: Deploy employee-history
-        run: supabase functions deploy employee-history --remote="$SUPABASE_PROJECT_ID" --yes
+        run: supabase functions deploy employee-history --project-ref "$SUPABASE_PROJECT_ID"
