@@ -182,12 +182,41 @@ Deno.serve(async (req) => {
     );
 
     // --------------------------------------------------
-    // 3. Bezahlte und persönliche Wäschen zusammenführen
+    // 3. Boss-Wäschen laden
+    // --------------------------------------------------
+
+    const { data: bossWashes, error: bossWashError } =
+      await supabase
+        .from("boss_washes")
+        .select("id, vehicle_type, wash_date, created_at")
+        .eq("employee_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(100);
+
+    if (bossWashError) {
+      throw bossWashError;
+    }
+
+    const bossHistory = (bossWashes || []).map((wash: any) => ({
+      id: wash.id,
+      transaction_number: null,
+      vehicle_id: null,
+      amount: 0,
+      payment_method: "Lavage Boss",
+      created_at: wash.created_at,
+      wash_date: wash.wash_date,
+      vehicle_type: wash.vehicle_type,
+      wash_type: "boss",
+    }));
+
+    // --------------------------------------------------
+    // 4. Alle Wäschen zusammenführen
     // --------------------------------------------------
 
     const history = [
       ...paidHistory,
       ...personalHistory,
+      ...bossHistory,
     ]
       .sort(
         (a, b) =>
@@ -197,7 +226,7 @@ Deno.serve(async (req) => {
       .slice(0, 100);
 
     // --------------------------------------------------
-    // 4. Tagesstatistik nach Lomé-Kalendertag
+    // 5. Tagesstatistik nach Lomé-Kalendertag
     // --------------------------------------------------
 
     const today = getLomeDate();
@@ -225,10 +254,29 @@ Deno.serve(async (req) => {
       personalFreeWashes || []
     ).filter((wash: any) => wash.wash_date === today).length;
 
-    // Persönliche Gratiswäschen zählen als gewaschene Fahrzeuge.
-    // Sie erzeugen aber keinen Umsatz.
+    const { data: dailyBossWashes, error: dailyBossError } =
+      await supabase
+        .from("boss_washes")
+        .select("id")
+        .eq("employee_id", userId)
+        .eq("wash_date", today);
+
+    if (dailyBossError) {
+      throw dailyBossError;
+    }
+
+    const dailyBossWashCount = dailyBossWashes?.length || 0;
+
+    // Alle tatsächlich gewaschenen Fahrzeuge zählen.
+    // Boss-Wäschen und persönliche Gratiswäschen
+    // erzeugen keinen Umsatz.
+
     const dailyWashes =
-      dailyPaidWashes + dailyPersonalFreeWashes;
+      dailyPaidWashes +
+      dailyPersonalFreeWashes +
+      dailyBossWashCount;
+
+    // Umsatz ausschließlich aus bezahlten Wäschen.
 
     const dailyRevenue = (dailyTransactions || []).reduce(
       (total, transaction) =>
@@ -237,7 +285,7 @@ Deno.serve(async (req) => {
     );
 
     // --------------------------------------------------
-    // 5. Antwort
+    // 6. Antwort
     // --------------------------------------------------
 
     return new Response(
@@ -245,10 +293,12 @@ Deno.serve(async (req) => {
         success: true,
         history,
         personal_free_washes: personalHistory,
+        boss_washes: bossHistory,
         stats: {
           dailyWashes,
           dailyPaidWashes,
           dailyPersonalFreeWashes,
+          dailyBossWashes: dailyBossWashCount,
           dailyRevenue,
         },
       }),
