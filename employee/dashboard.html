@@ -1014,6 +1014,95 @@ footer {
         font-size: 15px;
     }
 }
+
+/* =====================================================
+   ESPACE EXCLUSIF DU BOSS
+   ===================================================== */
+
+.boss-section {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(145deg, #101d2d, #1d3045);
+    border: 1px solid #c9a96e;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.boss-section-header {
+    margin-bottom: 18px;
+}
+
+.boss-label {
+    color: #d6b778;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.boss-section-header h2 {
+    color: #f5d58b;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.boss-section-header p {
+    color: #d1dbe5;
+    font-size: 12px;
+    margin: 0;
+}
+
+.boss-shortcut-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.boss-shortcut {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    gap: 6px;
+    background: linear-gradient(135deg, #243b53, #17283b);
+    border: 1px solid rgba(214, 183, 120, 0.55);
+    border-radius: 13px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.boss-shortcut:active {
+    transform: scale(0.98);
+    border-color: #f5d58b;
+}
+
+.boss-shortcut .shortcut-icon {
+    font-size: 25px;
+}
+
+.boss-shortcut strong {
+    color: #f5d58b;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.boss-shortcut small {
+    color: #d1dbe5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (min-width: 600px) {
+    .boss-shortcut-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
 </style>
 </head>
 
@@ -1051,6 +1140,31 @@ footer {
     <h1>Bonjour 👋</h1>
     <p>Bienvenue dans votre espace de travail MT ROYAL WASH.</p>
   </section>
+  
+    <!-- =====================================================
+       ESPACE EXCLUSIF DU BOSS
+       ===================================================== -->
+
+  <section class="panel boss-section">
+
+    <div class="boss-section-header">
+      <div>
+        <div class="boss-label">ESPACE EXCLUSIF</div>
+        <h2>👑 Espace du Boss</h2>
+        <p>Services et demandes réservés au Boss.</p>
+      </div>
+    </div>
+
+    <div class="boss-shortcut-grid">
+
+      <button
+        class="shortcut boss-shortcut"
+        id="bossWashButton"
+        type="button"
+      >
+        <span class="shortcut-icon">🚘</span>
+        <strong>Lavage du Boss</strong>
+        <small>Enregistrer le lavage du véhicule du Boss</small>
 
   <div class="stats-grid panel">
     <div class="stat-card">
